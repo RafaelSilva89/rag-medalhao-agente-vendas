@@ -1,0 +1,109 @@
+# Deploy do Agente de IA (RAG + Multi-Agente) via API com Docker
+
+# Antes de começar: crie o arquivo .env nesta pasta com a sua chave da OpenAI (OPENAI_API_KEY=...).
+# O .env NÃO entra na imagem Docker (ver .dockerignore); ele é passado só na hora de rodar o container.
+
+# ---------------------------------------------------------------------
+# Opção 1: com Docker
+# ---------------------------------------------------------------------
+
+# Abra a janela do Docker Desktop e mantenha aberta ao executar os comandos abaixo.
+
+# Abra o terminal ou prompt de comando, navegue até a pasta Deploy e execute o comando abaixo para criar a imagem Docker:
+
+docker build -t agente-vendas-api .
+
+# Execute o comando abaixo para rodar o container:
+
+docker run -d --name agente-vendas-api -p 8000:8000 --env-file .env agente-vendas-api
+
+# Na 1ª subida o container cria o banco vetorial (cerca de 30 segundos). Para acompanhar:
+
+docker logs -f agente-vendas-api
+
+# Execute o comando abaixo para executar a aplicação cliente e consumir a API:
+
+python cliente_api.py
+
+# Para parar e remover o container:
+
+docker rm -f agente-vendas-api
+
+# ---------------------------------------------------------------------
+# Opção 2: sem Docker (ambiente conda agente-vendas)
+# ---------------------------------------------------------------------
+
+pip install -r requirements.txt
+python app.py                 # sobe a API em http://localhost:8000
+python cliente_api.py         # em outro terminal
+
+# ---------------------------------------------------------------------
+# Opção 3: API + tela Streamlit com docker compose (recomendado para testar no navegador)
+# ---------------------------------------------------------------------
+
+# Se o container da Opção 1 estiver rodando, remova antes (ele usa a mesma porta 8000):
+
+docker rm -f agente-vendas-api
+
+# Sobe os dois containers (api e interface):
+
+docker compose up -d --build
+
+# Na 1ª vez a API cria o banco vetorial (alguns minutos). Para acompanhar:
+
+docker compose logs -f api
+
+# Abra no navegador:
+
+http://localhost:8501
+
+# Para parar (o banco vetorial fica guardado no volume e não é recriado na próxima subida):
+
+docker compose down
+
+# Para parar e apagar também o banco vetorial:
+
+docker compose down -v
+
+# ---------------------------------------------------------------------
+# Os dois endereços: o que é cada um
+# ---------------------------------------------------------------------
+# http://localhost:8501  -> container "interface" (tela Streamlit). É a tela pronta para usar no navegador.
+# http://localhost:8000  -> container "api" (FastAPI). É o agente em si, SEM tela: recebe a pergunta e
+#                           devolve a resposta em JSON. A tela da porta 8501 usa esta API por baixo,
+#                           então, se a tela responde, a API também está funcionando.
+#
+# ---------------------------------------------------------------------
+# Endereços da API (porta 8000)
+# ---------------------------------------------------------------------
+# POST http://localhost:8000/perguntar   corpo: {"pergunta": "Quem são os top 3 compradores?"}
+# GET  http://localhost:8000/saude       mostra se a API está no ar e quantos documentos há no banco
+# http://localhost:8000/docs             documentação interativa (dá para testar pelo navegador)
+# http://localhost:8000                  redireciona para /docs
+#
+# Atenção: /perguntar é POST. Digitar http://localhost:8000/perguntar no navegador faz um GET e aparece
+# {"detail":"Method Not Allowed"} - isso é esperado, a API não está com problema.
+#
+# ---------------------------------------------------------------------
+# Como testar a API (porta 8000) - escolha UMA das formas abaixo
+# ---------------------------------------------------------------------
+# Antes: os containers precisam estar no ar (docker compose up -d, ou o docker run da Opção 1).
+#
+#   1) Script cliente_api.py (forma principal)
+#      - É um programa cliente: manda a pergunta por POST para http://localhost:8000/perguntar
+#        e mostra na tela a pergunta, a resposta e os documentos usados (com a similaridade).
+#      - Na pasta Deploy, execute:   python cliente_api.py
+#      - A pergunta está escrita no próprio arquivo (variável "data"). Para perguntar outra coisa,
+#        troque o texto dessa linha e rode de novo.
+#
+#   2) Navegador: abra http://localhost:8000 (cai em /docs) -> POST /perguntar -> "Try it out"
+#      -> escreva o JSON da pergunta -> "Execute". A resposta aparece logo abaixo.
+#
+#   3) PowerShell (o corpo vai em UTF-8 para os acentos não quebrarem a leitura do JSON):
+#      $corpo = [System.Text.Encoding]::UTF8.GetBytes('{"pergunta": "Quem são os top 3 compradores?"}')
+#      (Invoke-RestMethod -Uri http://localhost:8000/perguntar -Method Post -ContentType "application/json; charset=utf-8" -Body $corpo).resposta
+#      Obs.: no Windows PowerShell 5.1 os acentos da resposta podem aparecer trocados na tela (ex.: "concluÃ­das");
+#            é só exibição, a resposta da API está correta.
+
+# Obs.: dados/knowledge.jsonl é uma cópia de data/gold/knowledge.jsonl (gerado pelo notebook 01).
+#       Se o notebook gerar um arquivo novo, copie para dados/ e reconstrua a imagem.

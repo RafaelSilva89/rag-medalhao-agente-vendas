@@ -1,0 +1,23 @@
+id_produto,nome_produto,categoria,estoque_atual,estoque_minimo,ultima_reposicao,lead_time_dias,fornecedor,custo_unitario,localizacao_deposito,status,arquivo_origem,linha_origem
+P001,Painel Solar Monocristalino 550W,Painéis,640,120,23/05/2024,30,Fornecedor K,"R$ 610,00",Deposito-BA-B2,Disponivel,estoque_logistica.csv,2
+P002,painel solar mono 550w,paineis,640,120,2024-05-23,30,FORNECEDOR K,610.00,deposito ba b2,DISPONIVEL,estoque_logistica.csv,3
+P003,Painel Solar Bifacial 600W,Painéis,85,100,23/09/2024,15,Fornecedor L,"R$ 790,00",Deposito-MG-C1,Disponivel,estoque_logistica.csv,4
+P004,Microinversor 2000W,Inversores,96,30,01/10/2024,10,Fornecedor M,"R$ 1.080,00",Deposito-MG-A2,Disponivel,estoque_logistica.csv,5
+P005,MICROINVERSOR 2000W,inversores,-12,30,2024-10-01,10,FORNECEDOR M,1080.00,deposito mg a2,DISPONIVEL,estoque_logistica.csv,6
+P006,Inversor Híbrido 5kW,Inversores,18,10,15/04/2024,30,Fornecedor N,"R$ 3.950,00",Deposito-MG-B1,Disponivel,estoque_logistica.csv,7
+P007,Inv. Hibrido 5kw,inversores,18,10,2024-04-15,30,FORNECEDOR N,3950.00,deposito mg b1,DISPONIVEL,estoque_logistica.csv,8
+P008,Inversor Híbrido 10kW,Inversores,4,6,18/03/2024,10,Fornecedor K,"R$ 6.900,00",Deposito-MG-B3,Disponivel,estoque_logistica.csv,9
+P009,Bateria de Lítio 5kWh,Armazenamento,22,8,12/10/2024,10,Fornecedor L,"R$ 6.800,00",Deposito-SP-A1,Disponivel,estoque_logistica.csv,10
+P010,Bat. Litio 5kwh,armazenamento,22,8,2024-10-12,0,FORNECEDOR L,6800.00,deposito sp a1,disponivel,estoque_logistica.csv,11
+P011,Bateria de Lítio 10kWh,Armazenamento,7,5,2032/01/10,10,Fornecedor M,"R$ 12.400,00",Deposito-SP-A3,Disponivel,estoque_logistica.csv,12
+P012,Controlador de Carga 60A,Armazenamento,130,40,17/07/2024,15,Fornecedor N,"R$ 455,00",Deposito-BA-B3,Disponivel,estoque_logistica.csv,13
+P013,ctrl carga 60a,armazenamento,130,40,2024-07-17,15,,455.00,deposito ba b3,DISPONIVEL,estoque_logistica.csv,14
+P014,Estrutura de Fixação Telha Cerâmica,Instalação,310,80,18/08/2024,30,Fornecedor K,"R$ 290,00",Deposito-SP-B2,Disponivel,estoque_logistica.csv,15
+P015,estr. fixacao telha ceramica,instalacao,-3,80,2024-08-18,30,FORNECEDOR K,290.00,deposito sp b2,disponivel,estoque_logistica.csv,16
+P016,Estrutura de Fixação Laje,Instalação,48,60,27/04/2024,10,Fornecedor L,"R$ 345,00",Deposito-SP-B3,Disponivel,estoque_logistica.csv,17
+P017,Cabo Solar 6mm Rolo 100m,Instalação,205,50,17/05/2024,5,Fornecedor M,"R$ 215,00",Deposito-SP-A2,Disponivel,estoque_logistica.csv,18
+P018,CABO SOLAR 6MM ROLO 100M,instalacao,205,50,2024-05-17,5,FORNECEDOR M,215.00,deposito sp a2,disponivel,estoque_logistica.csv,19
+P019,String Box CC 2 Entradas,Instalação,74,25,09/02/2024,5,Fornecedor N,"R$ 385,00",Deposito-SP-A3,Disponivel,estoque_logistica.csv,20
+P020,string box cc 2 entradas,instalacao,74,25,2024-02-09,5,FORNECEDOR N,385.00,deposito sp a3,disponivel,estoque_logistica.csv,21
+P021,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,estoque_logistica.csv,22
+P022,,,,,,,,,,,estoque_logistica.csv,23

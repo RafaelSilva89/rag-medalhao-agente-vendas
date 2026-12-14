@@ -1,0 +1,54 @@
+# Deploy na AWS (EC2): API do agente + tela Streamlit + Caddy (HTTPS)
+# Subir:  docker compose -f docker-compose.aws.yml up -d --build
+# Parar:  docker compose -f docker-compose.aws.yml down
+#
+# Diferenças em relação ao Deploy/docker-compose.yml (que continua valendo para rodar no PC):
+#   - api e interface NÃO publicam portas: só o Caddy fala com a internet (portas 80 e 443).
+#   - O Caddy pede e renova sozinho o certificado HTTPS do seu domínio (ver Caddyfile).
+#   - restart: unless-stopped -> os containers voltam sozinhos se a EC2 for reiniciada.
+
+name: agente-vendas-aws
+
+services:
+
+  # API do agente (FastAPI) - mesma imagem do Deploy/Dockerfile
+  api:
+    build: ../Deploy
+    env_file: ../Deploy/.env               # a chave da OpenAI fica só na EC2 (não está na imagem)
+    expose:
+      - "8000"                             # visível só para os outros containers, não para a internet
+    volumes:
+      - banco_vetorial:/app/rag            # o banco vetorial sobrevive se o container for recriado
+    restart: unless-stopped
+
+  # Tela Streamlit que chama a API
+  interface:
+    build:
+      context: ../Deploy
+      dockerfile: Dockerfile.streamlit
+    environment:
+      API_URL: http://api:8000             # dentro do compose, a API é encontrada pelo nome "api"
+    expose:
+      - "8501"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # Porteiro HTTPS: recebe https://agente.SEU_DOMINIO e repassa para a tela Streamlit
+  caddy:
+    image: caddy:2.8.4
+    ports:
+      - "80:80"                            # usado pelo Let's Encrypt para validar o domínio e redirecionar para HTTPS
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_dados:/data                  # guarda o certificado (evita pedir um novo a cada subida)
+      - caddy_config:/config
+    depends_on:
+      - interface
+    restart: unless-stopped
+
+volumes:
+  banco_vetorial:
+  caddy_dados:
+  caddy_config:

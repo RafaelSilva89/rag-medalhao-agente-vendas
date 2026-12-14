@@ -1,0 +1,151 @@
+# Deploy do Agente de IA (RAG + Multi-Agente) na AWS
+
+# ---------------------------------------------------------------------
+# Endereço do site (exemplo: troque pelo seu domínio)
+# ---------------------------------------------------------------------
+
+https://agente.seudominio.com.br
+
+# O deploy foi feito e validado com esta arquitetura; hoje não há um site no ar.
+# Com o seu deploy no ar, abra no navegador, escreva a pergunta e clique em "Perguntar". Exemplos:
+#   - Quem são os top 3 compradores?
+#   - Quais regiões tiveram queda de vendas em 2023?
+#   - Qual foi o faturamento total em 2022?
+# A resposta cita o id do documento usado. Quando não há documento que responda, o agente diz
+# "Não encontrei essa informação nos documentos" em vez de inventar.
+
+# ---------------------------------------------------------------------
+# O que tem nesta pasta
+# ---------------------------------------------------------------------
+# docker-compose.aws.yml  -> sobe os 3 containers na EC2: caddy, interface (Streamlit) e api (FastAPI).
+#                            Usa as mesmas imagens da pasta ../Deploy (deploy local).
+# Caddyfile               -> configuração do Caddy: atende agente.seudominio.com.br e repassa para a tela.
+# LEIAME.txt              -> este arquivo.
+# Diagrama da arquitetura: ../notebooks/imagens/arquitetura_aws.svg
+
+# ---------------------------------------------------------------------
+# Arquitetura (resumo)
+# ---------------------------------------------------------------------
+#
+# navegador ──► Route 53 (agente.seudominio.com.br → Elastic IP)
+#           ──► Security Group agente-vendas-web (entram só as portas 80 e 443)
+#           ──► EC2 agente-vendas (t3.micro, Amazon Linux 2023, us-east-1)
+#                 └─ docker compose:
+#                      caddy (80/443) ──► interface (Streamlit, 8501) ──► api (FastAPI, 8000) ──► OpenAI
+#                                                                           └─ volume banco_vetorial (LanceDB)
+#
+# - O código chega na EC2 por um bucket S3 privado (agente-vendas-deploy).
+# - A EC2 lê o bucket com a role agente-vendas-ec2-role (só leitura nesse bucket + SSM).
+# - A administração é pela sessão SSM no Console: sem porta 22 e sem chave SSH.
+# - A chave da OpenAI fica só em /opt/agente-vendas/Deploy/.env, dentro da EC2 (chmod 600).
+#   Não vai para o S3, para a imagem Docker nem para o Git.
+# - O domínio seudominio.com.br está no registro.br, delegado aos 4 servidores de nomes do Route 53.
+#
+# Por que não ALB, ECS e ECR:
+#   - o ALB cobra por hora, mesmo parado;
+#   - o certificado do ACM só funciona em ALB, CloudFront ou API Gateway, não dentro de uma EC2;
+#   - a imagem da api tem ~2,3 GB e o ECR grátis guarda 500 MB.
+
+# ---------------------------------------------------------------------
+# Para que serve o Caddy
+# ---------------------------------------------------------------------
+# O Caddy é usado só na AWS. No PC (pasta ../Deploy) não tem Caddy: lá o acesso é direto em
+# http://localhost:8501 e http://localhost:8000.
+#
+# Renovar o certificado é apenas uma das funções. O Caddy faz quatro coisas ao mesmo tempo:
+#
+#   1) Porteiro (proxy reverso): é a função principal. Toda visita a https://agente.seudominio.com.br
+#      chega nele, e ele repassa para a tela Streamlit. Sem o Caddy, ninguém de fora chegaria na tela,
+#      porque as portas 8501 e 8000 ficam fechadas.
+#   2) Pede o certificado: na primeira subida, ele consegue o certificado gratuito do domínio
+#      no Let's Encrypt (a validação é feita pela porta 80).
+#   3) Renova o certificado: o certificado vale cerca de 90 dias, e ele renova sozinho antes de vencer.
+#      O certificado fica guardado no volume caddy_dados.
+#   4) Faz a criptografia: ele recebe a conexão HTTPS, decifra e repassa para o Streamlit pela rede
+#      interna do Docker. Também redireciona http:// para https://.
+#
+# Ou seja, o Caddy é a porta de entrada do site na AWS, e cuidar do certificado vem junto.
+# Se o Caddy fosse retirado, a porta 8501 teria de ser aberta direto para a internet,
+# e o site funcionaria só com http://, sem o cadeado.
+#
+# O Caddyfile tem só isto:
+#
+#   agente.seudominio.com.br {
+#       reverse_proxy interface:8501
+#   }
+#
+#   - 1ª linha: qual endereço atender (e para qual nome pedir o certificado).
+#   - reverse_proxy interface:8501: para onde mandar quem chega (o container da tela Streamlit).
+
+# ---------------------------------------------------------------------
+# Como foi feito o deploy (resumo)
+# ---------------------------------------------------------------------
+# Fase 1: alerta de orçamento na AWS + chave da OpenAI só para o deploy, com limite de gasto
+# Fase 2: bucket S3 privado + envio do código empacotado (sem .env e sem o banco vetorial)
+# Fase 3: role da EC2 (SSM + leitura do bucket) e Security Group (só 80 e 443)
+# Fase 4: subnet pública na VPC default, EC2 t3.micro e Elastic IP
+# Fase 5: sessão SSM, swap de 2 GB e instalação do Docker + Docker Compose
+# Fase 6: baixar o código do S3 e criar o .env com a chave
+# Fase 7: registro A "agente" no Route 53 apontando para o Elastic IP
+# Fase 8: subir os containers e testar
+# Fase 9: atualizar o código, pausar e apagar tudo
+
+# Os comandos abaixo rodam na sessão SSM, dentro da EC2 (Console > EC2 > agente-vendas > Connect > Session Manager):
+
+cd /opt/agente-vendas/AWS
+
+# Subir (ou reconstruir depois de atualizar o código):
+
+sudo docker compose -f docker-compose.aws.yml up -d --build
+
+# Ver se os 3 containers estão rodando:
+
+sudo docker compose -f docker-compose.aws.yml ps
+
+# Acompanhar os logs (Ctrl+C para sair):
+
+sudo docker compose -f docker-compose.aws.yml logs -f api
+sudo docker compose -f docker-compose.aws.yml logs caddy | grep -i "certificate obtained"
+
+# Conferir a API por dentro (ela não é acessível de fora):
+
+sudo docker compose -f docker-compose.aws.yml exec api curl -s localhost:8000/saude
+
+# ---------------------------------------------------------------------
+# Como conferir de fora (PowerShell no seu PC)
+# ---------------------------------------------------------------------
+
+nslookup agente.seudominio.com.br 8.8.8.8
+Test-NetConnection agente.seudominio.com.br -Port 443    # deve ser True
+Test-NetConnection agente.seudominio.com.br -Port 8000   # deve ser False
+Test-NetConnection agente.seudominio.com.br -Port 22     # deve ser False
+
+# ---------------------------------------------------------------------
+# Segurança e custos
+# ---------------------------------------------------------------------
+# - O site está aberto para qualquer pessoa: cada pergunta gasta créditos da OpenAI.
+#   Proteção: chave exclusiva do deploy, projeto com limite de gasto e recarga automática desligada.
+#   Acompanhe em platform.openai.com > Usage.
+# - Custos aproximados na AWS (us-east-1):
+#     EC2 t3.micro + disco de 30 GB: free tier
+#     Elastic IP: ~US$ 3,6/mês (cobra mesmo com a EC2 parada)
+#     Hosted zone do Route 53: US$ 0,50/mês
+# - Os containers têm "restart: unless-stopped": se a EC2 reiniciar, o site volta sozinho.
+# - Com a EC2 parada, o site sai do ar.
+
+# ---------------------------------------------------------------------
+# Pausar ou apagar tudo
+# ---------------------------------------------------------------------
+# Pausar (para mostrar de novo depois): EC2 > Instances > agente-vendas > Instance state > Stop (ou Start).
+# O IP é o mesmo ao religar, e os containers sobem sozinhos.
+#
+# Apagar tudo, nesta ordem (evita cobranças):
+#   1) Revogar a chave agente-vendas-ec2 (platform.openai.com > API keys)
+#   2) Encerrar a EC2 agente-vendas (Instance state > Terminate; apaga o disco junto)
+#   3) Liberar o Elastic IP (EC2 > Elastic IPs > Actions > Release) - solto, ele continua cobrando
+#   4) Apagar o registro A "agente" (Route 53 > Hosted zones > seudominio.com.br).
+#      A hosted zone e os NS ficam, porque o domínio continua delegado a ela.
+#   5) Apagar o Security Group agente-vendas-web
+#   6) Apagar a role agente-vendas-ec2-role
+#   7) Esvaziar e apagar o bucket agente-vendas-deploy
+#   8) (Opcional) Apagar a subnet agente-vendas-publica-1a

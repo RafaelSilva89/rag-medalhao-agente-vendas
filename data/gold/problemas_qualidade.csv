@@ -1,0 +1,52 @@
+arquivo,chave,linhas_afetadas,coluna,tratamento,problema,impacto,% do arquivo
+compradores,data_padronizada,31,data_cadastro,Corrigido (log de edições),Datas em formatos diferentes,Análise mensal/anual impossível ou errada,81.6
+compradores,moeda_para_numero,24,limite_credito,Corrigido (log de edições),"Valor monetário como texto (R$ 2.375,45 x 2375.45)",Somas e médias falham ou saem erradas,63.2
+compradores,duplicata_de_cadastro,12,linha inteira,Consolidado no registro mantido (quarentena),Mesmo cadastro com ids diferentes,Divide o histórico de um cliente/produto em dois,31.6
+compradores,cidade_padronizada,12,cidade,Corrigido (log de edições),Cidade sem padrão de acento/caixa,Agrupamento por cidade fragmentado,31.6
+compradores,estado_para_uf,12,estado,Corrigido (log de edições),Estado escrito de várias formas,Agrupamento por UF fragmentado,31.6
+compradores,porte_padronizado,12,porte,Corrigido (log de edições),Porte com caixa/acento diferentes,Agrupamento fragmentado,31.6
+compradores,segmento_padronizado,12,segmento,Corrigido (log de edições),Segmento com caixa/acento diferentes,Agrupamento fragmentado,31.6
+compradores,status_padronizado,12,status,Corrigido (log de edições),Status escrito de várias formas,Filtrar por status perde registros,31.6
+compradores,cadastro_vazio,2,linha inteira,Removido (quarentena),Cadastro vazio ou só com N/A,Vendas ligadas a ele ficam sem comprador,5.3
+compradores,cnpj_invalido,1,cnpj,Mantido e marcado,CNPJ inválido (todos os dígitos iguais),Cliente não identificável,2.6
+decisoes,registro_vazio,2,linha inteira,Removido (quarentena),Registro vazio ou só com N/A,Registro inutilizável,10.0
+decisoes,duplicata_exata,1,linha inteira,Removido (quarentena),Linha repetida idêntica,Soma o mesmo valor duas vezes,5.0
+decisoes,texto_suspeito,1,observacoes,Marcado e removido da base do RAG,Texto livre com instruções para sistemas de IA,Pode manipular o LLM (prompt injection),5.0
+estoque_logistica,status_padronizado,20,status,Corrigido (log de edições),Status escrito de várias formas,Filtrar por status perde registros,90.9
+estoque_logistica,data_padronizada,12,ultima_reposicao,Corrigido (log de edições),Datas em formatos diferentes,Análise mensal/anual impossível ou errada,54.5
+estoque_logistica,moeda_para_numero,12,custo_unitario,Corrigido (log de edições),"Valor monetário como texto (R$ 2.375,45 x 2375.45)",Somas e médias falham ou saem erradas,54.5
+estoque_logistica,duplicata_de_cadastro,8,linha inteira,Consolidado no registro mantido (quarentena),Mesmo cadastro com ids diferentes,Divide o histórico de um cliente/produto em dois,36.4
+estoque_logistica,categoria_padronizada,8,categoria,Corrigido (log de edições),Categoria com caixa/acento diferentes,Agrupamento fragmentado,36.4
+estoque_logistica,deposito_padronizado,8,localizacao_deposito,Corrigido (log de edições),Código de depósito escrito de várias formas,Localização fragmentada,36.4
+estoque_logistica,fornecedor_padronizado,7,fornecedor,Corrigido (log de edições),Fornecedor com caixa diferente,Agrupamento fragmentado,31.8
+estoque_logistica,registro_vazio,2,linha inteira,Removido (quarentena),Registro vazio ou só com N/A,Registro inutilizável,9.1
+estoque_logistica,lead_time_zero_anulado,1,lead_time_dias,Corrigido (log de edições),Lead time de 0 dias,Planejamento de reposição errado,4.5
+vendas,data_padronizada,445,data,Corrigido (log de edições),Datas em formatos diferentes,Análise mensal/anual impossível ou errada,77.0
+vendas,status_padronizado,443,status,Corrigido (log de edições),Status escrito de várias formas,Filtrar por status perde registros,76.6
+vendas,regiao_para_uf,418,regiao,Corrigido (log de edições),"Região misturando sigla, estado e cidade",Agrupamento por região fragmentado,72.3
+vendas,produto_catalogo_canonico,379,produto,Corrigido (log de edições),Produto escrito de várias formas,Vendas por produto fragmentadas,65.6
+vendas,desconto_para_percentual,351,desconto,Corrigido (log de edições),"Desconto misturando número, % e texto",Impossível analisar o desconto,60.7
+vendas,moeda_para_numero,180,"valor_total, valor_unitario",Corrigido (log de edições),"Valor monetário como texto (R$ 2.375,45 x 2375.45)",Somas e médias falham ou saem erradas,31.1
+vendas,comprador_duplicado_remapeado,125,id_comprador,Venda passou para o id mantido (log),Venda ligada a um comprador duplicado,"Sem o de-para, o top compradores sai errado",21.6
+vendas,data_ambigua,121,data,Lida como DIA/MÊS e marcada,Data ambígua (dia e mês <= 12),Pode cair no mês errado; assumido DIA/MÊS,20.9
+vendas,categoria_divergente,115,categoria,Categoria passa a vir do produto,Categoria digitada não bate com o produto,Análise por categoria não confiável,19.9
+vendas,nulo_padronizado,83,"data, desconto",Virou vazio de verdade (log),"Ausente escrito como texto (N/A, null)",N/A seria contado como valor válido,14.4
+vendas,desconto_sem_valor,54,desconto,Mantido e marcado,Desconto = Sim sem o percentual,Valor do desconto desconhecido,9.3
+vendas,data_invalida,27,data,Data anulada e marcada,Data impossível ou no futuro,A venda não entra em análises por período,4.7
+vendas,comprador_sem_cadastro,27,id_comprador,Mantido e marcado,Venda de comprador sem cadastro válido,Fica fora do ranking de compradores,4.7
+vendas,valor_total_recalculado_qtd_x_unit,25,valor_total,Corrigido (log de edições),valor_total diferente de qtd x unitário,Faturamento muda conforme a coluna usada,4.3
+vendas,duplicata_exata,16,linha inteira,Removido (quarentena),Linha repetida idêntica,Soma o mesmo valor duas vezes,2.8
+vendas,quantidade_negativa,11,quantidade,"Mantido, marcado e fora do faturamento",Quantidade negativa,Pode ser devolução ou erro,1.9
+vendas,quantidade_zero,6,linha inteira,Removido (quarentena),Quantidade igual a zero,Não representa uma transação,1.0
+vendas,sem_quantidade_e_sem_valores,2,linha inteira,Removido (quarentena),Venda sem quantidade e sem valores,Registro sem conteúdo (provável teste),0.3
+vendas,sem_id_venda,1,linha inteira,Removido (quarentena),Venda sem identificador,Não dá para rastrear nem deduplicar,0.2
+vendas,venda_antes_admissao,1,data,Mantido e marcado,Venda datada antes da admissão do vendedor,Distorce métricas por tempo de casa,0.2
+vendedores,data_padronizada,19,data_admissao,Corrigido (log de edições),Datas em formatos diferentes,Análise mensal/anual impossível ou errada,82.6
+vendedores,regiao_para_uf,15,regiao,Corrigido (log de edições),"Região misturando sigla, estado e cidade",Agrupamento por região fragmentado,65.2
+vendedores,telefone_formatado,15,telefone,Corrigido (log de edições),Telefone em formatos diferentes,Dificulta contato,65.2
+vendedores,percentual_para_numero,14,comissao_pct,Corrigido (log de edições),"Percentual como texto (3,5% x 3.5)",Cálculo de comissão errado,60.9
+vendedores,status_padronizado,11,status,Corrigido (log de edições),Status escrito de várias formas,Filtrar por status perde registros,47.8
+vendedores,moeda_para_numero,5,meta_mensal,Corrigido (log de edições),"Valor monetário como texto (R$ 2.375,45 x 2375.45)",Somas e médias falham ou saem erradas,21.7
+vendedores,email_dominio_corrigido,3,email,Corrigido (log de edições),E-mail com domínio errado,E-mail não entregue,13.0
+vendedores,cadastro_sem_dados,1,linha inteira,Removido (quarentena),Vendedor sem nome e sem dados,Registro inutilizável,4.3
+vendedores,duplicata_exata,1,linha inteira,Removido (quarentena),Linha repetida idêntica,Soma o mesmo valor duas vezes,4.3

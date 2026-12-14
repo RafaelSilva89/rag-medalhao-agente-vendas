@@ -1,0 +1,6 @@
+# A chave da OpenAI NÃO entra na imagem: é passada no docker run --env-file .env
+.env
+__pycache__/
+*.pyc
+# O banco vetorial é criado dentro do container na 1ª execução
+rag/

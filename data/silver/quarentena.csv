@@ -1,0 +1,55 @@
+arquivo,id,linha,motivo,motivo_resumido,etapa,explicacao
+vendedores,V008,10,duplicata_exata,duplicata_exata,5.1 Silver vendedores,"Linha repetida, idêntica a outra"
+vendedores,V022,24,cadastro_sem_dados,cadastro_sem_dados,5.1 Silver vendedores,"Só o id preenchido, sem nenhum dado de cadastro"
+compradores,C010,11,cadastro_vazio,cadastro_vazio,5.2 Silver compradores,"Só o id preenchido, sem nenhum dado de cadastro"
+compradores,C029,30,cadastro_vazio,cadastro_vazio,5.2 Silver compradores,"Só o id preenchido, sem nenhum dado de cadastro"
+estoque_logistica,P021,22,registro_vazio,registro_vazio,5.3 Silver estoque,"Só o id preenchido, sem nenhum dado"
+estoque_logistica,P022,23,registro_vazio,registro_vazio,5.3 Silver estoque,"Só o id preenchido, sem nenhum dado"
+decisoes,D005,21,duplicata_exata,duplicata_exata,5.4 Silver decisões,"Linha repetida, idêntica a outra"
+decisoes,D018,19,registro_vazio,registro_vazio,5.4 Silver decisões,"Só o id preenchido, sem nenhum dado"
+decisoes,D019,20,registro_vazio,registro_vazio,5.4 Silver decisões,"Só o id preenchido, sem nenhum dado"
+vendas,VD0219,134,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0139,163,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0311,166,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0521,251,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0342,296,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0099,312,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0084,342,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0210,385,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0393,400,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0280,404,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0056,459,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0062,530,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0242,531,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0191,536,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0018,552,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,VD0229,572,duplicata_exata,duplicata_exata,5.5 Silver vendas,"Linha repetida, idêntica a outra"
+vendas,,208,sem_id_venda,sem_id_venda,5.5 Silver vendas,Venda sem id: não dá para rastrear nem deduplicar
+vendas,VD9001,65,sem_quantidade_e_sem_valores,sem_quantidade_e_sem_valores,5.5 Silver vendas,Sem quantidade e sem valores (parecem testes de sistema)
+vendas,VD9002,319,sem_quantidade_e_sem_valores,sem_quantidade_e_sem_valores,5.5 Silver vendas,Sem quantidade e sem valores (parecem testes de sistema)
+vendas,VD0327,45,quantidade_zero,quantidade_zero,5.5 Silver vendas,Quantidade zero: não é uma venda
+vendas,VD0378,77,quantidade_zero,quantidade_zero,5.5 Silver vendas,Quantidade zero: não é uma venda
+vendas,VD0312,337,quantidade_zero,quantidade_zero,5.5 Silver vendas,Quantidade zero: não é uma venda
+vendas,VD0166,356,quantidade_zero,quantidade_zero,5.5 Silver vendas,Quantidade zero: não é uma venda
+vendas,VD0348,367,quantidade_zero,quantidade_zero,5.5 Silver vendas,Quantidade zero: não é uma venda
+vendas,VD0213,506,quantidade_zero,quantidade_zero,5.5 Silver vendas,Quantidade zero: não é uma venda
+compradores,C002,3,duplicata_de_C001,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+compradores,C004,5,duplicata_de_C003,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+compradores,C006,7,duplicata_de_C005,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+compradores,C009,10,duplicata_de_C008,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+compradores,C013,14,duplicata_de_C012,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+compradores,C015,16,duplicata_de_C014,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+compradores,C018,19,duplicata_de_C017,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+compradores,C022,23,duplicata_de_C021,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+compradores,C024,25,duplicata_de_C023,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+compradores,C027,28,duplicata_de_C026,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+compradores,C032,33,duplicata_de_C031,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+compradores,C036,37,duplicata_de_C035,duplicata_de_cadastro,6.1 Duplicatas compradores,Mesmo cliente/produto com outro id; ficou o registro mais completo
+estoque_logistica,P002,3,duplicata_de_P001,duplicata_de_cadastro,6.2 Duplicatas estoque,Mesmo cliente/produto com outro id; ficou o registro mais completo
+estoque_logistica,P005,6,duplicata_de_P004,duplicata_de_cadastro,6.2 Duplicatas estoque,Mesmo cliente/produto com outro id; ficou o registro mais completo
+estoque_logistica,P007,8,duplicata_de_P006,duplicata_de_cadastro,6.2 Duplicatas estoque,Mesmo cliente/produto com outro id; ficou o registro mais completo
+estoque_logistica,P010,11,duplicata_de_P009,duplicata_de_cadastro,6.2 Duplicatas estoque,Mesmo cliente/produto com outro id; ficou o registro mais completo
+estoque_logistica,P013,14,duplicata_de_P012,duplicata_de_cadastro,6.2 Duplicatas estoque,Mesmo cliente/produto com outro id; ficou o registro mais completo
+estoque_logistica,P015,16,duplicata_de_P014,duplicata_de_cadastro,6.2 Duplicatas estoque,Mesmo cliente/produto com outro id; ficou o registro mais completo
+estoque_logistica,P018,19,duplicata_de_P017,duplicata_de_cadastro,6.2 Duplicatas estoque,Mesmo cliente/produto com outro id; ficou o registro mais completo
+estoque_logistica,P020,21,duplicata_de_P019,duplicata_de_cadastro,6.2 Duplicatas estoque,Mesmo cliente/produto com outro id; ficou o registro mais completo

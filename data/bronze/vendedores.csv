@@ -1,0 +1,24 @@
+id_vendedor,nome,email,telefone,regiao,data_admissao,meta_mensal,comissao_pct,status,supervisor,arquivo_origem,linha_origem
+V001,Alice Moura,alice.moura@solarficticia.com.br,19 90000 7718,sao paulo,18/10/20,9000.00,4%,ATIVO,Regina Tavares,vendedores.csv,2
+V002,Breno Siqueira,breno.siqueira@solarficticia.com.br,19 90000 9639,São Paulo,20-09-2022,14000,3.5,ATIVO,Regina Tavares,vendedores.csv,3
+V003,Cecília Prado,cecilia.prado@solarficticia.com.br,19 90000 8676,São Paulo,31/07/18,14000.00,"2,5%",ativo,Regina Tavares,vendedores.csv,4
+V004,Davi Teles,davi.teles@solarfictica.com.br,19900003276,sao paulo,2018/06/28,10000,"3,5%",ativo,Regina Tavares,vendedores.csv,5
+V005,Elisa Vasques,elisa.vasques@solarficticia.com.br,(34) 90000-7667,MG,22/07/2020,11000.00,3%,Ativo,Regina Tavares,vendedores.csv,6
+V006,Fábio Nogueira,fabio.nogueira@solarficticia.com.br,34 90000 7898,M.Gerais,2019-08-13,12000.00,3%,Inativo,Regina Tavares,vendedores.csv,7
+V007,Helena Brito,helena.brito@solarficticia.com.br,34900007042,Minas Gerais,27-06-2019,11000,3,ATIVO,Regina Tavares,vendedores.csv,8
+V008,Igor Sampaio,igor.sampaio@solarficticia.com.br,41900003162,PR,20/01/2020,R$ 10.000,"3,5%",Ativo,Marcelo Arruda,vendedores.csv,9
+V008,Igor Sampaio,igor.sampaio@solarficticia.com.br,41900003162,PR,20/01/2020,R$ 10.000,"3,5%",Ativo,Marcelo Arruda,vendedores.csv,10
+V009,Joana Vilela,,(41) 90000-2334,parana,03/01/19,R$ 11.000,2.5,ATIVO,Marcelo Arruda,vendedores.csv,11
+V010,Kleber Antunes,kleber.antunes@solarficticia.com.br,(51) 90000-7797,RS,22/08/19,11000,4,ativo,Marcelo Arruda,vendedores.csv,12
+V011,Lívia Queiroz,livia.queiroz@solarficticia.com,(51) 90000-9113,Rio Grande do Sul,04/12/2018,R$ 12.000,3%,ativo,Marcelo Arruda,vendedores.csv,13
+V012,Murilo Dantas,murilo.dantas@solarficticia.com.br,71900009915,BA,25.02.20,R$ 14.000,2%,Ativo,Marcelo Arruda,vendedores.csv,14
+V013,Natália Rezende,natalia.rezende@solarficticia.com.br,71 90000 2439,Bahia,24/01/2021,9000,"2,5%",Inativo,Marcelo Arruda,vendedores.csv,15
+V014,Otávio Lacerda,otavio.lacerda@solarficticia.com.br,85 90000 1494,Ceará,2019-01-26,8000.00,2.5,Ativo,Marcelo Arruda,vendedores.csv,16
+V015,Priscila Amaral,priscila.amaral@solarficticia.com.br,85 90000 2700,Ceará,07/11/18,10000.00,2%,ATIVO,Marcelo Arruda,vendedores.csv,17
+V016,Renato Falcão,renato.falcao@solarfictica.com.br,81 90000 5468,Recife,2019/03/25,11000,"2,5%",ativo,Marcelo Arruda,vendedores.csv,18
+V017,Sabrina Couto,sabrina.couto@solarficticia.com.br,(81) 90000-3191,Pernambuco,13/06/2021,11000,"3,5%",Ativo,Marcelo Arruda,vendedores.csv,19
+V018,Tiago Peixoto,tiago.peixoto@solarficticia.com.br,(62) 90000-1047,goias,29/02/20,11000,2%,Ativo,Regina Tavares,vendedores.csv,20
+V019,Úrsula Meireles,ursula.meireles@solarficticia.com.br,19900001818,SP,29/07/2021,11000.00,4,ATIVO,Regina Tavares,vendedores.csv,21
+V020,Vitor Camargo,vitor.camargo@solarficticia.com.br,34900002761,MG,2031/02/01,R$ 14.000,"2,5%",Ativo,Regina Tavares,vendedores.csv,22
+V021,Yasmin Duarte,yasmin.duarte@solarficticia.com.br,41900006945,Curitiba,2020/01/22,10000.00,3,Ativo,Marcelo Arruda,vendedores.csv,23
+V022, ,cadastro.teste@solarficticia.com.br,,,,,,,,vendedores.csv,24

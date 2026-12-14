@@ -1,0 +1,68 @@
+# Agente de IA com RAG e Multi-Agente (Coordenador RAG + Agente Matemático)
+
+# Abra o terminal ou prompt de comando, navegue até a pasta com os arquivos e execute o comando abaixo para criar um ambiente virtual:
+
+conda create --name agente-vendas python=3.12
+
+# Ative o ambiente:
+
+conda activate agente-vendas (ou: source activate agente-vendas)
+
+# Instale o pip e as dependências:
+
+conda install pip
+pip install -r ../requirements.txt
+
+# Crie o arquivo .env a partir do .env.example e coloque a sua chave da OpenAI.
+
+# Execute os scripts NESTA ORDEM (dentro da pasta Agente):
+
+python 02_agente_rag.py          # indexa o knowledge.jsonl no LanceDB e testa 1 pergunta
+streamlit run 03_app_agente.py   # abre a tela do agente no navegador
+
+# Obs.: na 1ª execução o 02 cria o banco vetorial (pasta rag/); depois só abre.
+#       Se o notebook 01 gerar um knowledge.jsonl novo, mude RECRIAR_BANCO = True no 02, rode uma vez e volte para False.
+# Obs.: use o ambiente agente-vendas. O erro "module 'inspect' has no attribute 'getargspec'" significa Python errado
+#       (o Python 3.13 global tem outro pacote chamado "phi", que não é o phidata).
+# Obs.: o knowledge.jsonl é gerado pelo notebook notebooks/01_preparacao_dados_medalhao.ipynb.
+
+# ---------------------------------------------------------------------
+# Deploy: o mesmo agente como API + tela em Docker (pasta ../Deploy)
+# ---------------------------------------------------------------------
+# A pasta Deploy publica este agente (mesmas regras, threshold 0,45 e Agente Matemático) em 2 containers:
+#   api       -> FastAPI na porta 8000 (POST /perguntar, GET /saude, documentação em /docs)
+#   interface -> tela Streamlit na porta 8501, que chama a API
+# Não precisa do ambiente agente-vendas: tudo roda dentro do Docker.
+
+# Abra o Docker Desktop, crie o arquivo ../Deploy/.env com a sua chave (OPENAI_API_KEY=...) e execute:
+
+cd ../Deploy
+docker compose up -d --build      # sobe api + interface
+docker compose logs -f api        # 1ª vez: espere "Banco vetorial criado" (alguns minutos)
+
+# Abra no navegador: http://localhost:8501
+
+# Para parar (o banco vetorial fica guardado no volume e não é recriado na próxima subida):
+
+docker compose down
+
+# Mais opções (só a API com docker run, ou sem Docker): ver ../Deploy/LEIAME.txt
+
+# ---------------------------------------------------------------------
+
+# Use os comandos abaixo para desativar o ambiente virtual e remover o ambiente (opcional):
+
+conda deactivate
+conda remove --name agente-vendas --all
+
+# Tecnologias: phidata 2.5.5 (nome antigo do Agno), banco vetorial LanceDB,
+# embeddings OpenAI "text-embedding-3-small", LLM OpenAI "gpt-4o", Streamlit.
+# Deploy: FastAPI + Uvicorn (API), Docker e docker compose (API + tela Streamlit).
+
+# Threshold de similaridade
+   O phidata 2.5.5 não tem filtro de similaridade pronto no LanceDb. A
+   solução é uma função "retriever" própria (+/- 10 linhas) que busca no
+   LanceDB e descarta documentos com similaridade de cosseno ABAIXO de 0,45
+   (SIMILARIDADE_MINIMA no 02). O LanceDB devolve a distância L2 ao quadrado;
+   como os embeddings da OpenAI têm tamanho 1, a similaridade é 1 - distância / 2.
+   O parâmetro "retriever" existe no Agent dessa versão (conferido no ambiente agente-vendas).

@@ -1,0 +1,39 @@
+id_comprador,razao_social,cnpj,cidade,estado,segmento,porte,contato,email,data_cadastro,limite_credito,status
+C001,Telhado Vivo Energia,11.156.281/0001-97,Campinas,SP,Comércio,Micro,Ester Bastos,contato@telhadovivoenergia.example,10/02/2023,R$ 20.000,Ativo
+C002,Telhado Vivo Energia ME,11.156.281/0001-97,campinas,SP - Interior,COMÉRCIO,micro,Ester Bastos,financeiro@telhadovivoenergia.example,2023/02/10,20000,ativo
+C003,Raio Norte Instalações,26.194.682/0001-09,Fortaleza,CE,Integradores,Pequeno,Gisele Miranda,contato@raionorteinstalacoes.example,01/06/2019,R$ 90.000,Ativo
+C004,Raio Norte Instalações Ltda,26.194.682/0001-09,fortaleza,Fortaleza,INTEGRADORES,pequeno,Gisele Miranda,financeiro@raionorteinstalacoes.example,2019-06-01,90000,ATIVO
+C005,Cooperativa Campo Claro,59.571.664/0001-58,Londrina,PR,Agronegócio,Pequeno,Flávio Bastos,contato@cooperativacampoclaro.example,23/03/2022,R$ 90.000,Ativo
+C006,Cooperativa Campo Claro ME,59.571.664/0001-58,londrina,Curitiba,AGRONEGÓCIO,pequeno,Flávio Bastos,financeiro@cooperativacampoclaro.example,23-03-2022,90000,ATIVO
+C007,Usina Boa Luz,47.804.634/0001-65,Feira de Santana,BA,Agronegócio,Médio,Ester Furtado,contato@usinaboaluz.example,26/04/2022,R$ 20.000,Ativo
+C008,Girassol Engenharia,89.443.864/0001-96,Uberlândia,MG,Condomínios,Micro,Gisele Pacheco,contato@girassolengenharia.example,07/02/2022,R$ 250.000,Ativo
+C009,Girassol Engenharia Ltda,89.443.864/0001-96,uberlandia,Minas Gerais,CONDOMÍNIOS,micro,Gisele Pacheco,,07-02-2022,250000,ATIVO
+C010,,00.000.000/0000-00,,,,,,,,,
+C011,Condomínio Alto do Ipê,29.404.836/0001-38,Campinas,SP,Comércio,Médio,Bruna Coelho,contato@condominioaltodoipe.example,29/06/2020,R$ 20.000,Ativo
+C012,Serra Azul Solar,52.691.393/0001-25,Porto Alegre,RS,Agronegócio,Grande,Bruna Furtado,contato@serraazulsolar.example,26/01/2021,R$ 60.000,Ativo
+C013,Serra Azul Solar ME,52.691.393/0001-25,porto alegre,RS-Serra,AGRONEGÓCIO,grande,Bruna Furtado,financeiro@serraazulsolar.example,2021/01/26,60000,ATIVO
+C014,Fazenda Três Lagoas,40.946.294/0001-68,Goiânia,GO,Condomínios,Pequeno,César Miranda,contato@fazendatreslagoas.example,02/04/2022,R$ 250.000,Ativo
+C015,Fazenda Três Lagoas Ltda,40.946.294/0001-68,goiania,Goiás,CONDOMÍNIOS,pequeno,César Miranda,financeiro@fazendatreslagoas.example,2022-04-02,250000,ativo
+C016,Litoral Sustentável,26.860.724/0001-02,Recife,PE,Condomínios,Médio,Hugo Coelho,contato@litoralsustentavel.example,31/12/2021,R$ 150.000,Ativo
+C017,Horizonte Fotovoltaica,52.675.875/0001-92,Uberlândia,MG,Condomínios,Pequeno,César Coelho,contato@horizontefotovoltaica.example,11/10/2019,R$ 90.000,Ativo
+C018,Horizonte Fotovoltaica ME,52.675.875/0001-92,uberlandia,Uberlandia,CONDOMÍNIOS,pequeno,César Coelho,financeiro@horizontefotovoltaica.example,2019-10-11,90000,ativo
+C019,Mercado Bom Vizinho,88.888.888/8888-88,São Paulo,SP,Condomínios,Micro,Bruna Coelho,contato@mercadobomvizinho.example,10/09/2019,R$ 90.000,Ativo
+C020,Pampa Renováveis,98.358.474/0001-09,Porto Alegre,RS,Agronegócio,Grande,Diego Guerra,contato@pamparenovaveis.example,18/03/2023,R$ 250.000,Ativo
+C021,Sertão Elétrico,55.029.884/0001-02,Feira de Santana,BA,Agronegócio,Micro,Flávio Lemos,contato@sertaoeletrico.example,08/05/2021,R$ 150.000,Ativo
+C022,Sertão Elétrico ME,55.029.884/0001-02,feira de santana,bahia,AGRONEGÓCIO,micro,Flávio Lemos,financeiro@sertaoeletrico.example,2021-05-08,150000,ativo
+C023,Vale Verde Integradora,88.021.746/0001-27,Curitiba,PR,Agronegócio,Pequeno,César Toledo,contato@valeverdeintegradora.example,22/09/2021,R$ 20.000,Ativo
+C024,Vale Verde Integradora ME,88.021.746/0001-27,curitiba,parana,AGRONEGÓCIO,pequeno,César Toledo,,22-09-2021,20000,ativo
+C025,Clínica Nova Manhã,85.098.673/0001-84,Campinas,SP,Comércio,Grande,Gisele Coelho,contato@clinicanovamanha.example,24/01/2020,R$ 90.000,Ativo
+C026,Aurora Instalações,17.814.158/0001-01,Fortaleza,CE,Condomínios,Grande,Hugo Guerra,contato@aurorainstalacoes.example,22/10/2019,R$ 250.000,Ativo
+C027,Aurora Instalações ME,17.814.158/0001-01,fortaleza,Fortaleza,CONDOMÍNIOS,grande,Hugo Guerra,financeiro@aurorainstalacoes.example,22-10-2019,250000,ATIVO
+C028,Granja Santa Rita,13.862.230/0001-06,Uberlândia,MG,Integradores,Micro,Flávio Furtado,contato@granjasantarita.example,04/12/2020,R$ 40.000,Ativo
+C029,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+C030,Escola Pequeno Sol,94.120.451/0001-01,São Paulo,SP,Agronegócio,Micro,Flávio Guerra,contato@escolapequenosol.example,19/07/2022,R$ 20.000,Ativo
+C031,Mirante Energia Limpa,98.679.302/0001-37,Recife,PE,Integradores,Grande,Diego Toledo,contato@miranteenergialimpa.example,27/11/2020,R$ 90.000,Ativo
+C032,Mirante Energia Limpa Ltda,98.679.302/0001-37,recife,Pernambuco,INTEGRADORES,grande,Diego Toledo,financeiro@miranteenergialimpa.example,2020-11-27,90000,ATIVO
+C033,Planalto Solar,27.113.012/0001-84,Goiânia,GO,Agronegócio,Pequeno,Hugo Miranda,contato@planaltosolar.example,04/08/2020,R$ 150.000,Ativo
+C034,Hotel Brisa Mansa,78.684.235/0001-32,Salvador,BA,Comércio,Micro,César Guerra,contato@hotelbrisamansa.example,13/04/2020,R$ 90.000,Ativo
+C035,Araucária Sistemas,46.626.679/0001-25,Curitiba,PR,Condomínios,Médio,César Toledo,contato@araucariasistemas.example,30/06/2023,R$ 20.000,Ativo
+C036,Araucária Sistemas ME,46.626.679/0001-25,curitiba,Paraná,CONDOMÍNIOS,medio,César Toledo,financeiro@araucariasistemas.example,30-06-2023,20000,ATIVO
+C037,Padaria Trigo de Ouro,42.827.199/0001-71,Caxias do Sul,RS,Comércio,Grande,Hugo Toledo,contato@padariatrigodeouro.example,08/01/2022,R$ 150.000,Ativo
+C038,Nordeste Integrador,93.239.608/0001-59,Fortaleza,CE,Condomínios,Micro,Ester Furtado,contato@nordesteintegrador.example,18/04/2022,R$ 250.000,Ativo

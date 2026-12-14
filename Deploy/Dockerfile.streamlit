@@ -1,0 +1,19 @@
+# Deploy: imagem da tela Streamlit (só a interface; o agente roda na API)
+
+# Usa uma imagem base do Python (versão slim: a interface só precisa de streamlit e requests)
+FROM python:3.12-slim
+
+# Define o diretório de trabalho dentro do container
+WORKDIR /app
+
+# Copia só o arquivo da tela
+COPY app_streamlit.py .
+
+# Instala as dependências (mesma versão do Streamlit da pasta Agente)
+RUN pip install --no-cache-dir streamlit==1.42.0 requests==2.32.3
+
+# Expõe a porta do Streamlit
+EXPOSE 8501
+
+# Comando para rodar a tela
+CMD ["streamlit", "run", "app_streamlit.py", "--server.port=8501", "--server.address=0.0.0.0"]

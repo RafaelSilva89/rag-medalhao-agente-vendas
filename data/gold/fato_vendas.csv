@@ -1,0 +1,554 @@
+id_venda,data,id_vendedor,id_comprador,produto,categoria,quantidade,valor_unitario,valor_total,desconto,status,uf,observacoes,valor_total_original,valor_total_recalculado,quantidade_negativa,data_ambigua,data_invalida,desconto_sem_valor,categoria_divergente,id_comprador_original,comprador_remapeado,comprador_sem_cadastro,venda_antes_admissao,ano,mes,motivo_fora_faturamento,entra_faturamento,valor_faturado
+VD0301,2023-05-14,V006,C008,Bateria de Lítio,Armazenamento,3.0,9607.19,28821.57,5.0,pendente,MG,,28821.57,False,False,False,False,False,False,C008,False,False,False,2023,5,status_pendente,False,0.0
+VD0291,2024-01-06,V003,C001,Controlador de Carga,Armazenamento,9.0,645.61,5810.49,12.0,concluida,SP,cliente recorrente,5810.49,False,False,True,False,False,False,C002,True,False,False,2024,1,,True,5810.49
+VD0039,2020-12-04,V021,C005,Estrutura de Fixação,Instalação,21.0,407.59,8559.39,0.0,pendente,PR,ok,8559.39,False,False,False,False,False,False,C005,False,False,False,2020,12,status_pendente,False,0.0
+VD0176,2023-05-05,V009,C035,Estrutura de Fixação,Instalação,28.0,417.67,11694.76,0.0,concluida,PR,ok,11694.76,False,False,False,False,False,True,C035,False,False,False,2023,5,,True,11694.76
+VD0549,2022-10-04,V019,C007,Inversor Híbrido,Inversores,5.0,5935.45,29677.25,5.0,cancelada,BA,,29677.25,False,False,False,False,False,False,C007,False,False,False,2022,10,status_cancelada,False,0.0
+VD0486,2023-12-27,V017,C031,Painel Solar,Painéis,23.0,702.96,16168.08,5.0,concluida,PE,,16168.08,False,False,False,False,False,False,C031,False,False,False,2023,12,,True,16168.08
+VD0404,2024-04-19,V012,C007,Painel Solar,Painéis,-41.0,842.28,-34533.48,,concluida,BA,ok,-34533.48,False,True,False,False,False,True,C007,False,False,False,2024,4,quantidade_negativa,False,0.0
+VD0518,2021-08-16,V017,C016,Painel Solar,Painéis,34.0,757.48,25754.32,10.0,cancelada,PE,,25754.32,False,False,False,False,False,False,C016,False,False,False,2021,8,status_cancelada,False,0.0
+VD0121,2024-11-18,V005,C008,String Box,Instalação,4.0,513.29,2053.16,0.0,concluida,MG,,2053.16,False,False,False,False,False,True,C008,False,False,False,2024,11,,True,2053.16
+VD0264,2024-12-23,V005,C008,Bateria de Lítio,Armazenamento,3.0,8963.95,26891.85,0.0,concluida,MG,ok,26891.85,False,False,False,False,False,False,C009,True,False,False,2024,12,,True,26891.85
+VD0530,2024-09-30,V019,C010,Estrutura de Fixação,Instalação,16.0,454.38,7270.08,0.0,concluida,SP,ok,7270.08,False,False,False,False,False,True,C010,False,True,False,2024,9,,True,7270.08
+VD0032,2024-02-28,V012,C034,Inversor Híbrido,Inversores,1.0,5377.85,5377.85,0.0,concluida,BA,aguardando vistoria,5377.85,False,False,False,False,False,False,C034,False,False,False,2024,2,,True,5377.85
+VD0538,2023-04-18,V018,C014,Microinversor,Inversores,10.0,1338.53,13385.3,,concluida,GO,entrega agendada,13385.3,False,False,False,False,True,False,C014,False,False,False,2023,4,,True,13385.3
+VD0536,2024-06-22,V001,C038,Cabo Solar,Instalação,25.0,323.97,8099.25,0.0,concluida,CE,,8099.25,False,False,False,False,False,False,C038,False,False,False,2024,6,,True,8099.25
+VD0476,2022-04-30,V003,C019,Cabo Solar,Instalação,5.0,285.56,1427.8,3.0,concluida,SP,aguardando vistoria,1570.58,True,False,False,False,False,True,C019,False,False,False,2022,4,,True,1427.8
+VD0017,2022-02-27,V008,C035,Bateria de Lítio,Armazenamento,3.0,9914.47,29743.41,0.0,concluida,PR,ok,29743.41,False,False,False,False,False,False,C035,False,False,False,2022,2,,True,29743.41
+VD0087,2024-01-28,V006,C016,Bateria de Lítio,Armazenamento,4.0,8389.02,33556.08,0.0,cancelada,PE,,33556.08,False,False,False,False,False,False,C016,False,False,False,2024,1,status_cancelada,False,0.0
+VD0123,2024-03-08,V008,C005,Cabo Solar,Instalação,24.0,306.62,7358.88,0.0,concluida,PR,entrega agendada,7358.88,False,False,True,False,False,False,C005,False,False,False,2024,3,,True,7358.88
+VD0424,,V016,C016,Bateria de Lítio,Armazenamento,4.0,9914.52,39658.08,0.0,concluida,PE,entrega agendada,39658.08,False,False,False,False,False,False,C016,False,False,False,,,sem_data_valida,False,0.0
+VD0037,2024-06-08,V004,C029,String Box,Instalação,10.0,509.96,5099.6,0.0,devolvida,SP,cliente recorrente,5099.6,False,False,True,False,False,False,C029,False,True,False,2024,6,status_devolvida,False,0.0
+VD0041,,V020,C008,Estrutura de Fixação,Instalação,35.0,414.55,14509.25,0.0,cancelada,MG,,14509.25,False,False,False,False,False,False,C008,False,False,False,,,status_cancelada,False,0.0
+VD0560,2020-08-14,V012,C021,Painel Solar,Painéis,28.0,839.03,23492.84,,devolvida,BA,entrega agendada,23492.84,False,False,False,False,True,False,C021,False,False,False,2020,8,status_devolvida,False,0.0
+VD0407,2023-06-29,V020,C017,Painel Solar,Painéis,18.0,770.23,13864.14,8.0,devolvida,MG,,13864.14,False,False,False,False,False,False,C017,False,False,False,2023,6,status_devolvida,False,0.0
+VD0513,2020-04-30,V014,C038,Microinversor,Inversores,5.0,1534.96,7674.8,0.0,concluida,CE,,7674.8,False,False,False,False,False,False,C038,False,False,False,2020,4,,True,7674.8
+VD0110,2022-02-07,V004,C030,Cabo Solar,Instalação,38.0,340.4,12935.2,,concluida,SP,,12935.2,False,False,False,False,False,True,C030,False,False,False,2022,2,,True,12935.2
+VD0334,,V016,C031,Bateria de Lítio,Armazenamento,2.0,8839.02,17678.04,0.0,concluida,PE,,17678.04,False,False,False,False,False,False,C032,True,False,False,,,sem_data_valida,False,0.0
+VD0202,2022-06-14,V021,C005,Microinversor,Inversores,7.0,1434.57,10041.99,,pendente,PR,,10041.99,False,False,False,False,False,True,C005,False,False,False,2022,6,status_pendente,False,0.0
+VD0471,2022-08-15,V008,C005,String Box,Instalação,16.0,560.94,8975.04,0.0,pendente,PR,,8975.04,False,False,False,False,False,False,C006,True,False,False,2022,8,status_pendente,False,0.0
+VD0147,2024-09-01,V006,C017,Inversor Híbrido,Inversores,3.0,5631.23,16893.69,8.0,concluida,MG,,16893.69,False,False,False,False,False,False,C018,True,False,False,2024,9,,True,16893.69
+VD0060,2023-07-09,V011,C016,Estrutura de Fixação,Instalação,14.0,479.08,6707.12,,cancelada,PE,entrega agendada,6707.12,False,False,True,False,False,False,C016,False,False,False,2023,7,status_cancelada,False,0.0
+VD0501,2022-03-10,V013,C001,Controlador de Carga,Armazenamento,18.0,581.63,10469.34,0.0,concluida,SP,ok,10469.34,False,False,False,False,False,False,C002,True,False,False,2022,3,,True,10469.34
+VD0117,2023-06-04,V017,C016,Microinversor,Inversores,2.0,1376.81,2753.62,8.0,cancelada,PE,,2753.62,False,False,False,False,False,True,C016,False,False,False,2023,6,status_cancelada,False,0.0
+VD0434,2020-03-21,V012,C007,Controlador de Carga,Armazenamento,11.0,684.8,7532.8,8.0,cancelada,BA,aguardando vistoria,7532.8,False,False,False,False,False,True,C007,False,False,False,2020,3,status_cancelada,False,0.0
+VD0465,2023-09-26,V007,C017,Bateria de Lítio,Armazenamento,4.0,8433.93,33735.72,8.0,concluida,MG,entrega agendada,33735.72,False,False,False,False,False,False,C017,False,False,False,2023,9,,True,33735.72
+VD0367,2024-06-18,V021,C035,String Box,Instalação,9.0,618.83,5569.47,,cancelada,PR,,5569.47,False,False,False,False,False,True,C036,True,False,False,2024,6,status_cancelada,False,0.0
+VD0385,2020-08-13,V010,C012,Inversor Híbrido,Inversores,5.0,5001.91,25009.55,3.0,concluida,RS,,25009.55,False,False,False,False,False,False,C013,True,False,False,2020,8,,True,25009.55
+VD0040,2023-10-01,V006,C017,Bateria de Lítio,Armazenamento,1.0,10056.94,10056.94,10.0,concluida,MG,,10056.94,False,False,True,False,False,False,C017,False,False,False,2023,10,,True,10056.94
+VD0052,2023-05-29,V010,C012,Estrutura de Fixação,Instalação,36.0,379.59,13665.24,0.0,concluida,RS,aguardando vistoria,13665.24,False,False,False,False,False,False,C013,True,False,False,2023,5,,True,13665.24
+VD0320,2024-06-03,V011,C020,Cabo Solar,Instalação,29.0,305.96,8872.84,0.0,concluida,RS,entrega agendada,8872.84,False,False,False,False,False,False,C020,False,False,False,2024,6,,True,8872.84
+VD0335,2022-11-02,V007,C017,Cabo Solar,Instalação,15.0,285.7,4285.5,,cancelada,MG,,4285.5,False,False,False,False,False,False,C017,False,False,False,2022,11,status_cancelada,False,0.0
+VD0435,2021-05-08,V003,C019,Controlador de Carga,Armazenamento,16.0,648.84,10381.44,3.0,cancelada,SP,cliente recorrente,10381.44,False,False,True,False,False,False,C019,False,False,False,2021,5,status_cancelada,False,0.0
+VD0122,2023-04-18,V002,C019,Estrutura de Fixação,Instalação,36.0,477.46,17188.56,3.0,concluida,SP,,17188.56,False,False,False,False,False,True,C019,False,False,False,2023,4,,True,17188.56
+VD0120,2024-06-28,V005,C008,Controlador de Carga,Armazenamento,18.0,690.04,12420.72,0.0,concluida,MG,entrega agendada,12420.72,False,False,False,False,False,True,C008,False,False,False,2024,6,,True,12420.72
+VD0469,2023-09-25,V015,C038,Painel Solar,Painéis,34.0,792.81,26955.54,,pendente,CE,cliente recorrente,26955.54,False,False,False,False,False,False,C038,False,False,False,2023,9,status_pendente,False,0.0
+VD0505,2023-12-05,V014,C003,Bateria de Lítio,Armazenamento,1.0,9535.47,9535.47,0.0,concluida,CE,,9535.47,False,False,True,False,False,False,C003,False,False,False,2023,12,,True,9535.47
+VD0326,2023-05-20,V006,C028,String Box,Instalação,14.0,611.95,8567.3,0.0,pendente,MG,,8567.3,False,False,False,False,False,False,C028,False,False,False,2023,5,status_pendente,False,0.0
+VD0139,,V005,C028,Bateria de Lítio,Armazenamento,3.0,8272.78,24818.34,5.0,concluida,MG,aguardando vistoria,24818.34,False,False,False,False,False,True,C028,False,False,False,,,sem_data_valida,False,0.0
+VD0331,2022-06-19,V019,C030,Microinversor,Inversores,13.0,1559.55,20274.15,,concluida,SP,entrega agendada,20274.15,False,False,False,False,True,False,C030,False,False,False,2022,6,,True,20274.15
+VD0296,,V003,C019,Microinversor,Inversores,9.0,1470.51,13234.59,0.0,concluida,SP,,13234.59,False,False,True,True,False,False,C019,False,False,False,,,sem_data_valida,False,0.0
+VD0193,2022-09-23,V001,C011,Cabo Solar,Instalação,38.0,307.65,11690.7,0.0,concluida,SP,entrega agendada,11690.7,False,False,False,False,False,True,C011,False,False,False,2022,9,,True,11690.7
+VD0540,2023-11-17,V006,C028,String Box,Instalação,4.0,605.33,2421.32,,concluida,MG,,2179.19,True,False,False,False,True,False,C028,False,False,False,2023,11,,True,2421.32
+VD0005,2022-11-11,V019,C010,Microinversor,Inversores,6.0,1460.95,8765.7,0.0,concluida,SP,aguardando vistoria,8765.7,False,False,False,False,False,False,C010,False,True,False,2022,11,,True,8765.7
+VD0345,2024-04-06,V014,C037,String Box,Instalação,20.0,577.01,11540.2,,concluida,RS,,11540.2,False,False,True,False,True,True,C037,False,False,False,2024,4,,True,11540.2
+VD0347,2023-06-15,V006,C017,Cabo Solar,Instalação,19.0,298.91,5679.29,,devolvida,MG,ok,5679.29,False,False,False,False,False,False,C018,True,False,False,2023,6,status_devolvida,False,0.0
+VD0098,,V004,C034,Painel Solar,Painéis,34.0,739.64,25147.76,,concluida,BA,,25147.76,False,False,False,False,False,False,C034,False,False,False,,,sem_data_valida,False,0.0
+VD0350,2021-09-28,V008,C023,Estrutura de Fixação,Instalação,31.0,443.82,13758.42,0.0,concluida,PR,,13758.42,False,False,False,False,False,False,C024,True,False,False,2021,9,,True,13758.42
+VD0299,2023-10-02,V003,C016,Controlador de Carga,Armazenamento,19.0,674.65,12818.35,3.0,concluida,PE,,12818.35,False,False,False,False,False,True,C016,False,False,False,2023,10,,True,12818.35
+VD0095,2024-12-21,V020,C017,Painel Solar,Painéis,13.0,830.26,10793.38,10.0,concluida,MG,,10793.38,False,False,False,False,False,False,C018,True,False,False,2024,12,,True,10793.38
+VD0384,2020-06-08,V003,C001,Microinversor,Inversores,5.0,1574.23,7871.15,,concluida,SP,aguardando vistoria,7871.15,False,False,True,False,False,False,C001,False,False,False,2020,6,,True,7871.15
+VD0502,,V006,C017,Microinversor,Inversores,4.0,1324.72,5298.88,5.0,concluida,MG,cliente recorrente,5298.88,False,False,True,True,False,False,C018,True,False,False,,,sem_data_valida,False,0.0
+VD0329,2024-10-22,V017,C016,Controlador de Carga,Armazenamento,4.0,701.52,2806.08,12.0,concluida,PE,cliente recorrente,2806.08,False,False,False,False,False,True,C016,False,False,False,2024,10,,True,2806.08
+VD0355,2021-11-15,V003,C029,Painel Solar,Painéis,41.0,869.98,35669.18,0.0,concluida,SP,,35669.18,False,False,False,False,False,False,C029,False,True,False,2021,11,,True,35669.18
+VD0275,,V009,C005,Bateria de Lítio,Armazenamento,2.0,8737.98,17475.96,12.0,concluida,PR,,17475.96,False,False,False,True,False,True,C006,True,False,False,,,sem_data_valida,False,0.0
+VD0325,2023-03-04,V020,C017,Bateria de Lítio,Armazenamento,2.0,8575.91,17151.82,,concluida,MG,aguardando vistoria,17151.82,False,False,False,False,True,False,C018,True,False,False,2023,3,,True,17151.82
+VD0361,2023-11-02,V010,C012,Cabo Solar,Instalação,40.0,343.75,13750.0,0.0,concluida,RS,,13750.0,False,False,True,False,False,False,C012,False,False,False,2023,11,,True,13750.0
+VD0212,2024-03-12,V014,C038,Microinversor,Inversores,11.0,1407.76,15485.36,12.0,devolvida,CE,ok,15485.36,False,False,False,False,False,False,C038,False,False,False,2024,3,status_devolvida,False,0.0
+VD0116,2020-12-06,V004,C019,Inversor Híbrido,Inversores,5.0,5744.07,28720.35,0.0,concluida,SP,,28720.35,False,False,False,False,False,False,C019,False,False,False,2020,12,,True,28720.35
+VD0371,2023-01-27,V020,C028,Cabo Solar,Instalação,18.0,293.24,5278.32,,concluida,MG,ok,5278.32,False,False,False,False,False,False,C028,False,False,False,2023,1,,True,5278.32
+VD0466,2022-08-16,V021,C016,Controlador de Carga,Armazenamento,3.0,715.5,2146.5,,pendente,PE,cliente recorrente,2146.5,False,False,False,False,False,True,C016,False,False,False,2022,8,status_pendente,False,0.0
+VD0179,2021-08-04,V012,C021,Cabo Solar,Instalação,31.0,350.45,10863.95,,concluida,BA,,10863.95,False,False,True,False,False,False,C022,True,False,False,2021,8,,True,10863.95
+VD0242,2023-08-16,V003,C025,String Box,Instalação,8.0,616.18,4929.44,0.0,pendente,SP,,4929.44,False,False,False,False,False,False,C025,False,False,False,2023,8,status_pendente,False,0.0
+VD0162,,V008,C005,Inversor Híbrido,Inversores,2.0,5900.56,11801.12,0.0,concluida,PR,,11801.12,False,False,False,False,False,False,C006,True,False,False,,,sem_data_valida,False,0.0
+VD0253,2021-10-11,V007,C028,Estrutura de Fixação,Instalação,22.0,421.09,9263.98,0.0,cancelada,MG,entrega agendada,9263.98,False,False,True,False,False,False,C028,False,False,False,2021,10,status_cancelada,False,0.0
+VD0402,2020-12-03,V010,C020,String Box,Instalação,12.0,575.83,6909.96,0.0,concluida,RS,entrega agendada,6909.96,False,False,True,False,False,True,C020,False,False,False,2020,12,,True,6909.96
+VD0457,,V012,C005,Controlador de Carga,Armazenamento,13.0,721.76,9382.88,0.0,concluida,PR,ok,9382.88,False,False,True,True,False,False,C005,False,False,False,,,sem_data_valida,False,0.0
+VD0485,2024-08-31,V003,C030,Cabo Solar,Instalação,24.0,290.59,6974.16,0.0,concluida,SP,cliente recorrente,6974.16,False,False,False,False,False,False,C030,False,False,False,2024,8,,True,6974.16
+VD0365,,V012,C021,Bateria de Lítio,Armazenamento,3.0,10181.31,30543.93,5.0,cancelada,BA,aguardando vistoria,30543.93,False,False,False,False,False,False,C021,False,False,False,,,status_cancelada,False,0.0
+VD0129,2024-04-25,V001,C011,Cabo Solar,Instalação,7.0,330.54,2313.78,0.0,concluida,SP,cliente recorrente,2313.78,False,False,False,False,False,True,C011,False,False,False,2024,4,,True,2313.78
+VD0189,2023-12-21,V002,C025,Microinversor,Inversores,2.0,1654.07,3308.14,0.0,concluida,SP,,3308.14,False,False,False,False,False,False,C025,False,False,False,2023,12,,True,3308.14
+VD0270,2021-03-03,V001,C019,Inversor Híbrido,Inversores,4.0,5898.26,23593.04,,concluida,SP,,23593.04,False,False,False,False,False,True,C019,False,False,False,2021,3,,True,23593.04
+VD0282,2020-06-03,V004,C025,Cabo Solar,Instalação,36.0,290.97,10474.92,8.0,pendente,SP,ok,10474.92,False,False,True,False,False,True,C025,False,False,False,2020,6,status_pendente,False,0.0
+VD0418,2021-10-20,V012,C021,Inversor Híbrido,Inversores,3.0,5555.64,16666.92,,concluida,BA,ok,16666.92,False,False,False,False,False,False,C022,True,False,False,2021,10,,True,16666.92
+VD0227,2022-11-06,V019,C029,Painel Solar,Painéis,9.0,762.08,6858.72,,cancelada,SP,,6858.72,False,False,True,False,False,False,C029,False,True,False,2022,11,status_cancelada,False,0.0
+VD0105,2024-12-03,V013,C021,Cabo Solar,Instalação,10.0,299.89,2998.9,0.0,concluida,BA,,2998.9,False,False,True,False,False,False,C022,True,False,False,2024,12,,True,2998.9
+VD0046,2024-06-11,V020,C017,Microinversor,Inversores,7.0,1606.45,11245.15,,concluida,MG,,11245.15,False,False,True,False,False,False,C017,False,False,False,2024,6,,True,11245.15
+VD0343,2021-12-11,V011,C012,Painel Solar,Painéis,36.0,776.64,27959.04,12.0,pendente,RS,,27959.04,False,False,False,False,False,True,C013,True,False,False,2021,12,status_pendente,False,0.0
+VD0133,2020-12-05,V010,C003,Inversor Híbrido,Inversores,5.0,5584.64,27923.2,,pendente,CE,entrega agendada,27923.2,False,False,False,False,False,False,C003,False,False,False,2020,12,status_pendente,False,0.0
+VD0076,2020-02-20,V021,C005,Controlador de Carga,Armazenamento,6.0,722.13,4332.78,10.0,concluida,PR,entrega agendada,4332.78,False,False,False,False,False,False,C006,True,False,False,2020,2,,True,4332.78
+VD0288,2022-09-08,V018,C033,Inversor Híbrido,Inversores,3.0,4720.37,14161.11,0.0,concluida,GO,entrega agendada,14161.11,False,False,True,False,False,False,C033,False,False,False,2022,9,,True,14161.11
+VD0552,2022-08-25,V020,C035,String Box,Instalação,5.0,625.67,3128.35,8.0,concluida,PR,ok,3128.35,False,False,False,False,False,False,C036,True,False,False,2022,8,,True,3128.35
+VD0294,2024-08-23,V010,C037,Bateria de Lítio,Armazenamento,4.0,8837.61,35350.44,10.0,pendente,RS,,35350.44,False,False,False,False,False,False,C037,False,False,False,2024,8,status_pendente,False,0.0
+VD0532,2022-09-06,V008,C035,Microinversor,Inversores,13.0,1313.9,17080.7,0.0,devolvida,PR,cliente recorrente,17080.7,False,False,True,False,False,True,C036,True,False,False,2022,9,status_devolvida,False,0.0
+VD0135,2024-02-09,V006,C028,Painel Solar,Painéis,36.0,745.6,26841.6,5.0,concluida,MG,,26841.6,False,False,True,False,False,False,C028,False,False,False,2024,2,,True,26841.6
+VD0450,2024-03-29,V014,C003,Cabo Solar,Instalação,-17.0,310.97,-5286.49,0.0,pendente,CE,aguardando vistoria,-5286.49,False,True,False,False,False,True,C004,True,False,False,2024,3,status_pendente,False,0.0
+VD0094,2023-12-27,V001,C025,Cabo Solar,Instalação,33.0,294.33,9712.89,,concluida,SP,cliente recorrente,9712.89,False,False,False,False,False,False,C025,False,False,False,2023,12,,True,9712.89
+VD0292,2024-02-01,V013,C021,Microinversor,Inversores,11.0,1332.51,14657.61,3.0,concluida,BA,,14657.61,False,False,False,False,False,False,C021,False,False,False,2024,2,,True,14657.61
+VD0310,2024-09-30,V003,C029,String Box,Instalação,20.0,535.67,10713.4,0.0,cancelada,SP,,10713.4,False,False,False,False,False,False,C029,False,True,False,2024,9,status_cancelada,False,0.0
+VD0322,2024-02-04,V011,C007,Bateria de Lítio,Armazenamento,4.0,9163.81,36655.24,,concluida,BA,,36655.24,False,False,True,False,True,False,C007,False,False,False,2024,2,,True,36655.24
+VD0208,2024-11-29,V004,C019,Painel Solar,Painéis,29.0,769.71,22321.59,0.0,concluida,SP,,22321.59,False,False,False,False,False,False,C019,False,False,False,2024,11,,True,22321.59
+VD0305,2021-11-02,V008,C005,Controlador de Carga,Armazenamento,17.0,663.69,11282.73,10.0,cancelada,PR,aguardando vistoria,11282.73,False,False,False,False,False,False,C005,False,False,False,2021,11,status_cancelada,False,0.0
+VD0372,2024-11-01,V011,C012,Inversor Híbrido,Inversores,1.0,5734.58,5734.58,8.0,concluida,RS,,5734.58,False,False,False,False,False,False,C012,False,False,False,2024,11,,True,5734.58
+VD0006,2020-04-19,V011,C037,Painel Solar,Painéis,27.0,890.38,24040.26,0.0,pendente,RS,cliente recorrente,24040.26,False,False,False,False,False,False,C037,False,False,False,2020,4,status_pendente,False,0.0
+VD0168,,V015,C037,Painel Solar,Painéis,45.0,828.16,37267.2,10.0,concluida,RS,,37267.2,False,False,False,False,False,False,C037,False,False,False,,,sem_data_valida,False,0.0
+VD0483,2023-10-30,V019,C020,Microinversor,Inversores,12.0,1599.12,19189.44,,concluida,RS,ok,19189.44,False,False,False,False,True,True,C020,False,False,False,2023,10,,True,19189.44
+VD0395,2021-09-30,V007,C029,Cabo Solar,Instalação,25.0,306.89,7672.25,0.0,concluida,SP,aguardando vistoria,7672.25,False,False,False,False,False,False,C029,False,True,False,2021,9,,True,7672.25
+VD0199,2021-01-08,V016,C016,Cabo Solar,Instalação,24.0,334.64,8031.36,5.0,pendente,PE,aguardando vistoria,8031.36,False,False,False,False,False,False,C016,False,False,False,2021,1,status_pendente,False,0.0
+VD0003,2023-09-10,V021,C016,Microinversor,Inversores,7.0,1439.3,10075.1,,concluida,PE,,10075.1,False,False,True,False,True,False,C016,False,False,False,2023,9,,True,10075.1
+VD0236,2020-08-03,V006,C028,Cabo Solar,Instalação,12.0,305.37,3664.44,0.0,concluida,MG,,3664.44,False,False,False,False,False,True,C028,False,False,False,2020,8,,True,3664.44
+VD0417,2024-04-16,V015,C026,Cabo Solar,Instalação,11.0,356.0,3916.0,3.0,concluida,CE,,3916.0,False,False,False,False,False,True,C026,False,False,False,2024,4,,True,3916.0
+VD0219,2024-09-21,V013,C021,Bateria de Lítio,Armazenamento,2.0,9115.78,18231.56,12.0,cancelada,BA,,20054.72,True,False,False,False,False,True,C022,True,False,False,2024,9,status_cancelada,False,0.0
+VD0055,2023-06-15,V014,C026,Bateria de Lítio,Armazenamento,2.0,10146.95,20293.9,12.0,cancelada,CE,,20293.9,False,False,False,False,False,True,C026,False,False,False,2023,6,status_cancelada,False,0.0
+VD0134,2022-02-02,V018,C033,Bateria de Lítio,Armazenamento,1.0,8498.23,8498.23,0.0,concluida,GO,cliente recorrente,8498.23,False,False,False,False,False,False,C033,False,False,False,2022,2,,True,8498.23
+VD0516,2024-01-17,V013,C021,Controlador de Carga,Armazenamento,19.0,583.46,11085.74,0.0,cancelada,BA,,11085.74,False,False,False,False,False,False,C021,False,False,False,2024,1,status_cancelada,False,0.0
+VD0366,2021-10-15,V019,C010,Cabo Solar,Instalação,8.0,332.57,2660.56,0.0,pendente,SP,aguardando vistoria,2660.56,False,False,False,False,False,False,C010,False,True,False,2021,10,status_pendente,False,0.0
+VD0200,2023-09-02,V020,C028,Microinversor,Inversores,2.0,1500.51,3001.02,0.0,concluida,MG,entrega agendada,3001.02,False,False,True,False,False,False,C028,False,False,False,2023,9,,True,3001.02
+VD0012,2024-03-03,V012,C034,String Box,Instalação,15.0,518.45,7776.75,,concluida,BA,,7776.75,False,False,False,False,False,False,C034,False,False,False,2024,3,,True,7776.75
+VD0429,2020-04-17,V021,C005,Painel Solar,Painéis,44.0,817.83,35984.52,0.0,concluida,PR,,35984.52,False,False,False,False,False,False,C006,True,False,False,2020,4,,True,35984.52
+VD0104,2024-01-01,V004,C030,Microinversor,Inversores,9.0,1331.61,11984.49,0.0,concluida,SP,ok,11984.49,False,False,False,False,False,False,C030,False,False,False,2024,1,,True,11984.49
+VD0441,2023-05-24,V001,C019,Controlador de Carga,Armazenamento,9.0,595.63,5360.67,,pendente,SP,ok,5360.67,False,False,False,False,False,False,C019,False,False,False,2023,5,status_pendente,False,0.0
+VD0058,2023-04-12,V005,C017,Controlador de Carga,Armazenamento,10.0,686.92,6869.2,,concluida,MG,,6869.2,False,False,False,False,False,False,C017,False,False,False,2023,4,,True,6869.2
+VD0254,2024-08-22,V004,C030,Estrutura de Fixação,Instalação,19.0,427.32,8119.08,,concluida,SP,cliente recorrente,8119.08,False,False,False,False,False,False,C030,False,False,False,2024,8,,True,8119.08
+VD0158,2022-03-03,V018,C033,Controlador de Carga,Armazenamento,8.0,687.46,5499.68,,concluida,GO,,5499.68,False,False,False,False,True,False,C033,False,False,False,2022,3,,True,5499.68
+VD0490,2024-06-26,V005,C005,Inversor Híbrido,Inversores,3.0,5180.16,15540.48,10.0,pendente,PR,,15540.48,False,False,False,False,False,False,C006,True,False,False,2024,6,status_pendente,False,0.0
+VD0175,2023-03-17,V004,C030,Cabo Solar,Instalação,8.0,280.93,2247.44,0.0,pendente,SP,ok,2247.44,False,False,False,False,False,False,C030,False,False,False,2023,3,status_pendente,False,0.0
+VD0249,2020-03-17,V003,C003,String Box,Instalação,6.0,584.39,3506.34,10.0,cancelada,CE,,4207.61,True,False,False,False,False,False,C004,True,False,False,2020,3,status_cancelada,False,0.0
+VD0237,2020-06-09,V004,C025,Cabo Solar,Instalação,37.0,299.69,11088.53,3.0,cancelada,SP,,11088.53,False,False,True,False,False,False,C025,False,False,False,2020,6,status_cancelada,False,0.0
+VD0047,2020-04-01,V003,C030,Cabo Solar,Instalação,29.0,346.51,10048.79,0.0,cancelada,SP,entrega agendada,10048.79,False,False,False,False,False,False,C030,False,False,False,2020,4,status_cancelada,False,0.0
+VD0295,2022-07-10,V001,C029,String Box,Instalação,13.0,531.32,6907.16,0.0,concluida,SP,,6907.16,False,False,False,False,False,False,C029,False,True,False,2022,7,,True,6907.16
+VD0152,2021-12-20,V014,C003,Estrutura de Fixação,Instalação,18.0,438.51,7893.18,0.0,concluida,CE,,7893.18,False,False,False,False,False,False,C004,True,False,False,2021,12,,True,7893.18
+VD0356,2020-10-03,V005,C028,Controlador de Carga,Armazenamento,17.0,602.38,10240.46,,concluida,MG,entrega agendada,10240.46,False,False,False,False,True,False,C028,False,False,False,2020,10,,True,10240.46
+VD0103,2020-03-24,V006,C017,Painel Solar,Painéis,24.0,843.03,20232.72,3.0,concluida,MG,,20232.72,False,False,False,False,False,False,C018,True,False,False,2020,3,,True,20232.72
+VD0061,2022-09-28,V004,C012,Microinversor,Inversores,12.0,1520.63,18247.56,8.0,concluida,RS,,18247.56,False,False,False,False,False,True,C013,True,False,False,2022,9,,True,18247.56
+VD0059,2024-03-10,V006,C028,Controlador de Carga,Armazenamento,16.0,615.54,9848.64,10.0,concluida,MG,,9848.64,False,False,False,False,False,False,C028,False,False,False,2024,3,,True,9848.64
+VD0298,2024-01-05,V021,C023,Estrutura de Fixação,Instalação,-13.0,419.02,-5447.26,0.0,concluida,PR,,-5447.26,False,True,False,False,False,True,C023,False,False,False,2024,1,quantidade_negativa,False,0.0
+VD0353,2024-05-10,V015,C038,Controlador de Carga,Armazenamento,17.0,695.29,11819.93,0.0,concluida,CE,,11819.93,False,False,True,False,False,False,C038,False,False,False,2024,5,,True,11819.93
+VD0137,2020-02-26,V013,C034,Inversor Híbrido,Inversores,1.0,5258.32,5258.32,,concluida,BA,cliente recorrente,5258.32,False,False,False,False,True,True,C034,False,False,True,2020,2,,True,5258.32
+VD0136,,V006,C016,Controlador de Carga,Armazenamento,-8.0,702.37,-5618.96,0.0,concluida,PE,,-5618.96,False,True,False,True,False,True,C016,False,False,False,,,quantidade_negativa,False,0.0
+VD0381,2023-08-31,V021,C035,Painel Solar,Painéis,24.0,741.17,17788.08,0.0,concluida,PR,,17788.08,False,False,False,False,False,False,C035,False,False,False,2023,8,,True,17788.08
+VD0245,2020-07-18,V007,C028,Painel Solar,Painéis,38.0,830.24,31549.12,0.0,concluida,MG,,31549.12,False,False,False,False,False,False,C028,False,False,False,2020,7,,True,31549.12
+VD0273,2024-05-12,V016,C016,Controlador de Carga,Armazenamento,4.0,666.05,2664.2,,concluida,PE,,2664.2,False,False,False,False,False,False,C016,False,False,False,2024,5,,True,2664.2
+VD0066,2022-12-25,V009,C023,Microinversor,Inversores,10.0,1475.38,14753.8,8.0,concluida,PR,,14753.8,False,False,False,False,False,False,C024,True,False,False,2022,12,,True,14753.8
+VD0248,2024-11-17,V016,C016,Painel Solar,Painéis,17.0,777.76,13221.92,,concluida,PE,,13221.92,False,False,False,False,True,False,C016,False,False,False,2024,11,,True,13221.92
+VD0408,2024-11-01,V009,C023,Bateria de Lítio,Armazenamento,1.0,10187.39,10187.39,0.0,concluida,PR,cliente recorrente,10187.39,False,False,False,False,False,False,C024,True,False,False,2024,11,,True,10187.39
+VD0383,2020-01-16,V003,C001,Painel Solar,Painéis,27.0,850.69,22968.63,8.0,cancelada,SP,,22968.63,False,False,False,False,False,False,C001,False,False,False,2020,1,status_cancelada,False,0.0
+VD0423,,V005,C017,Microinversor,Inversores,5.0,1507.58,7537.9,8.0,concluida,MG,ok,7537.9,False,False,False,False,False,False,C017,False,False,False,,,sem_data_valida,False,0.0
+VD0289,2024-03-23,V012,C007,Microinversor,Inversores,11.0,1461.76,16079.36,10.0,concluida,BA,,19295.23,True,False,False,False,False,False,C007,False,False,False,2024,3,,True,16079.36
+VD0071,2021-01-10,V001,C019,Controlador de Carga,Armazenamento,17.0,672.93,11439.81,10.0,concluida,SP,,11439.81,False,False,False,False,False,True,C019,False,False,False,2021,1,,True,11439.81
+VD0550,2021-05-08,V005,C012,Controlador de Carga,Armazenamento,9.0,667.92,6011.28,0.0,concluida,RS,,6011.28,False,False,False,False,False,True,C012,False,False,False,2021,5,,True,6011.28
+VD0109,2021-06-09,V005,C025,Cabo Solar,Instalação,23.0,281.26,6468.98,0.0,concluida,SP,entrega agendada,6468.98,False,False,False,False,False,False,C025,False,False,False,2021,6,,True,6468.98
+VD0217,2023-06-03,V002,C001,Painel Solar,Painéis,15.0,819.8,12297.0,0.0,devolvida,SP,aguardando vistoria,12297.0,False,False,True,False,False,False,C002,True,False,False,2023,6,status_devolvida,False,0.0
+VD0311,,V006,C017,String Box,Instalação,14.0,525.78,7360.92,,concluida,MG,,7360.92,False,False,False,True,False,False,C017,False,False,False,,,sem_data_valida,False,0.0
+VD0539,2024-03-20,V021,C035,Inversor Híbrido,Inversores,1.0,4806.97,4806.97,,concluida,PR,,4806.97,False,False,False,False,True,True,C035,False,False,False,2024,3,,True,4806.97
+VD0363,2022-08-19,V011,C020,Cabo Solar,Instalação,31.0,316.91,9824.21,0.0,concluida,RS,,9824.21,False,False,False,False,False,False,C020,False,False,False,2022,8,,True,9824.21
+VD0535,2021-11-02,V019,C029,Microinversor,Inversores,4.0,1478.91,5915.64,,concluida,SP,ok,5915.64,False,False,True,False,False,True,C029,False,True,False,2021,11,,True,5915.64
+VD0015,2024-05-03,V011,C020,Microinversor,Inversores,12.0,1472.09,17665.08,,concluida,RS,,17665.08,False,False,True,False,False,False,C020,False,False,False,2024,5,,True,17665.08
+VD0108,2021-08-26,V003,C001,Bateria de Lítio,Armazenamento,2.0,8721.81,17443.62,,cancelada,SP,cliente recorrente,17443.62,False,False,False,False,True,True,C001,False,False,False,2021,8,status_cancelada,False,0.0
+VD0191,2022-03-08,V005,C008,Bateria de Lítio,Armazenamento,4.0,9085.93,36343.72,0.0,concluida,MG,cliente recorrente,32709.35,True,False,True,False,False,False,C008,False,False,False,2022,3,,True,36343.72
+VD0038,2022-06-07,V006,C017,Cabo Solar,Instalação,17.0,308.4,5242.8,,concluida,MG,entrega agendada,5242.8,False,False,False,False,False,False,C017,False,False,False,2022,6,,True,5242.8
+VD0097,2022-10-31,V002,C019,Bateria de Lítio,Armazenamento,1.0,9643.42,9643.42,0.0,pendente,SP,,9643.42,False,False,False,False,False,False,C019,False,False,False,2022,10,status_pendente,False,0.0
+VD0100,,V004,C001,String Box,Instalação,4.0,578.19,2312.76,0.0,concluida,SP,,2312.76,False,False,True,True,False,False,C002,True,False,False,,,sem_data_valida,False,0.0
+VD0195,2022-09-06,V003,C030,Painel Solar,Painéis,35.0,829.43,29030.05,5.0,concluida,SP,,29030.05,False,False,False,False,False,False,C030,False,False,False,2022,9,,True,29030.05
+VD0141,2024-07-16,V015,C038,Bateria de Lítio,Armazenamento,3.0,9809.11,29427.33,0.0,pendente,CE,,29427.33,False,False,False,False,False,False,C038,False,False,False,2024,7,status_pendente,False,0.0
+VD0226,2022-04-02,V008,C023,Cabo Solar,Instalação,18.0,346.9,6244.2,,concluida,PR,,6868.62,True,False,False,False,False,False,C024,True,False,False,2022,4,,True,6244.2
+VD0421,2023-08-14,V007,C017,Cabo Solar,Instalação,-21.0,355.2,-7459.2,5.0,cancelada,MG,,-7459.2,False,True,False,False,False,False,C018,True,False,False,2023,8,status_cancelada,False,0.0
+VD0131,2020-11-13,V006,C008,Bateria de Lítio,Armazenamento,2.0,9893.52,19787.04,3.0,cancelada,MG,ok,19787.04,False,False,False,False,False,True,C008,False,False,False,2020,11,status_cancelada,False,0.0
+VD0374,2021-12-26,V016,C014,Estrutura de Fixação,Instalação,15.0,407.2,6108.0,8.0,concluida,GO,cliente recorrente,6108.0,False,False,False,False,False,False,C015,True,False,False,2021,12,,True,6108.0
+VD0442,2022-02-21,V001,C011,Estrutura de Fixação,Instalação,40.0,447.56,17902.4,0.0,concluida,SP,entrega agendada,17902.4,False,False,False,False,False,False,C011,False,False,False,2022,2,,True,17902.4
+VD0042,2022-01-03,V019,C025,Microinversor,Inversores,9.0,1477.19,13294.71,12.0,pendente,SP,ok,13294.71,False,False,True,False,False,False,C025,False,False,False,2022,1,status_pendente,False,0.0
+VD0124,2024-12-10,V013,C021,Estrutura de Fixação,Instalação,31.0,470.15,14574.65,,concluida,BA,,14574.65,False,False,False,False,True,False,C021,False,False,False,2024,12,,True,14574.65
+VD0283,2020-10-08,V008,C005,Controlador de Carga,Armazenamento,7.0,698.02,4886.14,0.0,pendente,PR,ok,4886.14,False,False,True,False,False,False,C005,False,False,False,2020,10,status_pendente,False,0.0
+VD0127,2020-05-24,V003,C030,Inversor Híbrido,Inversores,1.0,5506.52,5506.52,,cancelada,SP,,6057.17,True,False,False,False,False,True,C030,False,False,False,2020,5,status_cancelada,False,0.0
+VD0115,2020-07-10,V004,C030,Controlador de Carga,Armazenamento,20.0,680.93,13618.6,8.0,concluida,SP,,13618.6,False,False,False,False,False,False,C030,False,False,False,2020,7,,True,13618.6
+VD0522,2023-08-18,V014,C003,Bateria de Lítio,Armazenamento,3.0,10070.32,30210.96,,concluida,CE,entrega agendada,30210.96,False,False,False,False,True,True,C003,False,False,False,2023,8,,True,30210.96
+VD0511,2021-11-28,V006,C028,String Box,Instalação,4.0,569.06,2276.24,0.0,cancelada,MG,,2276.24,False,False,False,False,False,False,C028,False,False,False,2021,11,status_cancelada,False,0.0
+VD0499,2024-04-22,V004,C019,Inversor Híbrido,Inversores,4.0,5354.99,21419.96,8.0,concluida,SP,cliente recorrente,21419.96,False,False,False,False,False,False,C019,False,False,False,2024,4,,True,21419.96
+VD0432,2024-12-01,V016,C031,Inversor Híbrido,Inversores,3.0,5690.93,17072.79,10.0,cancelada,PE,ok,17072.79,False,False,False,False,False,False,C032,True,False,False,2024,12,status_cancelada,False,0.0
+VD0078,2023-01-04,V002,C030,Cabo Solar,Instalação,7.0,343.2,2402.4,,concluida,SP,,2402.4,False,False,True,False,False,False,C030,False,False,False,2023,1,,True,2402.4
+VD0357,2021-06-22,V011,C038,Microinversor,Inversores,5.0,1509.47,7547.35,0.0,pendente,CE,ok,7547.35,False,False,False,False,False,False,C038,False,False,False,2021,6,status_pendente,False,0.0
+VD0472,2024-01-05,V002,C001,Painel Solar,Painéis,17.0,812.36,13810.12,10.0,concluida,SP,,13810.12,False,False,False,False,False,False,C002,True,False,False,2024,1,,True,13810.12
+VD0503,2023-07-26,V008,C005,Bateria de Lítio,Armazenamento,2.0,8471.45,16942.9,5.0,concluida,PR,aguardando vistoria,16942.9,False,False,False,False,False,False,C005,False,False,False,2023,7,,True,16942.9
+VD0151,2024-08-11,V003,C001,Controlador de Carga,Armazenamento,7.0,691.78,4842.46,0.0,concluida,SP,ok,4842.46,False,False,True,False,False,False,C001,False,False,False,2024,8,,True,4842.46
+VD0048,2021-01-07,V020,C028,Estrutura de Fixação,Instalação,7.0,438.73,3071.11,0.0,concluida,MG,cliente recorrente,3071.11,False,False,False,False,False,False,C028,False,False,False,2021,1,,True,3071.11
+VD0313,2024-03-20,V006,C017,Inversor Híbrido,Inversores,1.0,4829.46,4829.46,0.0,pendente,MG,,4829.46,False,False,False,False,False,True,C017,False,False,False,2024,3,status_pendente,False,0.0
+VD0463,2024-11-23,V009,C005,Bateria de Lítio,Armazenamento,1.0,10110.8,10110.8,12.0,devolvida,PR,,10110.8,False,False,False,False,False,False,C006,True,False,False,2024,11,status_devolvida,False,0.0
+VD0328,2022-10-12,V013,C034,String Box,Instalação,7.0,544.8,3813.6,8.0,concluida,BA,,3813.6,False,False,True,False,False,False,C034,False,False,False,2022,10,,True,3813.6
+VD0332,2023-11-28,V021,C005,Controlador de Carga,Armazenamento,7.0,613.22,4292.54,,concluida,PR,,4292.54,False,False,False,False,False,False,C005,False,False,False,2023,11,,True,4292.54
+VD0398,2023-08-22,V005,C017,String Box,Instalação,8.0,535.33,4282.64,0.0,devolvida,MG,aguardando vistoria,4282.64,False,False,False,False,False,False,C017,False,False,False,2023,8,status_devolvida,False,0.0
+VD0534,2021-07-05,V004,C025,Microinversor,Inversores,14.0,1409.43,19732.02,10.0,concluida,SP,cliente recorrente,19732.02,False,False,True,False,False,True,C025,False,False,False,2021,7,,True,19732.02
+VD0448,2020-03-17,V015,C038,Controlador de Carga,Armazenamento,13.0,607.73,7900.49,12.0,cancelada,CE,,7900.49,False,False,False,False,False,True,C038,False,False,False,2020,3,status_cancelada,False,0.0
+VD0520,2023-09-27,V011,C030,Microinversor,Inversores,10.0,1422.09,14220.9,10.0,concluida,SP,,14220.9,False,False,False,False,False,False,C030,False,False,False,2023,9,,True,14220.9
+VD0257,2023-07-23,V016,C016,Inversor Híbrido,Inversores,5.0,4716.03,23580.15,,pendente,PE,aguardando vistoria,23580.15,False,False,False,False,True,True,C016,False,False,False,2023,7,status_pendente,False,0.0
+VD0464,2024-07-04,V002,C019,Bateria de Lítio,Armazenamento,4.0,9095.63,36382.52,0.0,concluida,SP,cliente recorrente,36382.52,False,False,False,False,False,False,C019,False,False,False,2024,7,,True,36382.52
+VD0420,2020-09-16,V003,C025,Microinversor,Inversores,9.0,1595.03,14355.27,,concluida,SP,,14355.27,False,False,False,False,False,False,C025,False,False,False,2020,9,,True,14355.27
+VD0451,,V008,C005,Bateria de Lítio,Armazenamento,3.0,8764.85,26294.55,,concluida,PR,,26294.55,False,False,False,True,False,True,C005,False,False,False,,,sem_data_valida,False,0.0
+VD0240,2024-03-30,V013,C007,String Box,Instalação,8.0,573.37,4586.96,0.0,pendente,BA,,4586.96,False,False,False,False,False,False,C007,False,False,False,2024,3,status_pendente,False,0.0
+VD0416,2022-05-28,V012,C007,Painel Solar,Painéis,26.0,806.02,20956.52,0.0,concluida,BA,ok,20956.52,False,False,False,False,False,False,C007,False,False,False,2022,5,,True,20956.52
+VD0089,2024-09-11,V002,C029,Cabo Solar,Instalação,9.0,314.77,2832.93,,pendente,SP,,2832.93,False,False,True,False,False,False,C029,False,True,False,2024,9,status_pendente,False,0.0
+VD0125,,V012,C034,String Box,Instalação,13.0,555.05,7215.65,,cancelada,BA,ok,7215.65,False,False,False,False,False,False,C034,False,False,False,,,status_cancelada,False,0.0
+VD0077,2023-08-11,V004,C030,Inversor Híbrido,Inversores,2.0,5252.45,10504.9,0.0,concluida,SP,entrega agendada,10504.9,False,False,True,False,False,False,C030,False,False,False,2023,8,,True,10504.9
+VD0467,2023-06-29,V005,C028,String Box,Instalação,7.0,548.71,3840.97,,concluida,MG,,3840.97,False,False,False,False,True,True,C028,False,False,False,2023,6,,True,3840.97
+VD0140,,V004,C019,Estrutura de Fixação,Instalação,29.0,426.43,12366.47,0.0,concluida,SP,,12366.47,False,False,False,False,False,False,C019,False,False,False,,,sem_data_valida,False,0.0
+VD0359,2022-07-31,V009,C005,String Box,Instalação,19.0,619.65,11773.35,8.0,devolvida,PR,,11773.35,False,False,False,False,False,False,C006,True,False,False,2022,7,status_devolvida,False,0.0
+VD0107,2021-07-16,V004,C010,Painel Solar,Painéis,24.0,888.68,21328.32,8.0,devolvida,SP,,21328.32,False,False,False,False,False,True,C010,False,True,False,2021,7,status_devolvida,False,0.0
+VD0316,2023-03-30,V006,C008,Inversor Híbrido,Inversores,5.0,4780.05,23900.25,,pendente,MG,cliente recorrente,23900.25,False,False,False,False,True,False,C009,True,False,False,2023,3,status_pendente,False,0.0
+VD0324,2024-06-10,V021,C005,Cabo Solar,Instalação,39.0,281.32,10971.48,10.0,pendente,PR,aguardando vistoria,10971.48,False,False,False,False,False,True,C005,False,False,False,2024,6,status_pendente,False,0.0
+VD0521,,V019,C030,Inversor Híbrido,Inversores,5.0,5851.35,29256.75,12.0,concluida,SP,entrega agendada,29256.75,False,False,False,False,False,False,C030,False,False,False,,,sem_data_valida,False,0.0
+VD0101,,V010,C020,Controlador de Carga,Armazenamento,13.0,717.66,9329.58,0.0,cancelada,RS,,9329.58,False,False,False,True,False,False,C020,False,False,False,,,status_cancelada,False,0.0
+VD0181,2021-03-21,V020,C017,Cabo Solar,Instalação,-7.0,346.26,-2423.82,12.0,concluida,MG,ok,-2423.82,False,True,False,False,False,False,C018,True,False,False,2021,3,quantidade_negativa,False,0.0
+VD0531,2020-06-24,V004,C021,Estrutura de Fixação,Instalação,5.0,408.8,2044.0,,devolvida,BA,entrega agendada,2044.0,False,False,False,False,False,False,C022,True,False,False,2020,6,status_devolvida,False,0.0
+VD0547,2023-12-01,V007,C017,Painel Solar,Painéis,43.0,885.83,38090.69,12.0,concluida,MG,,38090.69,False,False,False,False,False,False,C017,False,False,False,2023,12,,True,38090.69
+VD0411,,V004,C025,String Box,Instalação,3.0,526.97,1580.91,,concluida,SP,,1580.91,False,False,False,False,False,False,C025,False,False,False,,,sem_data_valida,False,0.0
+VD0259,2022-10-16,V001,C030,Controlador de Carga,Armazenamento,3.0,729.06,2187.18,3.0,concluida,SP,,2187.18,False,False,False,False,False,False,C030,False,False,False,2022,10,,True,2187.18
+VD0437,2024-09-23,V019,C010,Painel Solar,Painéis,46.0,805.01,37030.46,,concluida,SP,cliente recorrente,37030.46,False,False,False,False,False,False,C010,False,True,False,2024,9,,True,37030.46
+VD0188,2024-11-17,V007,C028,Cabo Solar,Instalação,22.0,356.03,7832.66,5.0,cancelada,MG,,7832.66,False,False,False,False,False,True,C028,False,False,False,2024,11,status_cancelada,False,0.0
+VD0008,,V021,C005,Inversor Híbrido,Inversores,1.0,5566.48,5566.48,0.0,concluida,PR,ok,5566.48,False,False,False,False,False,False,C006,True,False,False,,,sem_data_valida,False,0.0
+VD0111,2023-01-14,V009,C005,String Box,Instalação,4.0,532.26,2129.04,0.0,concluida,PR,cliente recorrente,2129.04,False,False,False,False,False,True,C005,False,False,False,2023,1,,True,2129.04
+VD0349,2024-10-11,V003,C019,Microinversor,Inversores,5.0,1615.64,8078.2,5.0,concluida,SP,,8078.2,False,False,True,False,False,False,C019,False,False,False,2024,10,,True,8078.2
+VD0009,2022-04-08,V003,C019,Inversor Híbrido,Inversores,2.0,5250.81,10501.62,3.0,concluida,SP,,105016.2,True,False,True,False,False,True,C019,False,False,False,2022,4,,True,10501.62
+VD0093,2021-08-12,V021,C005,Bateria de Lítio,Armazenamento,2.0,8782.07,17564.14,,concluida,PR,aguardando vistoria,17564.14,False,False,True,False,False,False,C005,False,False,False,2021,8,,True,17564.14
+VD0456,2020-05-27,V014,C026,Painel Solar,Painéis,38.0,831.79,31608.02,,concluida,CE,cliente recorrente,31608.02,False,False,False,False,True,False,C027,True,False,False,2020,5,,True,31608.02
+VD0274,2021-06-04,V001,C025,Painel Solar,Painéis,15.0,732.95,10994.25,0.0,concluida,SP,,10994.25,False,False,True,False,False,False,C025,False,False,False,2021,6,,True,10994.25
+VD0215,2023-08-13,V002,C011,Inversor Híbrido,Inversores,3.0,5517.47,16552.41,,concluida,SP,entrega agendada,14897.17,True,False,False,False,True,False,C011,False,False,False,2023,8,,True,16552.41
+VD0155,2021-05-28,V006,C008,Estrutura de Fixação,Instalação,28.0,438.76,12285.28,5.0,cancelada,MG,entrega agendada,12285.28,False,False,False,False,False,False,C008,False,False,False,2021,5,status_cancelada,False,0.0
+VD0403,,V006,C017,Painel Solar,Painéis,19.0,804.0,15276.0,,concluida,MG,,15276.0,False,False,False,False,True,False,C017,False,False,False,,,sem_data_valida,False,0.0
+VD0085,2020-06-17,V004,C025,Painel Solar,Painéis,27.0,894.69,24156.63,0.0,concluida,SP,cliente recorrente,24156.63,False,False,False,False,False,False,C025,False,False,False,2020,6,,True,24156.63
+VD0526,2023-11-24,V017,C016,Controlador de Carga,Armazenamento,11.0,702.85,7731.35,,concluida,PE,cliente recorrente,7731.35,False,False,False,False,False,False,C016,False,False,False,2023,11,,True,7731.35
+VD0126,2020-01-14,V006,C017,Cabo Solar,Instalação,19.0,343.25,6521.75,0.0,concluida,MG,,6521.75,False,False,False,False,False,False,C018,True,False,False,2020,1,,True,6521.75
+VD0265,2022-12-09,V017,C016,String Box,Instalação,16.0,509.27,8148.32,0.0,concluida,PE,entrega agendada,8148.32,False,False,True,False,False,False,C016,False,False,False,2022,12,,True,8148.32
+VD0340,2023-10-29,V014,C038,Estrutura de Fixação,Instalação,6.0,466.97,2801.82,0.0,concluida,CE,,2801.82,False,False,False,False,False,False,C038,False,False,False,2023,10,,True,2801.82
+VD0449,,V004,C019,Microinversor,Inversores,14.0,1363.99,19095.86,10.0,devolvida,SP,cliente recorrente,19095.86,False,False,False,True,False,False,C019,False,False,False,,,status_devolvida,False,0.0
+VD0454,2023-05-18,V005,C017,Controlador de Carga,Armazenamento,8.0,729.0,5832.0,12.0,cancelada,MG,entrega agendada,5832.0,False,False,False,False,False,False,C017,False,False,False,2023,5,status_cancelada,False,0.0
+VD0167,2024-02-13,V009,C003,Inversor Híbrido,Inversores,5.0,5278.73,26393.65,0.0,pendente,CE,aguardando vistoria,26393.65,False,False,False,False,False,False,C004,True,False,False,2024,2,status_pendente,False,0.0
+VD0159,2022-02-20,V012,C034,Estrutura de Fixação,Instalação,16.0,481.13,7698.08,10.0,cancelada,BA,aguardando vistoria,7698.08,False,False,False,False,False,True,C034,False,False,False,2022,2,status_cancelada,False,0.0
+VD0500,2023-05-24,V003,C030,Inversor Híbrido,Inversores,3.0,5293.81,15881.43,8.0,concluida,SP,aguardando vistoria,15881.43,False,False,False,False,False,False,C030,False,False,False,2023,5,,True,15881.43
+VD0369,2023-04-18,V005,C011,Controlador de Carga,Armazenamento,12.0,643.75,7725.0,,concluida,SP,aguardando vistoria,7725.0,False,False,False,False,True,True,C011,False,False,False,2023,4,,True,7725.0
+VD0368,2022-04-02,V006,C017,Microinversor,Inversores,12.0,1458.38,17500.56,3.0,concluida,MG,cliente recorrente,17500.56,False,False,True,False,False,False,C017,False,False,False,2022,4,,True,17500.56
+VD0342,2021-11-23,V005,C028,Inversor Híbrido,Inversores,2.0,4695.05,9390.1,,pendente,MG,entrega agendada,9390.1,False,False,False,False,False,False,C028,False,False,False,2021,11,status_pendente,False,0.0
+VD0439,2023-05-01,V019,C019,Cabo Solar,Instalação,16.0,293.25,4692.0,,concluida,SP,,4692.0,False,False,True,False,False,False,C019,False,False,False,2023,5,,True,4692.0
+VD0007,2024-06-07,V020,C008,Microinversor,Inversores,13.0,1494.56,19429.28,5.0,devolvida,MG,,194292.8,True,False,True,False,False,False,C008,False,False,False,2024,6,status_devolvida,False,0.0
+VD0280,,V011,C020,Controlador de Carga,Armazenamento,9.0,718.08,6462.72,,concluida,RS,cliente recorrente,6462.72,False,False,False,True,True,False,C020,False,False,False,,,sem_data_valida,False,0.0
+VD0504,2024-09-20,V017,C031,String Box,Instalação,19.0,626.66,11906.54,0.0,pendente,PE,,11906.54,False,False,False,False,False,True,C032,True,False,False,2024,9,status_pendente,False,0.0
+VD0113,2020-04-01,V020,C008,Inversor Híbrido,Inversores,2.0,5673.53,11347.06,0.0,concluida,MG,aguardando vistoria,11347.06,False,False,False,False,False,False,C009,True,False,False,2020,4,,True,11347.06
+VD0557,2024-03-12,V009,C023,String Box,Instalação,12.0,630.08,7560.96,0.0,devolvida,PR,,8317.06,True,False,False,False,False,False,C023,False,False,False,2024,3,status_devolvida,False,0.0
+VD0362,2023-06-09,V020,C017,Microinversor,Inversores,2.0,1404.09,2808.18,3.0,concluida,MG,,2808.18,False,False,True,False,False,False,C018,True,False,False,2023,6,,True,2808.18
+VD0468,2024-09-25,V012,C007,Cabo Solar,Instalação,9.0,325.8,2932.2,,pendente,BA,ok,2932.2,False,False,False,False,False,False,C007,False,False,False,2024,9,status_pendente,False,0.0
+VD0262,2022-01-07,V014,C038,Estrutura de Fixação,Instalação,29.0,400.28,11608.12,,concluida,CE,,11608.12,False,False,False,False,True,True,C038,False,False,False,2022,1,,True,11608.12
+VD0096,2021-06-16,V014,C038,Microinversor,Inversores,14.0,1588.9,22244.6,0.0,concluida,CE,entrega agendada,22244.6,False,False,False,False,False,False,C038,False,False,False,2021,6,,True,22244.6
+VD0090,2023-06-03,V021,C005,Estrutura de Fixação,Instalação,24.0,415.56,9973.44,0.0,concluida,PR,,9973.44,False,False,True,False,False,False,C005,False,False,False,2023,6,,True,9973.44
+VD0231,2020-09-23,V016,C014,Cabo Solar,Instalação,8.0,303.21,2425.68,8.0,devolvida,GO,,2425.68,False,False,False,False,False,False,C014,False,False,False,2020,9,status_devolvida,False,0.0
+VD0269,,V017,C031,Microinversor,Inversores,3.0,1527.96,4583.88,0.0,concluida,PE,,4583.88,False,False,False,True,False,False,C032,True,False,False,,,sem_data_valida,False,0.0
+VD0436,,V008,C035,Bateria de Lítio,Armazenamento,-3.0,9662.08,-28986.24,0.0,concluida,PR,aguardando vistoria,-28986.24,False,True,False,True,False,False,C035,False,False,False,,,quantidade_negativa,False,0.0
+VD0443,2024-10-22,V016,C016,Painel Solar,Painéis,21.0,862.73,18117.33,,devolvida,PE,entrega agendada,18117.33,False,False,False,False,False,False,C016,False,False,False,2024,10,status_devolvida,False,0.0
+VD0075,2023-08-07,V009,C005,Cabo Solar,Instalação,11.0,288.3,3171.3,0.0,concluida,PR,aguardando vistoria,3171.3,False,False,True,False,False,False,C006,True,False,False,2023,8,,True,3171.3
+VD0377,2021-03-11,V003,C029,Cabo Solar,Instalação,12.0,341.67,4100.04,,concluida,SP,cliente recorrente,4100.04,False,False,False,False,False,False,C029,False,True,False,2021,3,,True,4100.04
+VD0220,2020-01-26,V011,C020,Controlador de Carga,Armazenamento,17.0,726.6,12352.2,0.0,concluida,RS,ok,12352.2,False,False,False,False,False,True,C020,False,False,False,2020,1,,True,12352.2
+VD0426,2022-09-11,V013,C021,Cabo Solar,Instalação,26.0,356.44,9267.44,0.0,concluida,BA,entrega agendada,9267.44,False,False,True,False,False,True,C021,False,False,False,2022,9,,True,9267.44
+VD0062,2023-05-24,V013,C021,Bateria de Lítio,Armazenamento,1.0,8422.82,8422.82,0.0,pendente,BA,,8422.82,False,False,False,False,False,False,C022,True,False,False,2023,5,status_pendente,False,0.0
+VD0197,,V013,C028,String Box,Instalação,12.0,541.64,6499.68,12.0,concluida,MG,aguardando vistoria,6499.68,False,False,False,False,False,False,C028,False,False,False,,,sem_data_valida,False,0.0
+VD0114,2024-02-19,V021,C005,Painel Solar,Painéis,23.0,868.88,19984.24,5.0,concluida,PR,aguardando vistoria,19984.24,False,False,False,False,False,False,C006,True,False,False,2024,2,,True,19984.24
+VD0278,2024-05-08,V014,C038,Painel Solar,Painéis,12.0,843.73,10124.76,,concluida,CE,aguardando vistoria,10124.76,False,False,True,False,False,False,C038,False,False,False,2024,5,,True,10124.76
+VD0036,,V005,C038,Estrutura de Fixação,Instalação,22.0,392.23,8629.06,,concluida,CE,,8629.06,False,False,False,True,False,True,C038,False,False,False,,,sem_data_valida,False,0.0
+VD0216,2022-06-18,V016,C016,Inversor Híbrido,Inversores,3.0,5839.34,17518.02,5.0,cancelada,PE,,17518.02,False,False,False,False,False,False,C016,False,False,False,2022,6,status_cancelada,False,0.0
+VD0541,2021-08-31,V003,C025,Controlador de Carga,Armazenamento,7.0,581.14,4067.98,,concluida,SP,,4067.98,False,False,False,False,False,False,C025,False,False,False,2021,8,,True,4067.98
+VD0161,2024-08-29,V008,C005,Microinversor,Inversores,4.0,1414.34,5657.36,0.0,concluida,PR,aguardando vistoria,5657.36,False,False,False,False,False,False,C005,False,False,False,2024,8,,True,5657.36
+VD0083,2023-03-24,V013,C007,Cabo Solar,Instalação,14.0,334.97,4689.58,0.0,cancelada,BA,,4689.58,False,False,False,False,False,False,C007,False,False,False,2023,3,status_cancelada,False,0.0
+VD0344,,V003,C019,Painel Solar,Painéis,10.0,837.22,8372.2,12.0,cancelada,SP,,8372.2,False,False,False,False,False,False,C019,False,False,False,,,status_cancelada,False,0.0
+VD0171,2024-05-19,V018,C033,String Box,Instalação,10.0,624.75,6247.5,8.0,concluida,GO,aguardando vistoria,6247.5,False,False,False,False,False,False,C033,False,False,False,2024,5,,True,6247.5
+VD0410,2023-09-09,V008,C003,Controlador de Carga,Armazenamento,8.0,609.83,4878.64,,concluida,CE,aguardando vistoria,4878.64,False,False,False,False,False,True,C004,True,False,False,2023,9,,True,4878.64
+VD0553,2020-09-14,V007,C008,Microinversor,Inversores,5.0,1378.17,6890.85,0.0,concluida,MG,ok,6890.85,False,False,False,False,False,True,C009,True,False,False,2020,9,,True,6890.85
+VD0271,2023-06-29,V007,C017,Bateria de Lítio,Armazenamento,2.0,8735.31,17470.62,,concluida,MG,ok,17470.62,False,False,False,False,True,False,C017,False,False,False,2023,6,,True,17470.62
+VD0182,2024-04-02,V010,C012,Controlador de Carga,Armazenamento,4.0,723.09,2892.36,,concluida,RS,,2892.36,False,False,True,False,False,False,C012,False,False,False,2024,4,,True,2892.36
+VD0177,2021-11-16,V017,C016,Estrutura de Fixação,Instalação,16.0,400.7,6411.2,5.0,concluida,PE,,6411.2,False,False,False,False,False,True,C016,False,False,False,2021,11,,True,6411.2
+VD0462,2024-09-10,V005,C017,Bateria de Lítio,Armazenamento,3.0,8116.19,24348.57,0.0,concluida,MG,aguardando vistoria,24348.57,False,False,True,False,False,False,C017,False,False,False,2024,9,,True,24348.57
+VD0525,2021-01-07,V005,C012,Microinversor,Inversores,13.0,1401.96,18225.48,,concluida,RS,,21870.58,True,False,False,False,True,False,C013,True,False,False,2021,1,,True,18225.48
+VD0446,2024-08-21,V009,C023,Cabo Solar,Instalação,8.0,314.02,2512.16,0.0,concluida,PR,,2512.16,False,False,False,False,False,True,C023,False,False,False,2024,8,,True,2512.16
+VD0214,,V001,C025,Bateria de Lítio,Armazenamento,1.0,9748.53,9748.53,0.0,concluida,SP,aguardando vistoria,9748.53,False,False,False,True,False,True,C025,False,False,False,,,sem_data_valida,False,0.0
+VD0178,2022-09-19,V003,C030,Bateria de Lítio,Armazenamento,4.0,8031.28,32125.12,,concluida,SP,aguardando vistoria,32125.12,False,False,False,False,True,False,C030,False,False,False,2022,9,,True,32125.12
+VD0351,2024-10-09,V021,C005,Microinversor,Inversores,10.0,1619.49,16194.9,0.0,concluida,PR,,16194.9,False,False,True,False,False,False,C006,True,False,False,2024,10,,True,16194.9
+VD0099,2022-10-07,V002,C030,Controlador de Carga,Armazenamento,4.0,703.33,2813.32,,concluida,SP,,2813.32,False,False,True,False,False,False,C030,False,False,False,2022,10,,True,2813.32
+VD0458,2023-05-31,V003,C001,Estrutura de Fixação,Instalação,29.0,458.56,13298.24,0.0,cancelada,SP,,13298.24,False,False,False,False,False,False,C001,False,False,False,2023,5,status_cancelada,False,0.0
+VD0021,2022-07-20,V010,C012,Cabo Solar,Instalação,38.0,294.17,11178.46,0.0,concluida,RS,,11178.46,False,False,False,False,False,False,C012,False,False,False,2022,7,,True,11178.46
+VD0519,2024-08-01,V018,C033,Bateria de Lítio,Armazenamento,3.0,8684.73,26054.19,0.0,pendente,GO,aguardando vistoria,26054.19,False,False,True,False,False,False,C033,False,False,False,2024,8,status_pendente,False,0.0
+VD0183,2022-01-24,V001,C030,Estrutura de Fixação,Instalação,37.0,465.22,17213.14,12.0,concluida,SP,entrega agendada,17213.14,False,False,False,False,False,False,C030,False,False,False,2022,1,,True,17213.14
+VD0543,2022-08-13,V021,C021,Controlador de Carga,Armazenamento,12.0,710.33,8523.96,0.0,cancelada,BA,,8523.96,False,False,False,False,False,False,C022,True,False,False,2022,8,status_cancelada,False,0.0
+VD0235,2021-08-05,V018,C033,Painel Solar,Painéis,17.0,842.25,14318.25,,concluida,GO,,14318.25,False,False,False,False,False,False,C033,False,False,False,2021,8,,True,14318.25
+VD0160,2024-01-01,V020,C016,Bateria de Lítio,Armazenamento,2.0,8726.22,17452.44,0.0,concluida,PE,,17452.44,False,False,False,False,False,False,C016,False,False,False,2024,1,,True,17452.44
+VD0473,2023-09-04,V020,C028,Controlador de Carga,Armazenamento,9.0,603.68,5433.12,0.0,concluida,MG,entrega agendada,5433.12,False,False,True,False,False,False,C028,False,False,False,2023,9,,True,5433.12
+VD0196,2020-01-14,V006,C017,Microinversor,Inversores,7.0,1316.96,9218.72,0.0,concluida,MG,aguardando vistoria,9218.72,False,False,False,False,False,False,C018,True,False,False,2020,1,,True,9218.72
+VD0198,2020-05-18,V009,C005,Controlador de Carga,Armazenamento,20.0,627.83,12556.6,,concluida,PR,cliente recorrente,12556.6,False,False,False,False,True,False,C005,False,False,False,2020,5,,True,12556.6
+VD0056,,V016,C016,String Box,Instalação,20.0,530.2,10604.0,0.0,devolvida,PE,aguardando vistoria,10604.0,False,False,False,False,False,False,C016,False,False,False,,,status_devolvida,False,0.0
+VD0218,2023-02-18,V016,C016,Painel Solar,Painéis,32.0,849.89,27196.48,12.0,cancelada,PE,entrega agendada,27196.48,False,False,False,False,False,False,C016,False,False,False,2023,2,status_cancelada,False,0.0
+VD0146,2022-04-30,V003,C030,String Box,Instalação,4.0,619.9,2479.6,,concluida,SP,,2479.6,False,False,False,False,False,False,C030,False,False,False,2022,4,,True,2479.6
+VD0084,2022-03-24,V020,C008,Controlador de Carga,Armazenamento,7.0,595.12,4165.84,12.0,concluida,MG,aguardando vistoria,4165.84,False,False,False,False,False,False,C009,True,False,False,2022,3,,True,4165.84
+VD0319,2020-12-16,V004,C019,Inversor Híbrido,Inversores,2.0,5916.34,11832.68,0.0,concluida,SP,entrega agendada,11832.68,False,False,False,False,False,False,C019,False,False,False,2020,12,,True,11832.68
+VD0268,2024-03-09,V017,C031,Painel Solar,Painéis,48.0,749.31,35966.88,5.0,cancelada,PE,,35966.88,False,False,False,False,False,False,C031,False,False,False,2024,3,status_cancelada,False,0.0
+VD0386,2023-06-21,V015,C003,Controlador de Carga,Armazenamento,4.0,614.39,2457.56,0.0,concluida,CE,,2457.56,False,False,False,False,False,False,C004,True,False,False,2023,6,,True,2457.56
+VD0266,2024-09-01,V008,C005,Controlador de Carga,Armazenamento,17.0,651.2,11070.4,8.0,devolvida,PR,,11070.4,False,False,True,False,False,False,C006,True,False,False,2024,9,status_devolvida,False,0.0
+VD0321,2021-11-04,V016,C007,Inversor Híbrido,Inversores,2.0,5269.18,10538.36,,concluida,BA,cliente recorrente,10538.36,False,False,True,False,False,False,C007,False,False,False,2021,11,,True,10538.36
+VD0144,2024-05-22,V009,C035,Controlador de Carga,Armazenamento,14.0,587.5,8225.0,0.0,concluida,PR,aguardando vistoria,8225.0,False,False,False,False,False,False,C035,False,False,False,2024,5,,True,8225.0
+VD0555,2021-05-25,V012,C023,Bateria de Lítio,Armazenamento,3.0,9575.24,28725.72,0.0,concluida,PR,,28725.72,False,False,False,False,False,False,C023,False,False,False,2021,5,,True,28725.72
+VD0065,2022-05-21,V010,C035,String Box,Instalação,10.0,531.18,5311.8,,concluida,PR,aguardando vistoria,5311.8,False,False,False,False,False,False,C036,True,False,False,2022,5,,True,5311.8
+VD0304,2021-11-21,V010,C037,Cabo Solar,Instalação,23.0,305.18,7019.14,,concluida,RS,ok,7019.14,False,False,False,False,False,False,C037,False,False,False,2021,11,,True,7019.14
+VD0004,2022-07-16,V014,C038,Controlador de Carga,Armazenamento,6.0,611.8,3670.8,,concluida,CE,,3670.8,False,False,False,False,False,False,C038,False,False,False,2022,7,,True,3670.8
+VD0413,2020-04-15,V007,C008,Estrutura de Fixação,Instalação,28.0,475.56,13315.68,10.0,concluida,MG,cliente recorrente,13315.68,False,False,False,False,False,False,C008,False,False,False,2020,4,,True,13315.68
+VD0067,2020-04-09,V006,C017,Estrutura de Fixação,Instalação,39.0,400.45,15617.55,0.0,cancelada,MG,,15617.55,False,False,True,False,False,False,C018,True,False,False,2020,4,status_cancelada,False,0.0
+VD0086,,V020,C017,Microinversor,Inversores,4.0,1360.59,5442.36,0.0,concluida,MG,,5442.36,False,False,True,True,False,False,C018,True,False,False,,,sem_data_valida,False,0.0
+VD0024,2021-11-24,V008,C014,Controlador de Carga,Armazenamento,4.0,618.1,2472.4,0.0,concluida,GO,ok,2472.4,False,False,False,False,False,False,C015,True,False,False,2021,11,,True,2472.4
+VD0209,2024-12-14,V019,C025,String Box,Instalação,3.0,599.57,1798.71,5.0,concluida,SP,,1798.71,False,False,False,False,False,False,C025,False,False,False,2024,12,,True,1798.71
+VD0163,2020-06-12,V003,C025,Painel Solar,Painéis,33.0,812.06,26797.98,10.0,concluida,SP,,26797.98,False,False,False,False,False,True,C025,False,False,False,2020,6,,True,26797.98
+VD0394,2024-09-16,V007,C017,Controlador de Carga,Armazenamento,4.0,673.6,2694.4,0.0,pendente,MG,ok,2694.4,False,False,False,False,False,True,C017,False,False,False,2024,9,status_pendente,False,0.0
+VD0438,2022-09-29,V020,C008,String Box,Instalação,4.0,579.82,2319.28,,concluida,MG,,2319.28,False,False,False,False,False,False,C009,True,False,False,2022,9,,True,2319.28
+VD0203,2020-08-30,V010,C020,Painel Solar,Painéis,43.0,851.28,36605.04,3.0,concluida,RS,,36605.04,False,False,False,False,False,True,C020,False,False,False,2020,8,,True,36605.04
+VD0401,2022-08-20,V011,C020,Cabo Solar,Instalação,37.0,297.64,11012.68,3.0,concluida,RS,,11012.68,False,False,False,False,False,False,C020,False,False,False,2022,8,,True,11012.68
+VD0375,2021-09-11,V005,C008,Controlador de Carga,Armazenamento,3.0,680.56,2041.68,0.0,devolvida,MG,,2041.68,False,False,True,False,False,False,C009,True,False,False,2021,9,status_devolvida,False,0.0
+VD0185,2024-07-03,V019,C029,Controlador de Carga,Armazenamento,17.0,676.41,11498.97,,devolvida,SP,,11498.97,False,False,True,False,False,False,C029,False,True,False,2024,7,status_devolvida,False,0.0
+VD0019,2024-08-14,V002,C030,Microinversor,Inversores,7.0,1639.47,11476.29,0.0,concluida,SP,,11476.29,False,False,False,False,False,False,C030,False,False,False,2024,8,,True,11476.29
+VD0033,2021-11-18,V008,C005,Inversor Híbrido,Inversores,2.0,5568.98,11137.96,0.0,concluida,PR,,11137.96,False,False,False,False,False,True,C005,False,False,False,2021,11,,True,11137.96
+VD0527,2020-02-29,V006,C008,Estrutura de Fixação,Instalação,11.0,447.04,4917.44,0.0,pendente,MG,,4917.44,False,False,False,False,False,True,C009,True,False,False,2020,2,status_pendente,False,0.0
+VD0475,2023-07-06,V001,C025,Microinversor,Inversores,3.0,1412.5,4237.5,0.0,concluida,SP,,4237.5,False,False,True,False,False,False,C025,False,False,False,2023,7,,True,4237.5
+VD0492,2024-01-04,V002,C030,Inversor Híbrido,Inversores,3.0,4976.9,14930.7,10.0,concluida,SP,entrega agendada,16423.77,True,False,True,False,False,False,C030,False,False,False,2024,1,,True,14930.7
+VD0232,2022-03-29,V011,C037,Inversor Híbrido,Inversores,4.0,5784.42,23137.68,3.0,concluida,RS,cliente recorrente,23137.68,False,False,False,False,False,False,C037,False,False,False,2022,3,,True,23137.68
+VD0247,2020-03-25,V012,C021,Microinversor,Inversores,4.0,1553.55,6214.2,,concluida,BA,,6214.2,False,False,False,False,False,False,C022,True,False,False,2020,3,,True,6214.2
+VD0482,,V021,C035,Estrutura de Fixação,Instalação,22.0,427.82,9412.04,0.0,concluida,PR,,9412.04,False,False,False,False,False,False,C035,False,False,False,,,sem_data_valida,False,0.0
+VD0276,2021-09-27,V015,C026,String Box,Instalação,15.0,601.48,9022.2,0.0,concluida,CE,entrega agendada,9022.2,False,False,False,False,False,False,C026,False,False,False,2021,9,,True,9022.2
+VD0474,2024-08-04,V013,C007,Bateria de Lítio,Armazenamento,1.0,8405.86,8405.86,5.0,concluida,BA,,8405.86,False,False,True,False,False,True,C007,False,False,False,2024,8,,True,8405.86
+VD0444,2023-12-08,V011,C012,String Box,Instalação,8.0,617.02,4936.16,0.0,concluida,RS,ok,4936.16,False,False,True,False,False,False,C012,False,False,False,2023,12,,True,4936.16
+VD0207,2020-05-17,V010,C037,String Box,Instalação,19.0,518.75,9856.25,10.0,concluida,RS,,9856.25,False,False,False,False,False,False,C037,False,False,False,2020,5,,True,9856.25
+VD0148,2020-03-29,V008,C005,Painel Solar,Painéis,8.0,882.33,7058.64,0.0,concluida,PR,cliente recorrente,7058.64,False,False,False,False,False,False,C006,True,False,False,2020,3,,True,7058.64
+VD0035,2020-06-18,V008,C005,Estrutura de Fixação,Instalação,32.0,391.43,12525.76,0.0,pendente,PR,,12525.76,False,False,False,False,False,False,C006,True,False,False,2020,6,status_pendente,False,0.0
+VD0187,2022-09-27,V007,C028,Estrutura de Fixação,Instalação,40.0,407.43,16297.2,10.0,pendente,MG,ok,16297.2,False,False,False,False,False,False,C028,False,False,False,2022,9,status_pendente,False,0.0
+VD0229,2022-05-11,V004,C011,Cabo Solar,Instalação,39.0,289.07,11273.73,0.0,concluida,SP,,11273.73,False,False,False,False,False,False,C011,False,False,False,2022,5,,True,11273.73
+VD0256,2024-10-15,V001,C017,Cabo Solar,Instalação,33.0,319.13,10531.29,0.0,concluida,MG,cliente recorrente,10531.29,False,False,False,False,False,False,C017,False,False,False,2024,10,,True,10531.29
+VD0224,2024-09-04,V017,C031,String Box,Instalação,-9.0,548.03,-4932.27,0.0,concluida,PE,ok,-4932.27,False,True,False,False,False,False,C032,True,False,False,2024,9,quantidade_negativa,False,0.0
+VD0544,2022-07-05,V001,C025,Bateria de Lítio,Armazenamento,2.0,9487.96,18975.92,,cancelada,SP,,18975.92,False,False,False,False,True,False,C025,False,False,False,2022,7,status_cancelada,False,0.0
+VD0206,2021-10-13,V008,C034,Controlador de Carga,Armazenamento,8.0,593.68,4749.44,0.0,concluida,BA,ok,4749.44,False,False,False,False,False,False,C034,False,False,False,2021,10,,True,4749.44
+VD0430,2022-10-25,V001,C025,Controlador de Carga,Armazenamento,7.0,599.97,4199.79,,concluida,SP,,4199.79,False,False,False,False,True,False,C025,False,False,False,2022,10,,True,4199.79
+VD0380,2024-07-25,V007,C028,Controlador de Carga,Armazenamento,12.0,593.51,7122.12,0.0,concluida,MG,aguardando vistoria,7122.12,False,False,False,False,False,False,C028,False,False,False,2024,7,,True,7122.12
+VD0455,,V010,C020,Inversor Híbrido,Inversores,4.0,5688.99,22755.96,0.0,pendente,RS,,22755.96,False,False,False,False,False,False,C020,False,False,False,,,status_pendente,False,0.0
+VD0397,2023-02-01,V009,C035,Bateria de Lítio,Armazenamento,4.0,9407.28,37629.12,8.0,concluida,PR,cliente recorrente,37629.12,False,False,False,False,False,True,C035,False,False,False,2023,2,,True,37629.12
+VD0515,2021-12-22,V017,C016,Inversor Híbrido,Inversores,5.0,4932.17,24660.85,5.0,cancelada,PE,,24660.85,False,False,False,False,False,False,C016,False,False,False,2021,12,status_cancelada,False,0.0
+VD0142,2024-01-25,V002,C010,Microinversor,Inversores,14.0,1397.29,19562.06,0.0,concluida,SP,cliente recorrente,19562.06,False,False,False,False,False,False,C010,False,True,False,2024,1,,True,19562.06
+VD0336,2024-07-16,V011,C020,String Box,Instalação,14.0,643.87,9014.18,,concluida,RS,cliente recorrente,9014.18,False,False,False,False,False,True,C020,False,False,False,2024,7,,True,9014.18
+VD0210,2022-02-28,V003,C001,Microinversor,Inversores,10.0,1662.93,16629.3,0.0,cancelada,SP,entrega agendada,16629.3,False,False,False,False,False,False,C001,False,False,False,2022,2,status_cancelada,False,0.0
+VD0154,2024-11-02,V013,C007,Microinversor,Inversores,5.0,1493.49,7467.45,0.0,concluida,BA,ok,7467.45,False,False,True,False,False,False,C007,False,False,False,2024,11,,True,7467.45
+VD0022,2024-10-07,V003,C019,Microinversor,Inversores,13.0,1631.57,21210.41,10.0,concluida,SP,,21210.41,False,False,True,False,False,False,C019,False,False,False,2024,10,,True,21210.41
+VD0393,2022-10-06,V021,C005,Inversor Híbrido,Inversores,4.0,4919.95,19679.8,3.0,pendente,PR,,19679.8,False,False,True,False,False,False,C005,False,False,False,2022,10,status_pendente,False,0.0
+VD0053,2020-11-27,V020,C028,Estrutura de Fixação,Instalação,33.0,390.73,12894.09,,devolvida,MG,ok,12894.09,False,False,False,False,False,False,C028,False,False,False,2020,11,status_devolvida,False,0.0
+VD0409,2024-04-15,V014,C026,Estrutura de Fixação,Instalação,29.0,384.82,11159.78,0.0,cancelada,CE,cliente recorrente,11159.78,False,False,False,False,False,False,C027,True,False,False,2024,4,status_cancelada,False,0.0
+VD0128,2023-07-21,V003,C019,Inversor Híbrido,Inversores,1.0,5476.77,5476.77,,concluida,SP,,5476.77,False,False,False,False,True,False,C019,False,False,False,2023,7,,True,5476.77
+VD0388,2024-09-07,V011,C020,Inversor Híbrido,Inversores,1.0,4816.86,4816.86,12.0,concluida,RS,,4816.86,False,False,False,False,False,True,C020,False,False,False,2024,9,,True,4816.86
+VD0233,2023-08-21,V007,C017,Microinversor,Inversores,14.0,1442.49,20194.86,0.0,concluida,MG,cliente recorrente,20194.86,False,False,False,False,False,False,C017,False,False,False,2023,8,,True,20194.86
+VD0400,2023-11-28,V012,C021,Microinversor,Inversores,-14.0,1536.69,-21513.66,,pendente,BA,ok,-21513.66,False,True,False,False,True,True,C021,False,False,False,2023,11,status_pendente,False,0.0
+VD0190,2024-09-29,V004,C025,Controlador de Carga,Armazenamento,15.0,697.06,10455.9,,concluida,SP,cliente recorrente,10455.9,False,False,False,False,True,False,C025,False,False,False,2024,9,,True,10455.9
+VD0433,2022-11-12,V001,C001,String Box,Instalação,13.0,530.04,6890.52,12.0,concluida,SP,,6890.52,False,False,False,False,False,False,C002,True,False,False,2022,11,,True,6890.52
+VD0517,2021-11-20,V014,C026,Estrutura de Fixação,Instalação,26.0,470.36,12229.36,5.0,concluida,CE,entrega agendada,13452.3,True,False,False,False,False,True,C027,True,False,False,2021,11,,True,12229.36
+VD0020,,V008,C005,Inversor Híbrido,Inversores,5.0,4942.42,24712.1,5.0,devolvida,PR,cliente recorrente,24712.1,False,False,False,False,False,False,C005,False,False,False,,,status_devolvida,False,0.0
+VD0069,2024-12-21,V003,C025,Estrutura de Fixação,Instalação,35.0,468.51,16397.85,12.0,concluida,SP,aguardando vistoria,16397.85,False,False,False,False,False,False,C025,False,False,False,2024,12,,True,16397.85
+VD0174,,V006,C008,Controlador de Carga,Armazenamento,4.0,718.02,2872.08,,pendente,MG,,2872.08,False,False,False,False,False,False,C008,False,False,False,,,status_pendente,False,0.0
+VD0529,2023-11-02,V005,C008,String Box,Instalação,18.0,623.37,11220.66,,cancelada,MG,cliente recorrente,11220.66,False,False,True,False,False,False,C008,False,False,False,2023,11,status_cancelada,False,0.0
+VD0440,2021-09-01,V007,C005,Inversor Híbrido,Inversores,4.0,5323.35,21293.4,0.0,pendente,PR,ok,21293.4,False,False,False,False,False,False,C006,True,False,False,2021,9,status_pendente,False,0.0
+VD0307,2020-07-10,V006,C017,Inversor Híbrido,Inversores,2.0,5640.08,11280.16,0.0,concluida,MG,,11280.16,False,False,True,False,False,True,C018,True,False,False,2020,7,,True,11280.16
+VD0263,2022-03-09,V003,C010,Controlador de Carga,Armazenamento,5.0,602.8,3014.0,10.0,concluida,SP,,3014.0,False,False,False,False,False,False,C010,False,True,False,2022,3,,True,3014.0
+VD0546,2024-11-08,V020,C017,Inversor Híbrido,Inversores,2.0,4948.63,9897.26,12.0,cancelada,MG,ok,9897.26,False,False,False,False,False,True,C017,False,False,False,2024,11,status_cancelada,False,0.0
+VD0427,2023-03-10,V019,C010,Inversor Híbrido,Inversores,5.0,5953.59,29767.95,,concluida,SP,,29767.95,False,False,True,False,True,False,C010,False,True,False,2023,3,,True,29767.95
+VD0406,2022-01-03,V019,C019,Bateria de Lítio,Armazenamento,4.0,8296.46,33185.84,3.0,concluida,SP,,33185.84,False,False,True,False,False,False,C019,False,False,False,2022,1,,True,33185.84
+VD0508,2020-07-24,V004,C025,Controlador de Carga,Armazenamento,8.0,728.39,5827.12,0.0,concluida,SP,,5827.12,False,False,False,False,False,False,C025,False,False,False,2020,7,,True,5827.12
+VD0390,2024-02-21,V017,C016,Inversor Híbrido,Inversores,3.0,5519.87,16559.61,8.0,cancelada,PE,,18215.57,True,False,False,False,False,True,C016,False,False,False,2024,2,status_cancelada,False,0.0
+VD0354,2020-05-07,V008,C023,Estrutura de Fixação,Instalação,18.0,466.21,8391.78,0.0,concluida,PR,,8391.78,False,False,False,False,False,False,C024,True,False,False,2020,5,,True,8391.78
+VD0461,2022-03-06,V004,C025,Estrutura de Fixação,Instalação,5.0,422.92,2114.6,0.0,devolvida,SP,,21146.0,True,False,True,False,False,True,C025,False,False,False,2022,3,status_devolvida,False,0.0
+VD0297,2022-09-19,V006,C017,Estrutura de Fixação,Instalação,10.0,405.05,4050.5,,concluida,MG,,4050.5,False,False,False,False,False,False,C017,False,False,False,2022,9,,True,4050.5
+VD0277,2024-10-12,V021,C023,Cabo Solar,Instalação,14.0,355.46,4976.44,0.0,concluida,PR,,4976.44,False,False,True,False,False,False,C024,True,False,False,2024,10,,True,4976.44
+VD0157,2020-05-26,V004,C003,Controlador de Carga,Armazenamento,18.0,687.97,12383.46,3.0,concluida,CE,,12383.46,False,False,False,False,False,False,C003,False,False,False,2020,5,,True,12383.46
+VD0314,2023-07-09,V008,C005,Inversor Híbrido,Inversores,3.0,5280.31,15840.93,,concluida,PR,,15840.93,False,False,True,False,False,False,C006,True,False,False,2023,7,,True,15840.93
+VD0223,2020-11-02,V003,C033,Painel Solar,Painéis,16.0,867.93,13886.88,0.0,concluida,GO,entrega agendada,13886.88,False,False,True,False,False,False,C033,False,False,False,2020,11,,True,13886.88
+VD0303,2024-02-19,V006,C017,Microinversor,Inversores,13.0,1388.76,18053.88,,concluida,MG,,18053.88,False,False,False,False,False,True,C018,True,False,False,2024,2,,True,18053.88
+VD0284,2022-06-07,V010,C037,Inversor Híbrido,Inversores,3.0,5968.22,17904.66,12.0,concluida,RS,,17904.66,False,False,False,False,False,False,C037,False,False,False,2022,6,,True,17904.66
+VD0082,2023-07-30,V015,C026,Microinversor,Inversores,5.0,1591.0,7955.0,0.0,devolvida,CE,,7955.0,False,False,False,False,False,False,C027,True,False,False,2023,7,status_devolvida,False,0.0
+VD0156,2024-07-17,V007,C017,Inversor Híbrido,Inversores,2.0,4810.43,9620.86,,devolvida,MG,aguardando vistoria,9620.86,False,False,False,False,False,True,C018,True,False,False,2024,7,status_devolvida,False,0.0
+VD0002,2024-05-22,V019,C025,Microinversor,Inversores,3.0,1471.52,4414.56,,concluida,SP,,4414.56,False,False,False,False,False,False,C025,False,False,False,2024,5,,True,4414.56
+VD0545,2020-04-17,V006,C008,Microinversor,Inversores,3.0,1415.67,4247.01,0.0,concluida,MG,,4247.01,False,False,False,False,False,False,C009,True,False,False,2020,4,,True,4247.01
+VD0112,,V001,C030,String Box,Instalação,18.0,603.58,10864.44,0.0,concluida,SP,entrega agendada,10864.44,False,False,False,False,False,False,C030,False,False,False,,,sem_data_valida,False,0.0
+VD0045,,V009,C005,Microinversor,Inversores,14.0,1562.09,21869.26,,cancelada,PR,entrega agendada,21869.26,False,False,False,True,True,False,C005,False,False,False,,,status_cancelada,False,0.0
+VD0315,2023-01-27,V015,C003,Cabo Solar,Instalação,22.0,352.73,7760.06,12.0,concluida,CE,aguardando vistoria,7760.06,False,False,False,False,False,False,C004,True,False,False,2023,1,,True,7760.06
+VD0034,2023-05-10,V020,C038,String Box,Instalação,7.0,536.76,3757.32,,cancelada,CE,cliente recorrente,3757.32,False,False,True,False,True,True,C038,False,False,False,2023,5,status_cancelada,False,0.0
+VD0358,2022-05-01,V014,C003,Estrutura de Fixação,Instalação,14.0,417.77,5848.78,0.0,pendente,CE,,5263.9,True,False,False,False,False,False,C003,False,False,False,2022,5,status_pendente,False,0.0
+VD0293,2023-05-13,V006,C023,Bateria de Lítio,Armazenamento,4.0,9180.79,36723.16,,concluida,PR,cliente recorrente,36723.16,False,False,False,False,True,False,C024,True,False,False,2023,5,,True,36723.16
+VD0415,2024-05-09,V020,C017,Inversor Híbrido,Inversores,3.0,5425.9,16277.7,0.0,concluida,MG,,16277.7,False,False,False,False,False,False,C018,True,False,False,2024,5,,True,16277.7
+VD0338,2022-10-13,V021,C005,Cabo Solar,Instalação,28.0,340.54,9535.12,0.0,concluida,PR,aguardando vistoria,9535.12,False,False,False,False,False,False,C005,False,False,False,2022,10,,True,9535.12
+VD0239,2024-03-21,V004,C011,Cabo Solar,Instalação,11.0,320.44,3524.84,3.0,concluida,SP,,3524.84,False,False,False,False,False,False,C011,False,False,False,2024,3,,True,3524.84
+VD0145,2020-05-16,V014,C029,Inversor Híbrido,Inversores,5.0,4781.93,23909.65,5.0,concluida,SP,,23909.65,False,False,False,False,False,False,C029,False,True,False,2020,5,,True,23909.65
+VD0425,2021-09-27,V003,C019,Bateria de Lítio,Armazenamento,3.0,10182.71,30548.13,3.0,concluida,SP,aguardando vistoria,30548.13,False,False,False,False,False,False,C019,False,False,False,2021,9,,True,30548.13
+VD0484,,V001,C001,Inversor Híbrido,Inversores,4.0,5838.06,23352.24,10.0,concluida,SP,cliente recorrente,23352.24,False,False,False,True,False,False,C002,True,False,False,,,sem_data_valida,False,0.0
+VD0379,2024-01-07,V017,C016,Microinversor,Inversores,8.0,1494.71,11957.68,0.0,concluida,PE,,11957.68,False,False,True,False,False,False,C016,False,False,False,2024,1,,True,11957.68
+VD0030,2022-05-01,V021,C005,Inversor Híbrido,Inversores,3.0,5813.8,17441.4,5.0,cancelada,PR,,17441.4,False,False,True,False,False,False,C005,False,False,False,2022,5,status_cancelada,False,0.0
+VD0477,2023-06-08,V004,C019,Estrutura de Fixação,Instalação,6.0,432.76,2596.56,0.0,pendente,SP,,2596.56,False,False,True,False,False,False,C019,False,False,False,2023,6,status_pendente,False,0.0
+VD0238,2022-01-19,V010,C020,Estrutura de Fixação,Instalação,23.0,461.14,10606.22,,concluida,RS,cliente recorrente,10606.22,False,False,False,False,False,False,C020,False,False,False,2022,1,,True,10606.22
+VD0494,2024-03-16,V008,C025,Inversor Híbrido,Inversores,2.0,5202.67,10405.34,,pendente,SP,,10405.34,False,False,False,False,False,False,C025,False,False,False,2024,3,status_pendente,False,0.0
+VD0001,2024-10-07,V001,C010,String Box,Instalação,8.0,561.62,4492.96,,concluida,SP,,4492.96,False,False,True,False,False,True,C010,False,True,False,2024,10,,True,4492.96
+VD0054,2021-03-10,V001,C030,String Box,Instalação,12.0,507.81,6093.72,0.0,concluida,SP,cliente recorrente,6093.72,False,False,False,False,False,False,C030,False,False,False,2021,3,,True,6093.72
+VD0478,2024-01-11,V007,C028,Inversor Híbrido,Inversores,2.0,4925.29,9850.58,0.0,concluida,MG,,9850.58,False,False,True,False,False,False,C028,False,False,False,2024,1,,True,9850.58
+VD0119,2024-10-12,V012,C034,Bateria de Lítio,Armazenamento,1.0,9258.4,9258.4,,concluida,BA,,9258.4,False,False,False,False,False,False,C034,False,False,False,2024,10,,True,9258.4
+VD0422,,V019,C019,Inversor Híbrido,Inversores,3.0,4953.99,14861.97,12.0,concluida,SP,,14861.97,False,False,False,True,False,True,C019,False,False,False,,,sem_data_valida,False,0.0
+VD0445,,V006,C008,Estrutura de Fixação,Instalação,11.0,405.86,4464.46,12.0,concluida,MG,,4464.46,False,False,False,False,False,False,C008,False,False,False,,,sem_data_valida,False,0.0
+VD0132,2024-06-07,V004,C019,Estrutura de Fixação,Instalação,6.0,455.54,2733.24,0.0,concluida,SP,aguardando vistoria,2733.24,False,False,False,False,False,False,C019,False,False,False,2024,6,,True,2733.24
+VD0251,2023-04-19,V013,C034,Bateria de Lítio,Armazenamento,2.0,8967.26,17934.52,5.0,pendente,BA,,17934.52,False,False,False,False,False,False,C034,False,False,False,2023,4,status_pendente,False,0.0
+VD0290,2020-08-15,V009,C035,Microinversor,Inversores,4.0,1587.9,6351.6,0.0,concluida,PR,,6351.6,False,False,False,False,False,False,C035,False,False,False,2020,8,,True,6351.6
+VD0184,,V021,C005,Inversor Híbrido,Inversores,5.0,5936.81,29684.05,10.0,cancelada,PR,,29684.05,False,False,True,True,False,False,C006,True,False,False,,,status_cancelada,False,0.0
+VD0201,2022-11-10,V003,C025,Painel Solar,Painéis,18.0,890.52,16029.36,,pendente,SP,aguardando vistoria,17632.3,True,False,True,False,False,False,C025,False,False,False,2022,11,status_pendente,False,0.0
+VD0370,,V010,C012,Microinversor,Inversores,9.0,1634.99,14714.91,3.0,concluida,RS,,14714.91,False,False,False,True,False,False,C012,False,False,False,,,sem_data_valida,False,0.0
+VD0143,2024-06-05,V004,C025,Bateria de Lítio,Armazenamento,2.0,9552.95,19105.9,3.0,concluida,SP,entrega agendada,19105.9,False,False,False,False,False,False,C025,False,False,False,2024,6,,True,19105.9
+VD0170,2024-03-27,V005,C017,Bateria de Lítio,Armazenamento,2.0,9290.84,18581.68,0.0,concluida,MG,cliente recorrente,18581.68,False,False,False,False,False,False,C017,False,False,False,2024,3,,True,18581.68
+VD0260,2024-08-30,V008,C005,Estrutura de Fixação,Instalação,10.0,473.26,4732.6,,concluida,PR,,4732.6,False,False,False,False,False,False,C006,True,False,False,2024,8,,True,4732.6
+VD0079,2022-06-05,V006,C012,Estrutura de Fixação,Instalação,15.0,431.35,6470.25,0.0,concluida,RS,cliente recorrente,6470.25,False,False,True,False,False,False,C013,True,False,False,2022,6,,True,6470.25
+VD0028,2024-04-10,V008,C005,Painel Solar,Painéis,40.0,819.54,32781.6,,cancelada,PR,,32781.6,False,False,False,False,False,True,C006,True,False,False,2024,4,status_cancelada,False,0.0
+VD0186,2020-09-19,V003,C019,Controlador de Carga,Armazenamento,6.0,675.74,4054.44,0.0,concluida,SP,,4054.44,False,False,False,False,False,False,C019,False,False,False,2020,9,,True,4054.44
+VD0497,,V019,C011,String Box,Instalação,7.0,558.76,3911.32,0.0,concluida,SP,entrega agendada,39113.2,True,False,False,False,False,False,C011,False,False,False,,,sem_data_valida,False,0.0
+VD0073,2021-01-07,V003,C025,Painel Solar,Painéis,8.0,808.16,6465.28,,concluida,SP,ok,6465.28,False,False,True,False,False,False,C025,False,False,False,2021,1,,True,6465.28
+VD0013,2024-03-17,V019,C019,Estrutura de Fixação,Instalação,27.0,456.73,12331.71,0.0,concluida,SP,,12331.71,False,False,False,False,False,False,C019,False,False,False,2024,3,,True,12331.71
+VD0489,2020-04-13,V021,C005,Inversor Híbrido,Inversores,4.0,4752.2,19008.8,5.0,concluida,PR,,19008.8,False,False,False,False,False,True,C005,False,False,False,2020,4,,True,19008.8
+VD0382,2023-07-06,V013,C021,Estrutura de Fixação,Instalação,15.0,453.22,6798.3,,cancelada,BA,,6798.3,False,False,True,False,True,True,C022,True,False,False,2023,7,status_cancelada,False,0.0
+VD0512,2023-07-28,V019,C030,Controlador de Carga,Armazenamento,10.0,695.5,6955.0,0.0,concluida,SP,entrega agendada,6955.0,False,False,False,False,False,False,C030,False,False,False,2023,7,,True,6955.0
+VD0165,2022-08-01,V003,C030,Estrutura de Fixação,Instalação,11.0,448.02,4928.22,0.0,concluida,SP,,4928.22,False,False,False,False,False,False,C030,False,False,False,2022,8,,True,4928.22
+VD0081,2020-11-04,V008,C035,Controlador de Carga,Armazenamento,15.0,592.96,8894.4,,cancelada,PR,,8894.4,False,False,False,False,False,False,C035,False,False,False,2020,11,status_cancelada,False,0.0
+VD0452,2024-01-22,V006,C008,Estrutura de Fixação,Instalação,9.0,474.47,4270.23,0.0,concluida,MG,cliente recorrente,4270.23,False,False,False,False,False,False,C009,True,False,False,2024,1,,True,4270.23
+VD0330,2024-01-09,V003,C028,Controlador de Carga,Armazenamento,3.0,667.1,2001.3,0.0,concluida,MG,entrega agendada,2001.3,False,False,True,False,False,False,C028,False,False,False,2024,1,,True,2001.3
+VD0252,2024-06-13,V019,C011,Cabo Solar,Instalação,27.0,347.0,9369.0,8.0,concluida,SP,ok,9369.0,False,False,False,False,False,True,C011,False,False,False,2024,6,,True,9369.0
+VD0204,,V009,C005,Painel Solar,Painéis,15.0,886.15,13292.25,,devolvida,PR,entrega agendada,13292.25,False,False,False,False,True,False,C005,False,False,False,,,status_devolvida,False,0.0
+VD0164,2023-05-15,V021,C034,Painel Solar,Painéis,27.0,790.74,21349.98,10.0,concluida,BA,,21349.98,False,False,False,False,False,False,C034,False,False,False,2023,5,,True,21349.98
+VD0514,2022-11-29,V014,C038,Controlador de Carga,Armazenamento,14.0,579.39,8111.46,0.0,concluida,CE,ok,8111.46,False,False,False,False,False,False,C038,False,False,False,2022,11,,True,8111.46
+VD0487,2023-05-08,V002,C019,Cabo Solar,Instalação,34.0,317.36,10790.24,8.0,pendente,SP,entrega agendada,10790.24,False,False,False,False,False,False,C019,False,False,False,2023,5,status_pendente,False,0.0
+VD0373,2022-10-31,V015,C026,Controlador de Carga,Armazenamento,3.0,619.1,1857.3,,pendente,CE,,1857.3,False,False,False,False,False,False,C026,False,False,False,2022,10,status_pendente,False,0.0
+VD0255,2022-09-12,V005,C028,Cabo Solar,Instalação,16.0,311.23,4979.68,12.0,concluida,MG,,4979.68,False,False,True,False,False,False,C028,False,False,False,2022,9,,True,4979.68
+VD0049,2022-07-31,V001,C030,Controlador de Carga,Armazenamento,19.0,637.94,12120.86,,concluida,SP,,12120.86,False,False,False,False,False,False,C030,False,False,False,2022,7,,True,12120.86
+VD0192,2021-01-23,V001,C019,Microinversor,Inversores,3.0,1371.05,4113.15,,concluida,SP,,4113.15,False,False,False,False,False,False,C019,False,False,False,2021,1,,True,4113.15
+VD0339,2024-05-22,V018,C033,Cabo Solar,Instalação,25.0,345.95,8648.75,0.0,pendente,GO,aguardando vistoria,8648.75,False,False,False,False,False,True,C033,False,False,False,2024,5,status_pendente,False,0.0
+VD0360,,V018,C031,Bateria de Lítio,Armazenamento,3.0,8915.27,26745.81,5.0,pendente,PE,,26745.81,False,False,False,False,False,False,C031,False,False,False,,,status_pendente,False,0.0
+VD0554,2022-07-06,V010,C037,Painel Solar,Painéis,24.0,765.4,18369.6,,concluida,RS,,18369.6,False,False,False,False,False,True,C037,False,False,False,2022,7,,True,18369.6
+VD0258,,V002,C001,Inversor Híbrido,Inversores,1.0,5558.07,5558.07,0.0,concluida,SP,cliente recorrente,5558.07,False,False,False,True,False,False,C002,True,False,False,,,sem_data_valida,False,0.0
+VD0234,,V011,C020,Bateria de Lítio,Armazenamento,2.0,9385.5,18771.0,0.0,concluida,RS,,18771.0,False,False,False,True,False,True,C020,False,False,False,,,sem_data_valida,False,0.0
+VD0495,2021-08-20,V011,C020,Estrutura de Fixação,Instalação,16.0,424.29,6788.64,3.0,devolvida,RS,aguardando vistoria,6788.64,False,False,False,False,False,False,C020,False,False,False,2021,8,status_devolvida,False,0.0
+VD0106,2020-12-16,V010,C017,Cabo Solar,Instalação,19.0,349.84,6646.96,0.0,concluida,MG,,6646.96,False,False,False,False,False,False,C017,False,False,False,2020,12,,True,6646.96
+VD0088,2024-08-01,V001,C019,Controlador de Carga,Armazenamento,6.0,591.95,3551.7,8.0,concluida,SP,ok,3551.7,False,False,False,False,False,False,C019,False,False,False,2024,8,,True,3551.7
+VD0118,2024-05-17,V006,C017,Cabo Solar,Instalação,-6.0,348.38,-2090.28,0.0,concluida,MG,,-2090.28,False,True,False,False,False,False,C017,False,False,False,2024,5,quantidade_negativa,False,0.0
+VD0551,,V019,C010,Inversor Híbrido,Inversores,2.0,5772.05,11544.1,0.0,concluida,SP,,11544.1,False,False,False,False,False,False,C010,False,True,False,,,sem_data_valida,False,0.0
+VD0391,2022-01-18,V010,C020,Inversor Híbrido,Inversores,4.0,5776.11,23104.44,,concluida,RS,aguardando vistoria,23104.44,False,False,False,False,True,False,C020,False,False,False,2022,1,,True,23104.44
+VD0352,2021-11-16,V007,C028,Cabo Solar,Instalação,25.0,346.72,8668.0,12.0,concluida,MG,entrega agendada,8668.0,False,False,False,False,False,False,C028,False,False,False,2021,11,,True,8668.0
+VD0470,2024-10-06,V004,C019,Bateria de Lítio,Armazenamento,4.0,9806.91,39227.64,,concluida,SP,entrega agendada,39227.64,False,False,True,False,True,False,C019,False,False,False,2024,10,,True,39227.64
+VD0287,,V012,C034,Inversor Híbrido,Inversores,5.0,5625.04,28125.2,5.0,concluida,BA,,28125.2,False,False,False,False,False,False,C034,False,False,False,,,sem_data_valida,False,0.0
+VD0074,2023-11-23,V002,C010,Microinversor,Inversores,9.0,1485.86,13372.74,,concluida,SP,ok,13372.74,False,False,False,False,True,False,C010,False,True,False,2023,11,,True,13372.74
+VD0323,2022-10-24,V012,C007,Cabo Solar,Instalação,39.0,349.55,13632.45,0.0,pendente,BA,cliente recorrente,13632.45,False,False,False,False,False,True,C007,False,False,False,2022,10,status_pendente,False,0.0
+VD0396,2023-07-31,V003,C030,Painel Solar,Painéis,37.0,766.92,28376.04,3.0,concluida,SP,,28376.04,False,False,False,False,False,False,C030,False,False,False,2023,7,,True,28376.04
+VD0011,2020-03-28,V014,C026,Cabo Solar,Instalação,37.0,352.95,13059.15,8.0,concluida,CE,entrega agendada,13059.15,False,False,False,False,False,False,C027,True,False,False,2020,3,,True,13059.15
+VD0488,2024-05-05,V007,C007,Cabo Solar,Instalação,19.0,305.38,5802.22,,concluida,BA,,5802.22,False,False,False,False,False,True,C007,False,False,False,2024,5,,True,5802.22
+VD0267,2020-11-02,V006,C017,Inversor Híbrido,Inversores,3.0,5872.7,17618.1,5.0,concluida,MG,,17618.1,False,False,False,False,False,True,C018,True,False,False,2020,11,,True,17618.1
+VD0250,2020-10-09,V012,C007,Microinversor,Inversores,11.0,1450.17,15951.87,,concluida,BA,,15951.87,False,False,True,False,False,False,C007,False,False,False,2020,10,,True,15951.87
+VD0399,2024-08-17,V019,C019,Bateria de Lítio,Armazenamento,2.0,8790.79,17581.58,0.0,concluida,SP,,17581.58,False,False,False,False,False,False,C019,False,False,False,2024,8,,True,17581.58
+VD0285,2021-11-02,V006,C008,Painel Solar,Painéis,13.0,775.82,10085.66,0.0,concluida,MG,,10085.66,False,False,True,False,False,True,C008,False,False,False,2021,11,,True,10085.66
+VD0272,2021-02-12,V021,C005,Microinversor,Inversores,11.0,1619.44,17813.84,5.0,devolvida,PR,,17813.84,False,False,False,False,False,False,C005,False,False,False,2021,2,status_devolvida,False,0.0
+VD0460,2023-10-24,V005,C017,String Box,Instalação,6.0,584.11,3504.66,0.0,cancelada,MG,ok,3504.66,False,False,False,False,False,True,C018,True,False,False,2023,10,status_cancelada,False,0.0
+VD0180,,V019,C038,Inversor Híbrido,Inversores,3.0,5054.95,15164.85,10.0,pendente,CE,,15164.85,False,False,False,False,False,False,C038,False,False,False,,,status_pendente,False,0.0
+VD0068,2022-06-12,V017,C016,Controlador de Carga,Armazenamento,7.0,643.09,4501.63,,concluida,PE,cliente recorrente,4501.63,False,False,False,False,False,False,C016,False,False,False,2022,6,,True,4501.63
+VD0279,2020-12-12,V020,C017,Microinversor,Inversores,4.0,1597.23,6388.92,0.0,pendente,MG,cliente recorrente,6388.92,False,False,False,False,False,False,C017,False,False,False,2020,12,status_pendente,False,0.0
+VD0016,2022-05-12,V019,C011,Microinversor,Inversores,6.0,1448.12,8688.72,12.0,concluida,SP,,8688.72,False,False,True,False,False,True,C011,False,False,False,2022,5,,True,8688.72
+VD0306,2023-10-21,V013,C034,Microinversor,Inversores,12.0,1620.77,19449.24,5.0,cancelada,BA,,19449.24,False,False,False,False,False,False,C034,False,False,False,2023,10,status_cancelada,False,0.0
+VD0479,2022-01-24,V013,C012,Microinversor,Inversores,11.0,1376.02,15136.22,0.0,pendente,RS,,15136.22,False,False,False,False,False,True,C013,True,False,False,2022,1,status_pendente,False,0.0
+VD0027,2022-12-03,V012,C007,Estrutura de Fixação,Instalação,24.0,397.25,9534.0,0.0,concluida,BA,,9534.0,False,False,True,False,False,False,C007,False,False,False,2022,12,,True,9534.0
+VD0241,2023-12-01,V004,C019,Microinversor,Inversores,8.0,1347.75,10782.0,0.0,pendente,SP,,10782.0,False,False,False,False,False,False,C019,False,False,False,2023,12,status_pendente,False,0.0
+VD0243,2021-06-29,V001,C011,Painel Solar,Painéis,19.0,744.31,14141.89,3.0,pendente,SP,cliente recorrente,14141.89,False,False,False,False,False,True,C011,False,False,False,2021,6,status_pendente,False,0.0
+VD0102,2020-01-10,V003,C001,Painel Solar,Painéis,36.0,874.39,31478.04,0.0,pendente,SP,,31478.04,False,False,True,False,False,True,C001,False,False,False,2020,1,status_pendente,False,0.0
+VD0318,2024-09-17,V021,C005,Cabo Solar,Instalação,10.0,327.49,3274.9,12.0,concluida,PR,,3602.39,True,False,False,False,False,False,C005,False,False,False,2024,9,,True,3274.9
+VD0286,2023-05-27,V017,C031,Controlador de Carga,Armazenamento,12.0,714.68,8576.16,0.0,concluida,PE,,8576.16,False,False,False,False,False,False,C032,True,False,False,2023,5,,True,8576.16
+VD0070,2024-10-04,V015,C003,Cabo Solar,Instalação,13.0,354.1,4603.3,,pendente,CE,cliente recorrente,4603.3,False,False,True,False,True,False,C004,True,False,False,2024,10,status_pendente,False,0.0
+VD0169,2021-10-18,V020,C017,Painel Solar,Painéis,46.0,880.25,40491.5,,cancelada,MG,,40491.5,False,False,False,False,False,False,C018,True,False,False,2021,10,status_cancelada,False,0.0
+VD0063,2020-04-06,V008,C005,Inversor Híbrido,Inversores,1.0,5159.39,5159.39,0.0,pendente,PR,,5159.39,False,False,True,False,False,True,C006,True,False,False,2020,4,status_pendente,False,0.0
+VD0153,2023-06-28,V002,C001,String Box,Instalação,12.0,513.66,6163.92,5.0,concluida,SP,cliente recorrente,6163.92,False,False,False,False,False,False,C002,True,False,False,2023,6,,True,6163.92
+VD0173,,V020,C017,Controlador de Carga,Armazenamento,6.0,698.98,4193.88,0.0,pendente,MG,,4193.88,False,False,False,True,False,False,C017,False,False,False,,,status_pendente,False,0.0
+VD0341,2024-05-26,V001,C005,Cabo Solar,Instalação,22.0,331.7,7297.4,,concluida,PR,,7297.4,False,False,False,False,True,True,C006,True,False,False,2024,5,,True,7297.4
+VD0507,2024-07-13,V011,C020,Estrutura de Fixação,Instalação,18.0,455.89,8206.02,0.0,concluida,RS,,8206.02,False,False,False,False,False,True,C020,False,False,False,2024,7,,True,8206.02
+VD0414,2024-12-24,V013,C034,String Box,Instalação,4.0,588.82,2355.28,0.0,concluida,BA,,2355.28,False,False,False,False,False,False,C034,False,False,False,2024,12,,True,2355.28
+VD0261,2022-08-17,V014,C017,Cabo Solar,Instalação,6.0,285.87,1715.22,0.0,concluida,MG,,1715.22,False,False,False,False,False,False,C018,True,False,False,2022,8,,True,1715.22
+VD0225,2024-02-21,V014,C003,Controlador de Carga,Armazenamento,4.0,590.17,2360.68,0.0,concluida,CE,aguardando vistoria,2360.68,False,False,False,False,False,False,C004,True,False,False,2024,2,,True,2360.68
+VD0528,2020-08-27,V005,C017,Microinversor,Inversores,9.0,1508.87,13579.83,,concluida,MG,aguardando vistoria,13579.83,False,False,False,False,True,False,C018,True,False,False,2020,8,,True,13579.83
+VD0064,2023-10-02,V006,C017,Painel Solar,Painéis,23.0,869.93,20008.39,12.0,devolvida,MG,,20008.39,False,False,False,False,False,False,C018,True,False,False,2023,10,status_devolvida,False,0.0
+VD0149,2022-06-19,V006,C005,Cabo Solar,Instalação,22.0,337.65,7428.3,0.0,concluida,PR,,7428.3,False,False,False,False,False,False,C006,True,False,False,2022,6,,True,7428.3
+VD0221,2024-12-01,V009,C035,Inversor Híbrido,Inversores,5.0,5719.54,28597.7,12.0,concluida,PR,entrega agendada,28597.7,False,False,False,False,False,False,C035,False,False,False,2024,12,,True,28597.7
+VD0558,2022-04-06,V004,C030,Inversor Híbrido,Inversores,1.0,5162.69,5162.69,,concluida,SP,,5162.69,False,False,True,False,False,False,C030,False,False,False,2022,4,,True,5162.69
+VD0510,2021-03-10,V012,C021,Inversor Híbrido,Inversores,5.0,4868.3,24341.5,0.0,pendente,BA,,24341.5,False,False,True,False,False,True,C022,True,False,False,2021,3,status_pendente,False,0.0
+VD0389,2022-11-30,V005,C008,Inversor Híbrido,Inversores,2.0,5159.29,10318.58,,concluida,MG,,10318.58,False,False,False,False,False,False,C009,True,False,False,2022,11,,True,10318.58
+VD0498,2022-06-24,V021,C005,Estrutura de Fixação,Instalação,15.0,460.12,6901.8,0.0,concluida,PR,cliente recorrente,7591.98,True,False,False,False,False,False,C005,False,False,False,2022,6,,True,6901.8
+VD0211,2022-12-10,V008,C005,Controlador de Carga,Armazenamento,11.0,658.42,7242.62,3.0,concluida,PR,,7242.62,False,False,True,False,False,True,C006,True,False,False,2022,12,,True,7242.62
+VD0509,2024-06-02,V003,C019,Microinversor,Inversores,14.0,1386.43,19410.02,,concluida,SP,,19410.02,False,False,False,False,False,False,C019,False,False,False,2024,6,,True,19410.02
+VD0480,2022-08-01,V019,C019,Controlador de Carga,Armazenamento,19.0,669.1,12712.9,10.0,concluida,SP,entrega agendada,12712.9,False,False,False,False,False,False,C019,False,False,False,2022,8,,True,12712.9
+VD0317,2022-02-18,V009,C023,Cabo Solar,Instalação,7.0,314.15,2199.05,,concluida,PR,,2199.05,False,False,False,False,False,False,C023,False,False,False,2022,2,,True,2199.05
+VD0419,,V004,C029,Inversor Híbrido,Inversores,5.0,5560.86,27804.3,,cancelada,SP,,27804.3,False,False,False,False,True,False,C029,False,True,False,,,status_cancelada,False,0.0
+VD0194,2022-11-16,V021,C005,Microinversor,Inversores,14.0,1417.01,19838.14,,concluida,PR,,19838.14,False,False,False,False,True,False,C005,False,False,False,2022,11,,True,19838.14
+VD0023,2021-05-07,V005,C028,Bateria de Lítio,Armazenamento,4.0,9392.88,37571.52,12.0,concluida,MG,entrega agendada,37571.52,False,False,True,False,False,False,C028,False,False,False,2021,5,,True,37571.52
+VD0481,2021-10-02,V010,C020,Bateria de Lítio,Armazenamento,2.0,8427.86,16855.72,,concluida,RS,,16855.72,False,False,True,False,True,False,C020,False,False,False,2021,10,,True,16855.72
+VD0405,2020-01-08,V020,C017,Estrutura de Fixação,Instalação,19.0,477.17,9066.23,,concluida,MG,,9066.23,False,False,True,False,False,False,C017,False,False,False,2020,1,,True,9066.23
+VD0364,2021-05-02,V012,C021,Controlador de Carga,Armazenamento,7.0,621.71,4351.97,0.0,cancelada,BA,,4351.97,False,False,True,False,False,False,C022,True,False,False,2021,5,status_cancelada,False,0.0
+VD0043,2023-11-10,V002,C029,Painel Solar,Painéis,34.0,731.6,24874.4,3.0,concluida,SP,,24874.4,False,False,True,False,False,False,C029,False,True,False,2023,11,,True,24874.4
+VD0072,2024-04-27,V020,C017,Microinversor,Inversores,14.0,1309.04,18326.56,0.0,concluida,MG,,18326.56,False,False,False,False,False,True,C017,False,False,False,2024,4,,True,18326.56
+VD0387,2022-10-25,V007,C028,String Box,Instalação,7.0,623.37,4363.59,0.0,pendente,MG,entrega agendada,4363.59,False,False,False,False,False,False,C028,False,False,False,2022,10,status_pendente,False,0.0
+VD0556,2020-10-01,V014,C026,Inversor Híbrido,Inversores,3.0,5394.45,16183.35,3.0,cancelada,CE,aguardando vistoria,16183.35,False,False,False,False,False,False,C026,False,False,False,2020,10,status_cancelada,False,0.0
+VD0281,2022-09-25,V002,C025,Cabo Solar,Instalação,7.0,355.01,2485.07,0.0,concluida,SP,,2485.07,False,False,False,False,False,False,C025,False,False,False,2022,9,,True,2485.07
+VD0222,2024-09-14,V001,C019,Bateria de Lítio,Armazenamento,4.0,8838.93,35355.72,,concluida,SP,ok,35355.72,False,False,False,False,True,True,C019,False,False,False,2024,9,,True,35355.72
+VD0025,,V005,C008,Inversor Híbrido,Inversores,4.0,5643.68,22574.72,0.0,cancelada,MG,cliente recorrente,22574.72,False,False,False,False,False,False,C008,False,False,False,,,status_cancelada,False,0.0
+VD0524,2024-07-21,V005,C028,Inversor Híbrido,Inversores,3.0,5289.95,15869.85,,cancelada,MG,entrega agendada,15869.85,False,False,False,False,False,False,C028,False,False,False,2024,7,status_cancelada,False,0.0
+VD0010,2024-08-06,V002,C033,Bateria de Lítio,Armazenamento,3.0,9205.16,27615.48,8.0,concluida,GO,aguardando vistoria,27615.48,False,False,False,False,False,True,C033,False,False,False,2024,8,,True,27615.48
+VD0014,2024-07-28,V009,C035,Bateria de Lítio,Armazenamento,3.0,10037.58,30112.74,,pendente,PR,entrega agendada,30112.74,False,False,False,False,True,False,C035,False,False,False,2024,7,status_pendente,False,0.0
+VD0506,2023-11-26,V011,C020,Painel Solar,Painéis,43.0,853.15,36685.45,10.0,concluida,RS,,36685.45,False,False,False,False,False,False,C020,False,False,False,2023,11,,True,36685.45
+VD0459,2024-10-05,V009,C035,Bateria de Lítio,Armazenamento,1.0,9537.56,9537.56,,concluida,PR,entrega agendada,9537.56,False,False,True,False,False,False,C035,False,False,False,2024,10,,True,9537.56
+VD0392,,V012,C021,Bateria de Lítio,Armazenamento,3.0,8983.81,26951.43,0.0,pendente,BA,,26951.43,False,False,False,False,False,False,C021,False,False,False,,,status_pendente,False,0.0
+VD0496,2024-02-13,V001,C029,String Box,Instalação,14.0,583.59,8170.26,0.0,concluida,SP,,81702.6,True,False,False,False,False,False,C029,False,True,False,2024,2,,True,8170.26
+VD0091,2024-09-02,V001,C001,Microinversor,Inversores,14.0,1320.21,18482.94,10.0,concluida,SP,entrega agendada,18482.94,False,False,False,False,False,False,C001,False,False,False,2024,9,,True,18482.94
+VD0029,2024-10-31,V015,C003,String Box,Instalação,8.0,558.29,4466.32,,cancelada,CE,ok,4466.32,False,False,False,False,False,True,C003,False,False,False,2024,10,status_cancelada,False,0.0
+VD0302,2023-08-12,V013,C034,Inversor Híbrido,Inversores,5.0,5706.04,28530.2,0.0,cancelada,BA,,28530.2,False,False,True,False,False,False,C034,False,False,False,2023,8,status_cancelada,False,0.0
+VD0493,2021-01-04,V016,C031,Inversor Híbrido,Inversores,2.0,4806.12,9612.24,10.0,concluida,PE,entrega agendada,9612.24,False,False,True,False,False,False,C032,True,False,False,2021,1,,True,9612.24
+VD0447,2020-08-21,V010,C020,Estrutura de Fixação,Instalação,15.0,437.67,6565.05,0.0,concluida,RS,ok,6565.05,False,False,False,False,False,True,C020,False,False,False,2020,8,,True,6565.05
+VD0431,2020-11-09,V006,C016,Painel Solar,Painéis,10.0,886.05,8860.5,12.0,concluida,PE,,8860.5,False,False,True,False,False,False,C016,False,False,False,2020,11,,True,8860.5
+VD0308,2022-08-25,V004,C030,Painel Solar,Painéis,24.0,791.6,18998.4,,cancelada,SP,entrega agendada,18998.4,False,False,False,False,False,False,C030,False,False,False,2022,8,status_cancelada,False,0.0
+VD0230,2020-08-08,V010,C037,Painel Solar,Painéis,18.0,747.33,13451.94,8.0,pendente,RS,,13451.94,False,False,False,False,False,False,C037,False,False,False,2020,8,status_pendente,False,0.0
+VD0337,2024-12-26,V008,C023,String Box,Instalação,12.0,508.68,6104.16,3.0,concluida,PR,,6104.16,False,False,False,False,False,False,C023,False,False,False,2024,12,,True,6104.16
+VD0092,,V021,C035,Cabo Solar,Instalação,14.0,341.47,4780.58,,concluida,PR,cliente recorrente,4780.58,False,False,False,True,False,False,C035,False,False,False,,,sem_data_valida,False,0.0
+VD0453,2021-07-23,V013,C005,Painel Solar,Painéis,18.0,849.47,15290.46,12.0,devolvida,PR,,15290.46,False,False,False,False,False,True,C006,True,False,False,2021,7,status_devolvida,False,0.0
+VD0559,2021-06-01,V015,C038,Cabo Solar,Instalação,13.0,319.7,4156.1,0.0,concluida,CE,cliente recorrente,4156.1,False,False,False,False,False,False,C038,False,False,False,2021,6,,True,4156.1
+VD0018,2023-10-24,V009,C005,Bateria de Lítio,Armazenamento,4.0,9794.34,39177.36,,pendente,PR,,39177.36,False,False,False,False,False,False,C005,False,False,False,2023,10,status_pendente,False,0.0
+VD0309,2023-03-08,V013,C034,Controlador de Carga,Armazenamento,20.0,630.42,12608.4,,concluida,BA,ok,12608.4,False,False,True,False,False,False,C034,False,False,False,2023,3,,True,12608.4
+VD0244,2020-09-12,V009,C023,Estrutura de Fixação,Instalação,27.0,421.51,11380.77,0.0,concluida,PR,,11380.77,False,False,True,False,False,False,C023,False,False,False,2020,9,,True,11380.77
+VD0050,2023-07-25,V015,C003,Cabo Solar,Instalação,4.0,281.15,1124.6,0.0,concluida,CE,,1124.6,False,False,False,False,False,False,C003,False,False,False,2023,7,,True,1124.6
+VD0228,2023-08-03,V010,C037,Controlador de Carga,Armazenamento,15.0,701.22,10518.3,10.0,concluida,RS,ok,10518.3,False,False,False,False,False,False,C037,False,False,False,2023,8,,True,10518.3
+VD0346,2021-04-25,V008,C035,Inversor Híbrido,Inversores,4.0,5024.02,20096.08,0.0,concluida,PR,ok,20096.08,False,False,False,False,False,False,C036,True,False,False,2021,4,,True,20096.08
+VD0537,2022-03-15,V010,C037,Bateria de Lítio,Armazenamento,4.0,9778.85,39115.4,3.0,pendente,RS,entrega agendada,39115.4,False,False,False,False,False,False,C037,False,False,False,2022,3,status_pendente,False,0.0
+VD0533,2023-06-01,V021,C005,Controlador de Carga,Armazenamento,3.0,640.17,1920.51,3.0,devolvida,PR,,1920.51,False,False,False,False,False,False,C006,True,False,False,2023,6,status_devolvida,False,0.0
+VD0044,2022-06-27,V005,C028,Estrutura de Fixação,Instalação,20.0,445.66,8913.2,0.0,concluida,MG,,8913.2,False,False,False,False,False,False,C028,False,False,False,2022,6,,True,8913.2
+VD0130,,V003,C001,Estrutura de Fixação,Instalação,34.0,412.52,14025.68,5.0,pendente,SP,,14025.68,False,False,False,True,False,False,C001,False,False,False,,,status_pendente,False,0.0
+VD0542,,V005,C017,Controlador de Carga,Armazenamento,16.0,601.69,9627.04,8.0,concluida,MG,,9627.04,False,False,False,False,False,True,C017,False,False,False,,,sem_data_valida,False,0.0
+VD0246,2020-09-26,V003,C019,Microinversor,Inversores,14.0,1659.41,23231.74,0.0,concluida,SP,aguardando vistoria,23231.74,False,False,False,False,False,False,C019,False,False,False,2020,9,,True,23231.74
+VD0428,2021-11-03,V006,C008,Painel Solar,Painéis,20.0,784.38,15687.6,10.0,pendente,MG,entrega agendada,156876.0,True,False,True,False,False,True,C008,False,False,False,2021,11,status_pendente,False,0.0
+VD0205,2021-10-07,V003,C025,Painel Solar,Painéis,8.0,785.06,6280.48,0.0,pendente,SP,,6280.48,False,False,True,False,False,False,C025,False,False,False,2021,10,status_pendente,False,0.0
+VD0150,2021-10-25,V005,C028,Bateria de Lítio,Armazenamento,4.0,9783.22,39132.88,12.0,concluida,MG,aguardando vistoria,39132.88,False,False,False,False,False,False,C028,False,False,False,2021,10,,True,39132.88
+VD0051,2024-12-10,V008,C035,Painel Solar,Painéis,22.0,748.47,16466.34,0.0,concluida,PR,,16466.34,False,False,True,False,False,False,C036,True,False,False,2024,12,,True,16466.34
+VD0333,2022-05-16,V003,C025,Estrutura de Fixação,Instalação,24.0,414.93,9958.32,10.0,concluida,SP,,9958.32,False,False,False,False,False,False,C025,False,False,False,2022,5,,True,9958.32
+VD0376,2022-05-27,V001,C003,Bateria de Lítio,Armazenamento,1.0,8403.39,8403.39,0.0,concluida,CE,,8403.39,False,False,False,False,False,False,C004,True,False,False,2022,5,,True,8403.39
+VD0172,2022-12-28,V002,C019,Inversor Híbrido,Inversores,5.0,5159.04,25795.2,,concluida,SP,aguardando vistoria,25795.2,False,False,False,False,True,False,C019,False,False,False,2022,12,,True,25795.2
+VD0412,2021-04-15,V006,C017,String Box,Instalação,3.0,579.62,1738.86,0.0,cancelada,MG,cliente recorrente,1738.86,False,False,False,False,False,False,C018,True,False,False,2021,4,status_cancelada,False,0.0
+VD0523,2024-08-08,V011,C020,Bateria de Lítio,Armazenamento,-4.0,9386.82,-37547.28,8.0,concluida,RS,,-37547.28,False,True,False,False,False,False,C020,False,False,False,2024,8,quantidade_negativa,False,0.0
+VD0031,2024-07-09,V019,C023,Microinversor,Inversores,5.0,1649.8,8249.0,0.0,concluida,PR,entrega agendada,8249.0,False,False,True,False,False,False,C023,False,False,False,2024,7,,True,8249.0
+VD0026,,V019,C019,Microinversor,Inversores,13.0,1391.52,18089.76,10.0,pendente,SP,,18089.76,False,False,False,True,False,False,C019,False,False,False,,,status_pendente,False,0.0
+VD0080,2024-02-24,V002,C010,Inversor Híbrido,Inversores,3.0,5788.79,17366.37,0.0,concluida,SP,aguardando vistoria,17366.37,False,False,False,False,False,False,C010,False,True,False,2024,2,,True,17366.37
+VD0300,2022-10-19,V019,C025,Cabo Solar,Instalação,10.0,346.27,3462.7,,concluida,SP,aguardando vistoria,3462.7,False,False,False,False,False,False,C025,False,False,False,2022,10,,True,3462.7
+VD0548,2022-11-09,V004,C010,Microinversor,Inversores,3.0,1639.53,4918.59,0.0,concluida,SP,,5902.31,True,False,True,False,False,False,C010,False,True,False,2022,11,,True,4918.59
+VD0491,2024-05-20,V019,C001,Bateria de Lítio,Armazenamento,3.0,8852.23,26556.69,10.0,concluida,SP,,26556.69,False,False,False,False,False,False,C001,False,False,False,2024,5,,True,26556.69
+VD0057,2024-09-22,V010,C020,Microinversor,Inversores,10.0,1397.49,13974.9,,concluida,RS,,13974.9,False,False,False,False,True,False,C020,False,False,False,2024,9,,True,13974.9

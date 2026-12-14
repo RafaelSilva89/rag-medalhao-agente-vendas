@@ -1,0 +1,10 @@
+# Caddy: HTTPS automático na frente da tela Streamlit
+# Endereço do site: https://agente.seudominio.com.br
+# O Caddy pede o certificado gratuito ao Let's Encrypt e renova sozinho.
+# Para isso, o registro A "agente" da hosted zone seudominio.com.br (Route 53) precisa apontar
+# para o Elastic IP da EC2, e as portas 80 e 443 precisam estar abertas no Security Group.
+
+agente.seudominio.com.br {
+	# Repassa tudo para a tela Streamlit (o Caddy já repassa o WebSocket que o Streamlit usa)
+	reverse_proxy interface:8501
+}

@@ -1,0 +1,579 @@
+id_venda,data,id_vendedor,id_comprador,produto,categoria,quantidade,valor_unitario,valor_total,desconto,status,regiao,observacoes
+VD0301,14/05/2023,V006,C008,BAT. LITIO,Armazenamento,3,9607.19,28821.57,5%,Em Aberto,M.Gerais,
+VD0291,06/01/24,V003,C002,Controlador de Carga,Armazenamento,9,645.61,5810.49,12%,Fechado,SP,cliente recorrente
+VD0039,2020/12/04,V021,C005,ESTR. FIXACAO,Instalação,21,"R$ 407,59","R$ 8.559,39",0,Em Aberto,parana,ok
+VD0176,05/05/2023,V009,C035,estrutura fixacao,Inversores,28,"R$ 417,67","R$ 11.694,76",Não,fechada,Curitiba,ok
+VD0549,2022/10/04,V019,C007,INV. HIBRIDO,Inversores,5,5935.45,29677.25,5%,Cancelada,Bahia,N/A
+VD0486,2023/12/27,V017,C031,PAINEL SOLAR 550W,Painéis,23,"R$ 702,96","R$ 16.168,08",5%,Fechado,Recife,
+VD0404,19/04/2024,V012,C007,Painel Solar Mono,INVERSORES,-41,842.28,-34533.48,N/A,CONCLUIDO,Salvador,ok
+VD0518,16/08/21,V017,C016,Painel Solar,Painéis,34,"R$ 757,48","R$ 25.754,32",10%,Cancelada,Pernambuco,
+VD0121,18.11.24,V005,C008,String Box,INVERSORES,4,513.29,2053.16,Não,Fechado,MG,
+VD0264,23/12/2024,V005,C009,BAT. LITIO,Armazenamento,3,8963.95,26891.85,nenhum,Concluída,MG,ok
+VD0530,2024-09-30,V019,C010,ESTR. FIXACAO,Armazenamento,16,"R$ 454,38","R$ 7.270,08",0,Concluída,SP,ok
+VD0032,28/02/2024,V012,C034,INV. HIBRIDO,Inversores,1,5377.85,5377.85,nenhum,Concluída,Bahia,aguardando vistoria
+VD0538,2023-04-18,V018,C014,MICROINVERSOR,Inversores,10,"R$ 1.338,53","R$ 13.385,30",Sim,Concluída,GO,entrega agendada
+VD0536,2024-06-22,V001,C038,cabo solar 6mm,Instalação,25,"R$ 323,97","R$ 8.099,25",0%,Fechado,ceara,N/A
+VD0476,30.04.22,V003,C019,cabo solar 6mm,Armazenamento,5,285.56,1570.58,3%,CONCLUIDO,sao paulo,aguardando vistoria
+VD0017,27/02/2022,V008,C035,BAT. LITIO,Armazenamento,3,"R$ 9.914,47","R$ 29.743,41",Não,fechada,Curitiba,ok
+VD0087,01/28/2024,V006,C016,BAT. LITIO,Armazenamento,4,8389.02,33556.08,nenhum,Cancelada,PE,N/A
+VD0123,08-03-2024,V008,C005,Cabo Solar,instalacao,24,"R$ 306,62","R$ 7.358,88",0%,Concluída,Curitiba,entrega agendada
+VD0424,,V016,C016,BAT. LITIO,Armazenamento,4,9914.52,39658.08,nenhum,Concluída,Pernambuco,entrega agendada
+VD0037,08/06/2024,V004,C029,STRING BOX,Instalação,10,509.96,5099.6,0%,devolvida,SP - Interior,cliente recorrente
+VD0041,,V020,C008,ESTR. FIXACAO,Instalação,35,"R$ 414,55","R$ 14.509,25",Não,CANCELADO,M.Gerais,N/A
+VD0560,2020-08-14,V012,C021,Painel Solar Mono,Painéis,28,839.03,23492.84,Sim,Devolvida,Salvador,entrega agendada
+VD0407,2023/06/29,V020,C017,Painel Solar Mono,Painéis,18,770.23,13864.14,8%,Devolvida,Uberlandia,
+VD0513,30.04.20,V014,C038,Microinversor,Inversores,5,1534.96,7674.8,0%,CONCLUIDO,CE,
+VD0110,2022/02/07,V004,C030,Cabo Solar,Armazenamento,38,"R$ 340,40","R$ 12.935,20",,fechada,sao paulo,N/A
+VD0334,null,V016,C032,BAT. LITIO,Armazenamento,2,"R$ 8.839,02","R$ 17.678,04",Não,concluida,Recife,
+VD0202,2022-06-14,V021,C005,MICROINVERSOR,armazenamento,7,"R$ 1.434,57","R$ 10.041,99",N/A,pendente,Curitiba,
+VD0471,15/08/22,V008,C006,String Box,Instalação,16,560.94,8975.04,nenhum,pendente,parana,N/A
+VD0147,Set/2024,V006,C018,inversor hibrido,Inversores,3,"R$ 5.631,23","R$ 16.893,69",8%,CONCLUIDO,M.Gerais,N/A
+VD0060,09-07-2023,V011,C016,estrutura fixacao,Instalação,14,479.08,6707.12,N/A,cancelado,Pernambuco,entrega agendada
+VD0501,2022-03-10,V013,C002,CTRL. CARGA,armazenamento,18,"R$ 581,63","R$ 10.469,34",0%,fechada,SP - Interior,ok
+VD0117,2023/06/04,V017,C016,microinversor 2000W,instalacao,2,"R$ 1.376,81","R$ 2.753,62",8%,Cancelada,Recife,
+VD0434,21/03/2020,V012,C007,CTRL. CARGA,INVERSORES,11,684.8,7532.8,8,cancelado,Salvador,aguardando vistoria
+VD0465,26/09/2023,V007,C017,Bateria de Lítio,Armazenamento,4,8433.93,33735.72,8%,CONCLUIDO,MG,entrega agendada
+VD0367,2024/06/18,V021,C036,string box CC,Painéis,9,618.83,5569.47,N/A,CANCELADO,Paraná,N/A
+VD0385,13/08/2020,V010,C013,inversor hibrido,Inversores,5,5001.91,25009.55,3,concluida,RS,
+VD0040,01.10.23,V006,C017,BAT. LITIO,Armazenamento,1,10056.94,10056.94,10%,concluida,Minas Gerais,
+VD0052,29/05/23,V010,C013,estrutura fixacao,Instalação,36,379.59,13665.24,Não,fechada,RS-Serra,aguardando vistoria
+VD0320,2024/06/03,V011,C020,cabo solar 6mm,Instalação,29,305.96,8872.84,0%,concluida,RS-Serra,entrega agendada
+VD0335,2022/11/02,V007,C017,cabo solar 6mm,Instalação,15,285.7,4285.5,N/A,Cancelada,Minas Gerais,N/A
+VD0435,08-05-2021,V003,C019,controlador carga,Armazenamento,16,"R$ 648,84","R$ 10.381,44",3%,CANCELADO,SP,cliente recorrente
+VD0122,2023/04/18,V002,C019,ESTR. FIXACAO,Armazenamento,36,477.46,17188.56,3%,Concluída,sao paulo,
+VD0120,06/28/2024,V005,C008,Controlador de Carga,Inversores,18,690.04,12420.72,0%,fechada,MG,entrega agendada
+VD0327,08/02/2024,V009,C006,MICROINVERSOR,Inversores,0,1609.28,0.0,Não,devolvida,Curitiba,cliente recorrente
+VD0469,25/09/2023,V015,C038,Painel Solar,Painéis,34,792.81,26955.54,N/A,Pendente,ceara,cliente recorrente
+VD0505,05.12.23,V014,C003,bateria litio,Armazenamento,1,9535.47,9535.47,0%,Concluída,ceara,
+VD0326,2023-05-20,V006,C028,string box CC,Instalação,14,611.95,8567.3,0,Pendente,M.Gerais,
+VD0139,,V005,C028,bateria litio,INVERSORES,3,8272.78,24818.34,5%,concluida,Minas Gerais,aguardando vistoria
+VD0331,19.06.22,V019,C030,microinversor 2000W,Inversores,13,"R$ 1.559,55","R$ 20.274,15",Sim,Fechado,SP - Interior,entrega agendada
+VD0296,10/08/2029,V003,C019,Microinversor,INVERSORES,9,1470.51,13234.59,Não,CONCLUIDO,SP - Interior,N/A
+VD0193,23.09.22,V001,C011,Cabo Solar,armazenamento,38,307.65,11690.7,nenhum,CONCLUIDO,SP,entrega agendada
+VD0540,17/11/2023,V006,C028,STRING BOX,Instalação,4,605.33,2179.19,Sim,fechada,Minas Gerais,
+VD0005,2022-11-11,V019,C010,Microinversor,Inversores,6,1460.95,8765.7,Não,Concluída,SP - Interior,aguardando vistoria
+VD0345,06/04/2024,V014,C037,String Box,Painéis,20,577.01,11540.2,Sim,fechada,Rio Grande do Sul,
+VD0347,15-06-2023,V006,C018,CABO SOLAR,Instalação,19,"R$ 298,91","R$ 5.679,29",N/A,Devolvida,MG,ok
+VD0098,DESCONHECIDO,V004,C034,Painel Solar Mono,Painéis,34,739.64,25147.76,,Fechado,BA,
+VD0350,28/09/21,V008,C024,Estrutura de Fixação,Instalação,31,"R$ 443,82","R$ 13.758,42",nenhum,Fechado,Paraná,
+VD0299,2023-10-02,V003,C016,CTRL. CARGA,instalacao,19,674.65,12818.35,3%,fechada,PE,
+VD0095,21/12/2024,V020,C018,Painel Solar Mono,Painéis,13,"R$ 830,26","R$ 10.793,38",10,concluida,M.Gerais,
+VD0384,08/06/2020,V003,C001,Microinversor,Inversores,5,1574.23,7871.15,,Concluída,São Paulo,aguardando vistoria
+VD0502,10/08/2029,V006,C018,Microinversor,Inversores,4,"R$ 1.324,72","R$ 5.298,88",5%,Fechado,Minas Gerais,cliente recorrente
+VD0329,22-10-2024,V017,C016,controlador carga,INVERSORES,4,701.52,2806.08,12,concluida,Pernambuco,cliente recorrente
+VD0355,2021/11/15,V003,C029,Painel Solar,Painéis,41,869.98,35669.18,0,concluida,SP - Interior,
+VD9001,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+VD0275,31/11/2022,V009,C006,BAT. LITIO,Painéis,2,"R$ 8.737,98","R$ 17.475,96",12%,fechada,parana,N/A
+VD0325,2023-03-04,V020,C018,Bateria de Lítio,Armazenamento,2,8575.91,17151.82,Sim,fechada,M.Gerais,aguardando vistoria
+VD0361,02/11/2023,V010,C012,CABO SOLAR,Instalação,40,"R$ 343,75","R$ 13.750,00",0%,Fechado,RS,
+VD0212,2024-03-12,V014,C038,Microinversor,Inversores,11,1407.76,15485.36,12%,Devolvida,ceara,ok
+VD0116,2020-12-06,V004,C019,Inversor Híbrido,Inversores,5,5744.07,28720.35,0,concluida,sao paulo,
+VD0371,27-01-2023,V020,C028,Cabo Solar,Instalação,18,293.24,5278.32,,CONCLUIDO,Minas Gerais,ok
+VD0466,16/08/2022,V021,C016,controlador carga,instalacao,3,715.5,2146.5,N/A,Pendente,PE,cliente recorrente
+VD0179,04/08/21,V012,C022,Cabo Solar,Instalação,31,350.45,10863.95,N/A,CONCLUIDO,bahia,
+VD0242,16.08.23,V003,C025,STRING BOX,Instalação,8,616.18,4929.44,Não,pendente,São Paulo,
+VD0162,null,V008,C006,INV. HIBRIDO,Inversores,2,5900.56,11801.12,nenhum,Fechado,parana,N/A
+VD0253,11/10/2021,V007,C028,Estrutura de Fixação,Instalação,22,"R$ 421,09","R$ 9.263,98",Não,cancelado,M.Gerais,entrega agendada
+VD0378,13-04-2024,V016,C023,Controlador de Carga,instalacao,0,684.26,0.0,0,pendente,parana,ok
+VD0402,03-12-2020,V010,C020,STRING BOX,INVERSORES,12,"R$ 575,83","R$ 6.909,96",0,Fechado,RS-Serra,entrega agendada
+VD0457,10/08/2029,V012,C005,controlador carga,Armazenamento,13,"R$ 721,76","R$ 9.382,88",0,Fechado,parana,ok
+VD0485,31/08/24,V003,C030,CABO SOLAR,Instalação,24,290.59,6974.16,0,CONCLUIDO,sao paulo,cliente recorrente
+VD0365,N/A,V012,C021,bateria litio,Armazenamento,3,"R$ 10.181,31","R$ 30.543,93",5%,cancelado,BA,aguardando vistoria
+VD0129,2024-04-25,V001,C011,Cabo Solar,Armazenamento,7,"R$ 330,54","R$ 2.313,78",0,Fechado,São Paulo,cliente recorrente
+VD0189,21.12.23,V002,C025,microinversor 2000W,Inversores,2,1654.07,3308.14,Não,Fechado,sao paulo,
+VD0270,03-03-2021,V001,C019,INV. HIBRIDO,Armazenamento,4,5898.26,23593.04,,Concluída,SP - Interior,
+VD0282,03/06/2020,V004,C025,Cabo Solar,armazenamento,36,290.97,10474.92,8%,Pendente,sao paulo,ok
+VD0418,20/10/2021,V012,C022,inversor hibrido,Inversores,3,"R$ 5.555,64","R$ 16.666,92",N/A,fechada,bahia,ok
+VD0227,06/11/2022,V019,C029,Painel Solar,Painéis,9,762.08,6858.72,,CANCELADO,SP,
+VD0105,03/12/2024,V013,C022,cabo solar 6mm,Instalação,10,"R$ 299,89","R$ 2.998,90",Não,fechada,BA,
+VD0046,11/06/2024,V020,C017,microinversor 2000W,Inversores,7,1606.45,11245.15,,CONCLUIDO,Minas Gerais,
+VD0343,2021-12-11,V011,C013,painel solar,Inversores,36,776.64,27959.04,12%,Em Aberto,RS-Serra,N/A
+VD0133,2020/12/05,V010,C003,INV. HIBRIDO,Inversores,5,5584.64,27923.2,N/A,pendente,Fortaleza,entrega agendada
+VD0076,20/02/20,V021,C006,controlador carga,Armazenamento,6,"R$ 722,13","R$ 4.332,78",10%,CONCLUIDO,Paraná,entrega agendada
+VD0288,08.09.22,V018,C033,inversor hibrido,Inversores,3,"R$ 4.720,37","R$ 14.161,11",nenhum,fechada,Goiás,entrega agendada
+VD0552,25.08.22,V020,C036,string box CC,Instalação,5,"R$ 625,67","R$ 3.128,35",8%,Concluída,Paraná,ok
+VD0294,2024-08-23,V010,C037,Bateria de Lítio,Armazenamento,4,8837.61,35350.44,10%,Em Aberto,RS,
+VD0532,06-09-2022,V008,C036,MICROINVERSOR,Instalação,13,1313.9,17080.7,Não,devolvida,Curitiba,cliente recorrente
+VD0135,09/02/24,V006,C028,Painel Solar Mono,Painéis,36,745.6,26841.6,5%,Concluída,MG,N/A
+VD0450,29.03.24,V014,C004,CABO SOLAR,paineis,-17,"R$ 310,97","R$ -5.286,49",0,pendente,ceara,aguardando vistoria
+VD0094,27.12.23,V001,C025,cabo solar 6mm,Instalação,33,294.33,9712.89,,fechada,SP - Interior,cliente recorrente
+VD0292,2024/02/01,V013,C021,Microinversor,Inversores,11,1332.51,14657.61,3,concluida,BA,
+VD0310,30/09/2024,V003,C029,string box CC,Instalação,20,535.67,10713.4,Não,CANCELADO,SP,N/A
+VD0322,04/02/24,V011,C007,BAT. LITIO,Armazenamento,4,9163.81,36655.24,Sim,concluida,BA,
+VD0208,29/11/2024,V004,C019,Painel Solar Mono,Painéis,29,769.71,22321.59,nenhum,fechada,SP - Interior,
+VD0305,2021-11-02,V008,C005,CTRL. CARGA,Armazenamento,17,663.69,11282.73,10%,cancelado,Paraná,aguardando vistoria
+VD0372,Nov/2024,V011,C012,Inversor Híbrido,Inversores,1,5734.58,5734.58,8%,CONCLUIDO,Rio Grande do Sul,
+VD0006,2020-04-19,V011,C037,PAINEL SOLAR 550W,Painéis,27,890.38,24040.26,0%,em aberto,RS,cliente recorrente
+VD0168,,V015,C037,Painel Solar Mono,Painéis,45,828.16,37267.2,10%,Concluída,Rio Grande do Sul,
+VD0483,10/30/2023,V019,C020,Microinversor,instalacao,12,1599.12,19189.44,Sim,Concluída,RS-Serra,ok
+VD0395,30/09/21,V007,C029,CABO SOLAR,Instalação,25,"R$ 306,89","R$ 7.672,25",0%,Fechado,sao paulo,aguardando vistoria
+VD0199,2021/01/08,V016,C016,CABO SOLAR,Instalação,24,"R$ 334,64","R$ 8.031,36",5,Em Aberto,Recife,aguardando vistoria
+VD0003,10/09/2023,V021,C016,microinversor 2000W,Inversores,7,1439.3,10075.1,Sim,Fechado,Pernambuco,N/A
+VD0236,2020/08/03,V006,C028,Cabo Solar,paineis,12,305.37,3664.44,0%,concluida,Uberlandia,
+VD0417,04/16/2024,V015,C026,cabo solar 6mm,Armazenamento,11,356.0,3916.0,3%,concluida,ceara,N/A
+VD0219,09/21/2024,V013,C022,Bateria de Lítio,INVERSORES,2,"R$ 9.115,78","R$ 20.054,72",12%,Cancelada,bahia,
+VD0055,2023-06-15,V014,C026,Bateria de Lítio,Instalação,2,10146.95,20293.9,12,Cancelada,Fortaleza,
+VD0134,2022-02-02,V018,C033,BAT. LITIO,Armazenamento,1,8498.23,8498.23,nenhum,CONCLUIDO,GO,cliente recorrente
+VD0516,2024-01-17,V013,C021,Controlador de Carga,Armazenamento,19,"R$ 583,46","R$ 11.085,74",0,CANCELADO,Bahia,
+VD0366,10/15/2021,V019,C010,CABO SOLAR,Instalação,8,"R$ 332,57","R$ 2.660,56",0%,Em Aberto,São Paulo,aguardando vistoria
+VD0200,02.09.23,V020,C028,MICROINVERSOR,Inversores,2,1500.51,3001.02,Não,CONCLUIDO,M.Gerais,entrega agendada
+VD0012,2024-03-03,V012,C034,string box CC,Instalação,15,518.45,7776.75,,Fechado,BA,
+VD0429,2020/04/17,V021,C006,painel solar,Painéis,44,817.83,35984.52,Não,CONCLUIDO,Paraná,
+VD0104,01.01.24,V004,C030,MICROINVERSOR,Inversores,9,1331.61,11984.49,Não,CONCLUIDO,SP,ok
+VD0441,24-05-2023,V001,C019,Controlador de Carga,Armazenamento,9,595.63,5360.67,N/A,em aberto,SP - Interior,ok
+VD0058,2023-04-12,V005,C017,Controlador de Carga,Armazenamento,10,686.92,6869.2,,fechada,Minas Gerais,
+VD0254,2024-08-22,V004,C030,Estrutura de Fixação,Instalação,19,427.32,8119.08,,Concluída,SP - Interior,cliente recorrente
+VD0158,03.03.22,V018,C033,Controlador de Carga,Armazenamento,8,"R$ 687,46","R$ 5.499,68",Sim,fechada,GO,
+VD0490,26-06-2024,V005,C006,inversor hibrido,Inversores,3,5180.16,15540.48,10,Pendente,Paraná,N/A
+VD0175,17-03-2023,V004,C030,cabo solar 6mm,instalacao,8,280.93,2247.44,nenhum,pendente,São Paulo,ok
+VD0249,03/17/2020,V003,C004,STRING BOX,Instalação,6,"R$ 584,39","R$ 4.207,61",10%,cancelado,ceara,
+VD0237,09/06/2020,V004,C025,Cabo Solar,Instalação,37,299.69,11088.53,3%,CANCELADO,São Paulo,
+VD0047,Abr/2020,V003,C030,cabo solar 6mm,Instalação,29,"R$ 346,51","R$ 10.048,79",nenhum,Cancelada,SP,entrega agendada
+VD0295,2022/07/10,V001,C029,String Box,Instalação,13,531.32,6907.16,0,fechada,SP - Interior,
+VD0152,20.12.21,V014,C004,Estrutura de Fixação,Instalação,18,438.51,7893.18,0%,Fechado,ceara,N/A
+VD0219,09/21/2024,V013,C022,Bateria de Lítio,INVERSORES,2,"R$ 9.115,78","R$ 20.054,72",12%,Cancelada,bahia,
+VD0356,2020/10/03,V005,C028,Controlador de Carga,Armazenamento,17,602.38,10240.46,Sim,concluida,M.Gerais,entrega agendada
+VD0103,24-03-2020,V006,C018,PAINEL SOLAR 550W,Painéis,24,"R$ 843,03","R$ 20.232,72",3,CONCLUIDO,Uberlandia,
+VD0061,28/09/2022,V004,C013,microinversor 2000W,instalacao,12,"R$ 1.520,63","R$ 18.247,56",8,CONCLUIDO,RS,N/A
+VD0059,2024-03-10,V006,C028,CTRL. CARGA,Armazenamento,16,"R$ 615,54","R$ 9.848,64",10%,Fechado,MG,
+VD0298,2024-01-05,V021,C023,estrutura fixacao,paineis,-13,"R$ 419,02","R$ -5.447,26",0,concluida,Paraná,N/A
+VD0353,10.05.24,V015,C038,Controlador de Carga,Armazenamento,17,695.29,11819.93,nenhum,fechada,Fortaleza,
+VD0137,26/02/2020,V013,C034,inversor hibrido,paineis,1,5258.32,5258.32,Sim,Fechado,Bahia,cliente recorrente
+VD0136,00/12/2020,V006,C016,CTRL. CARGA,Painéis,-8,702.37,-5618.96,Não,concluida,Recife,
+VD0381,31/08/23,V021,C035,painel solar,Painéis,24,741.17,17788.08,Não,concluida,Curitiba,
+VD0245,2020-07-18,V007,C028,painel solar,Painéis,38,830.24,31549.12,Não,fechada,Minas Gerais,N/A
+VD0273,2024/05/12,V016,C016,controlador carga,Armazenamento,4,666.05,2664.2,N/A,concluida,Pernambuco,
+VD0066,2022-12-25,V009,C024,Microinversor,Inversores,10,1475.38,14753.8,8%,Concluída,Curitiba,
+VD0248,11/17/2024,V016,C016,Painel Solar Mono,Painéis,17,777.76,13221.92,Sim,Concluída,PE,
+VD0408,Nov/2024,V009,C024,Bateria de Lítio,Armazenamento,1,10187.39,10187.39,nenhum,Fechado,Paraná,cliente recorrente
+VD0383,01/16/2020,V003,C001,Painel Solar,Painéis,27,850.69,22968.63,8%,Cancelada,SP,
+VD0423,null,V005,C017,MICROINVERSOR,Inversores,5,1507.58,7537.9,8%,CONCLUIDO,Minas Gerais,ok
+VD0289,23/03/24,V012,C007,microinversor 2000W,Inversores,11,1461.76,19295.23,10%,concluida,bahia,N/A
+VD0071,2021-01-10,V001,C019,Controlador de Carga,Painéis,17,672.93,11439.81,10%,Concluída,São Paulo,N/A
+VD0550,2021-05-08,V005,C012,controlador carga,Inversores,9,667.92,6011.28,0,concluida,RS,
+VD0109,2021/06/09,V005,C025,CABO SOLAR,Instalação,23,"R$ 281,26","R$ 6.468,98",nenhum,CONCLUIDO,SP - Interior,entrega agendada
+VD0217,03/06/23,V002,C002,Painel Solar Mono,Painéis,15,819.8,12297.0,nenhum,devolvida,SP - Interior,aguardando vistoria
+VD0311,00/02/2020,V006,C017,STRING BOX,Instalação,14,525.78,7360.92,,concluida,Minas Gerais,
+VD0539,20/03/24,V021,C035,inversor hibrido,armazenamento,1,"R$ 4.806,97","R$ 4.806,97",Sim,fechada,parana,
+VD0363,19/08/2022,V011,C020,cabo solar 6mm,Instalação,31,316.91,9824.21,0%,Concluída,Rio Grande do Sul,N/A
+VD0535,02.11.21,V019,C029,MICROINVERSOR,armazenamento,4,1478.91,5915.64,N/A,fechada,sao paulo,ok
+VD0015,03/05/24,V011,C020,MICROINVERSOR,Inversores,12,1472.09,17665.08,N/A,Fechado,RS,
+VD0108,26-08-2021,V003,C001,Bateria de Lítio,Inversores,2,"R$ 8.721,81","R$ 17.443,62",Sim,Cancelada,SP,cliente recorrente
+VD0191,08/03/2022,V005,C008,bateria litio,Armazenamento,4,9085.93,32709.35,nenhum,CONCLUIDO,M.Gerais,cliente recorrente
+VD0139,,V005,C028,bateria litio,INVERSORES,3,8272.78,24818.34,5%,concluida,Minas Gerais,aguardando vistoria
+VD0038,2022-06-07,V006,C017,CABO SOLAR,Instalação,17,308.4,5242.8,N/A,CONCLUIDO,MG,entrega agendada
+VD0097,10/31/2022,V002,C019,bateria litio,Armazenamento,1,9643.42,9643.42,0,em aberto,São Paulo,N/A
+VD0311,00/02/2020,V006,C017,STRING BOX,Instalação,14,525.78,7360.92,,concluida,Minas Gerais,
+VD0100,10/08/2029,V004,C002,string box CC,Instalação,4,578.19,2312.76,0,Concluída,SP,
+VD0195,2022-09-06,V003,C030,Painel Solar,Painéis,35,"R$ 829,43","R$ 29.030,05",5%,CONCLUIDO,SP,
+VD0141,2024/07/16,V015,C038,bateria litio,Armazenamento,3,"R$ 9.809,11","R$ 29.427,33",Não,Em Aberto,Fortaleza,N/A
+VD0226,2022/04/02,V008,C024,Cabo Solar,Instalação,18,346.9,6868.62,,concluida,parana,
+VD0421,14/08/23,V007,C018,cabo solar 6mm,Instalação,-21,355.2,-7459.2,5,Cancelada,M.Gerais,
+VD0131,13/11/20,V006,C008,Bateria de Lítio,Painéis,2,9893.52,19787.04,3,Cancelada,Minas Gerais,ok
+VD0374,26/12/2021,V016,C015,estrutura fixacao,Instalação,15,407.2,6108.0,8%,Fechado,GO,cliente recorrente
+VD0442,21.02.22,V001,C011,Estrutura de Fixação,Instalação,40,447.56,17902.4,Não,fechada,sao paulo,entrega agendada
+VD0042,03.01.22,V019,C025,microinversor 2000W,Inversores,9,"R$ 1.477,19","R$ 13.294,71",12,em aberto,SP - Interior,ok
+VD0124,2024/12/10,V013,C021,Estrutura de Fixação,Instalação,31,"R$ 470,15","R$ 14.574,65",Sim,CONCLUIDO,BA,
+VD0283,08/10/20,V008,C005,Controlador de Carga,Armazenamento,7,"R$ 698,02","R$ 4.886,14",nenhum,Em Aberto,Paraná,ok
+VD0127,24-05-2020,V003,C030,Inversor Híbrido,Armazenamento,1,5506.52,6057.17,,Cancelada,SP - Interior,
+VD0115,2020-07-10,V004,C030,Controlador de Carga,Armazenamento,20,680.93,13618.6,8,Fechado,SP - Interior,
+VD0522,18.08.23,V014,C003,Bateria de Lítio,Inversores,3,"R$ 10.070,32","R$ 30.210,96",Sim,concluida,ceara,entrega agendada
+VD0511,28/11/2021,V006,C028,String Box,Instalação,4,569.06,2276.24,0,Cancelada,Minas Gerais,
+VD0499,2024-04-22,V004,C019,inversor hibrido,Inversores,4,5354.99,21419.96,8%,fechada,São Paulo,cliente recorrente
+VD0432,Dez/2024,V016,C032,INV. HIBRIDO,Inversores,3,"R$ 5.690,93","R$ 17.072,79",10%,cancelado,Recife,ok
+VD0078,04.01.23,V002,C030,cabo solar 6mm,Instalação,7,343.2,2402.4,N/A,fechada,SP - Interior,
+VD0357,22.06.21,V011,C038,microinversor 2000W,Inversores,5,1509.47,7547.35,0%,Em Aberto,ceara,ok
+VD0472,2024/01/05,V002,C002,Painel Solar Mono,Painéis,17,"R$ 812,36","R$ 13.810,12",10%,fechada,SP,
+VD0503,26/07/2023,V008,C005,BAT. LITIO,Armazenamento,2,"R$ 8.471,45","R$ 16.942,90",5%,CONCLUIDO,Curitiba,aguardando vistoria
+VD0151,11/08/24,V003,C001,CTRL. CARGA,Armazenamento,7,"R$ 691,78","R$ 4.842,46",0,fechada,SP - Interior,ok
+VD0048,2021/01/07,V020,C028,ESTR. FIXACAO,Instalação,7,"R$ 438,73","R$ 3.071,11",0,Fechado,Minas Gerais,cliente recorrente
+VD0313,20/03/2024,V006,C017,inversor hibrido,Armazenamento,1,"R$ 4.829,46","R$ 4.829,46",0%,Em Aberto,Uberlandia,N/A
+VD0463,23.11.24,V009,C006,BAT. LITIO,Armazenamento,1,10110.8,10110.8,12%,Devolvida,Curitiba,
+VD0328,12.10.22,V013,C034,String Box,Instalação,7,544.8,3813.6,8%,fechada,bahia,
+VD0332,28/11/2023,V021,C005,Controlador de Carga,Armazenamento,7,613.22,4292.54,,Concluída,PR,N/A
+VD0398,22-08-2023,V005,C017,STRING BOX,Instalação,8,535.33,4282.64,Não,Devolvida,Uberlandia,aguardando vistoria
+VD0534,05/07/2021,V004,C025,MICROINVERSOR,armazenamento,14,1409.43,19732.02,10,Concluída,SP,cliente recorrente
+VD0448,17/03/20,V015,C038,CTRL. CARGA,INVERSORES,13,"R$ 607,73","R$ 7.900,49",12%,CANCELADO,ceara,
+VD0520,09/27/2023,V011,C030,MICROINVERSOR,Inversores,10,1422.09,14220.9,10,Concluída,SP - Interior,
+VD0257,2023-07-23,V016,C016,INV. HIBRIDO,Armazenamento,5,"R$ 4.716,03","R$ 23.580,15",Sim,Em Aberto,Recife,aguardando vistoria
+VD0464,2024/07/04,V002,C019,Bateria de Lítio,Armazenamento,4,9095.63,36382.52,nenhum,fechada,São Paulo,cliente recorrente
+VD0420,16.09.20,V003,C025,MICROINVERSOR,Inversores,9,"R$ 1.595,03","R$ 14.355,27",N/A,Fechado,sao paulo,N/A
+VD0451,00/01/2022,V008,C005,Bateria de Lítio,Instalação,3,8764.85,26294.55,N/A,Fechado,PR,N/A
+VD0240,30/03/24,V013,C007,STRING BOX,Instalação,8,573.37,4586.96,0%,Em Aberto,bahia,
+VD0416,28/05/2022,V012,C007,painel solar,Painéis,26,806.02,20956.52,0,Fechado,bahia,ok
+VD0089,11-09-2024,V002,C029,Cabo Solar,Instalação,9,314.77,2832.93,N/A,Pendente,São Paulo,N/A
+VD0125,N/A,V012,C034,String Box,Instalação,13,"R$ 555,05","R$ 7.215,65",,Cancelada,Bahia,ok
+VD0077,11/08/23,V004,C030,inversor hibrido,Inversores,2,5252.45,10504.9,Não,Fechado,São Paulo,entrega agendada
+VD0467,2023/06/29,V005,C028,STRING BOX,Inversores,7,548.71,3840.97,Sim,Concluída,Minas Gerais,
+,02-12-2024,V002,C030,Inversor Híbrido,INVERSORES,3,5894.45,17683.35,nenhum,Concluída,SP - Interior,
+VD0140,N/A,V004,C019,estrutura fixacao,Instalação,29,426.43,12366.47,nenhum,CONCLUIDO,SP,
+VD0359,31/07/2022,V009,C006,STRING BOX,Instalação,19,619.65,11773.35,8%,devolvida,Curitiba,
+VD0107,07/16/2021,V004,C010,PAINEL SOLAR 550W,instalacao,24,888.68,21328.32,8,Devolvida,SP - Interior,
+VD0316,30.03.23,V006,C009,Inversor Híbrido,Inversores,5,4780.05,23900.25,Sim,Pendente,MG,cliente recorrente
+VD0324,2024-06-10,V021,C005,Cabo Solar,paineis,39,281.32,10971.48,10,em aberto,parana,aguardando vistoria
+VD0521,DESCONHECIDO,V019,C030,Inversor Híbrido,Inversores,5,5851.35,29256.75,12%,fechada,São Paulo,entrega agendada
+VD0101,31/04/2023,V010,C020,controlador carga,Armazenamento,13,717.66,9329.58,0,cancelado,RS,
+VD0181,2021/03/21,V020,C018,Cabo Solar,Instalação,-7,346.26,-2423.82,12%,CONCLUIDO,MG,ok
+VD0531,24/06/2020,V004,C022,Estrutura de Fixação,Instalação,5,408.8,2044.0,,Devolvida,Bahia,entrega agendada
+VD0547,Dez/2023,V007,C017,painel solar,Painéis,43,"R$ 885,83","R$ 38.090,69",12,Concluída,Uberlandia,
+VD0411,null,V004,C025,string box CC,instalacao,3,"R$ 526,97","R$ 1.580,91",N/A,Fechado,sao paulo,
+VD0259,2022/10/16,V001,C030,CTRL. CARGA,armazenamento,3,729.06,2187.18,3,fechada,sao paulo,
+VD0437,23.09.24,V019,C010,Painel Solar Mono,Painéis,46,805.01,37030.46,,Concluída,São Paulo,cliente recorrente
+VD0188,17-11-2024,V007,C028,Cabo Solar,armazenamento,22,356.03,7832.66,5,cancelado,MG,
+VD0008,DESCONHECIDO,V021,C006,Inversor Híbrido,Inversores,1,5566.48,5566.48,0,Concluída,parana,ok
+VD0111,14/01/2023,V009,C005,String Box,armazenamento,4,532.26,2129.04,nenhum,Concluída,parana,cliente recorrente
+VD0349,11/10/2024,V003,C019,MICROINVERSOR,Inversores,5,"R$ 1.615,64","R$ 8.078,20",5%,concluida,São Paulo,
+VD0009,08/04/22,V003,C019,inversor hibrido,Instalação,2,"R$ 5.250,81","R$ 105.016,20",3%,fechada,sao paulo,
+VD0093,12-08-2021,V021,C005,BAT. LITIO,Armazenamento,2,8782.07,17564.14,,fechada,Paraná,aguardando vistoria
+VD0456,27/05/2020,V014,C027,painel solar,Painéis,38,831.79,31608.02,Sim,fechada,ceara,cliente recorrente
+VD0274,04/06/21,V001,C025,Painel Solar,Painéis,15,"R$ 732,95","R$ 10.994,25",0,concluida,São Paulo,
+VD0215,2023-08-13,V002,C011,Inversor Híbrido,Inversores,3,5517.47,14897.17,Sim,concluida,SP - Interior,entrega agendada
+VD0155,28-05-2021,V006,C008,Estrutura de Fixação,Instalação,28,"R$ 438,76","R$ 12.285,28",5%,cancelado,Minas Gerais,entrega agendada
+VD0403,null,V006,C017,PAINEL SOLAR 550W,Painéis,19,804.0,15276.0,Sim,concluida,MG,N/A
+VD0085,17/06/2020,V004,C025,painel solar,Painéis,27,894.69,24156.63,0%,fechada,SP,cliente recorrente
+VD0526,11/24/2023,V017,C016,CTRL. CARGA,Armazenamento,11,"R$ 702,85","R$ 7.731,35",N/A,CONCLUIDO,PE,cliente recorrente
+VD0126,01/14/2020,V006,C018,cabo solar 6mm,Instalação,19,343.25,6521.75,0,Concluída,Minas Gerais,
+VD0265,09-12-2022,V017,C016,string box CC,Instalação,16,509.27,8148.32,Não,concluida,Recife,entrega agendada
+VD0340,2023-10-29,V014,C038,Estrutura de Fixação,Instalação,6,"R$ 466,97","R$ 2.801,82",0,concluida,CE,
+VD0449,2030-05-21,V004,C019,microinversor 2000W,Inversores,14,1363.99,19095.86,10%,Devolvida,SP,cliente recorrente
+VD0454,05/18/2023,V005,C017,controlador carga,Armazenamento,8,729.0,5832.0,12%,CANCELADO,Minas Gerais,entrega agendada
+VD0167,13/02/2024,V009,C004,Inversor Híbrido,Inversores,5,5278.73,26393.65,0,Pendente,Fortaleza,aguardando vistoria
+VD0159,20/02/2022,V012,C034,ESTR. FIXACAO,armazenamento,16,481.13,7698.08,10,cancelado,Salvador,aguardando vistoria
+VD0500,24/05/2023,V003,C030,inversor hibrido,Inversores,3,5293.81,15881.43,8%,fechada,sao paulo,aguardando vistoria
+VD0369,18.04.23,V005,C011,controlador carga,Instalação,12,643.75,7725.0,Sim,concluida,São Paulo,aguardando vistoria
+VD0368,02/04/22,V006,C017,Microinversor,Inversores,12,1458.38,17500.56,3%,CONCLUIDO,Minas Gerais,cliente recorrente
+VD0342,11/23/2021,V005,C028,INV. HIBRIDO,Inversores,2,"R$ 4.695,05","R$ 9.390,10",N/A,pendente,Uberlandia,entrega agendada
+VD0439,01/05/2023,V019,C019,Cabo Solar,Instalação,16,"R$ 293,25","R$ 4.692,00",N/A,Concluída,sao paulo,
+VD0007,07/06/24,V020,C008,microinversor 2000W,Inversores,13,1494.56,194292.8,5%,devolvida,MG,
+VD0280,30/02/2024,V011,C020,controlador carga,Armazenamento,9,718.08,6462.72,Sim,concluida,RS-Serra,cliente recorrente
+VD0504,20/09/24,V017,C032,String Box,Armazenamento,19,"R$ 626,66","R$ 11.906,54",Não,Em Aberto,PE,
+VD0113,2020-04-01,V020,C009,inversor hibrido,Inversores,2,"R$ 5.673,53","R$ 11.347,06",0%,fechada,Minas Gerais,aguardando vistoria
+VD0521,DESCONHECIDO,V019,C030,Inversor Híbrido,Inversores,5,5851.35,29256.75,12%,fechada,São Paulo,entrega agendada
+VD0557,2024/03/12,V009,C023,string box CC,Instalação,12,630.08,8317.06,0,devolvida,Curitiba,
+VD0362,09/06/2023,V020,C018,MICROINVERSOR,Inversores,2,1404.09,2808.18,3%,concluida,M.Gerais,
+VD0468,2024/09/25,V012,C007,Cabo Solar,Instalação,9,325.8,2932.2,,pendente,Salvador,ok
+VD0262,2022-01-07,V014,C038,ESTR. FIXACAO,INVERSORES,29,"R$ 400,28","R$ 11.608,12",Sim,Concluída,Fortaleza,
+VD0096,2021/06/16,V014,C038,MICROINVERSOR,Inversores,14,"R$ 1.588,90","R$ 22.244,60",0,Fechado,Ceará,entrega agendada
+VD0090,03/06/2023,V021,C005,ESTR. FIXACAO,Instalação,24,415.56,9973.44,0%,CONCLUIDO,Paraná,
+VD0231,23/09/2020,V016,C014,cabo solar 6mm,Instalação,8,303.21,2425.68,8,devolvida,goias,N/A
+VD0269,2030-05-21,V017,C032,MICROINVERSOR,Inversores,3,"R$ 1.527,96","R$ 4.583,88",0%,CONCLUIDO,Recife,
+VD0436,31/04/2024,V008,C035,BAT. LITIO,Armazenamento,-3,9662.08,-28986.24,0,CONCLUIDO,PR,aguardando vistoria
+VD0443,2024-10-22,V016,C016,painel solar,Painéis,21,862.73,18117.33,,devolvida,Recife,entrega agendada
+VD0075,07.08.23,V009,C006,CABO SOLAR,Instalação,11,288.3,3171.3,Não,CONCLUIDO,Curitiba,aguardando vistoria
+VD0377,2021-03-11,V003,C029,cabo solar 6mm,Instalação,12,341.67,4100.04,N/A,Concluída,sao paulo,cliente recorrente
+VD0220,26/01/2020,V011,C020,CTRL. CARGA,paineis,17,"R$ 726,60","R$ 12.352,20",nenhum,concluida,Rio Grande do Sul,ok
+VD0426,11/09/2022,V013,C021,Cabo Solar,armazenamento,26,356.44,9267.44,0,fechada,Salvador,entrega agendada
+VD0062,2023/05/24,V013,C022,bateria litio,Armazenamento,1,8422.82,8422.82,0,pendente,Salvador,
+VD0197,null,V013,C028,String Box,instalacao,12,"R$ 541,64","R$ 6.499,68",12%,CONCLUIDO,Uberlandia,aguardando vistoria
+VD0114,19.02.24,V021,C006,PAINEL SOLAR 550W,Painéis,23,868.88,19984.24,5%,Fechado,PR,aguardando vistoria
+VD0278,08.05.24,V014,C038,PAINEL SOLAR 550W,Painéis,12,843.73,10124.76,N/A,Concluída,ceara,aguardando vistoria
+VD0036,30/02/2021,V005,C038,estrutura fixacao,Inversores,22,392.23,8629.06,N/A,fechada,Ceará,N/A
+VD0216,18-06-2022,V016,C016,Inversor Híbrido,Inversores,3,5839.34,17518.02,5%,CANCELADO,PE,N/A
+VD0541,31/08/21,V003,C025,Controlador de Carga,Armazenamento,7,"R$ 581,14","R$ 4.067,98",N/A,concluida,SP,
+VD0161,29/08/2024,V008,C005,microinversor 2000W,Inversores,4,1414.34,5657.36,0%,Concluída,Curitiba,aguardando vistoria
+VD0083,24-03-2023,V013,C007,cabo solar 6mm,Instalação,14,"R$ 334,97","R$ 4.689,58",0,Cancelada,bahia,
+VD0344,,V003,C019,Painel Solar,Painéis,10,837.22,8372.2,12%,CANCELADO,SP,
+VD0171,19.05.24,V018,C033,STRING BOX,Instalação,10,624.75,6247.5,8%,fechada,goias,aguardando vistoria
+VD0410,09/09/23,V008,C004,Controlador de Carga,Inversores,8,"R$ 609,83","R$ 4.878,64",N/A,Concluída,Ceará,aguardando vistoria
+VD0553,14/09/2020,V007,C009,MICROINVERSOR,paineis,5,1378.17,6890.85,nenhum,fechada,M.Gerais,ok
+VD0271,29/06/2023,V007,C017,bateria litio,Armazenamento,2,"R$ 8.735,31","R$ 17.470,62",Sim,Concluída,Minas Gerais,ok
+VD0182,02/04/2024,V010,C012,CTRL. CARGA,Armazenamento,4,723.09,2892.36,N/A,Concluída,RS,N/A
+VD0177,16/11/2021,V017,C016,Estrutura de Fixação,Painéis,16,400.7,6411.2,5%,Fechado,Recife,
+VD0462,10.09.24,V005,C017,BAT. LITIO,Armazenamento,3,8116.19,24348.57,0%,Concluída,M.Gerais,aguardando vistoria
+VD0525,2021/01/07,V005,C013,MICROINVERSOR,Inversores,13,1401.96,21870.58,Sim,concluida,RS-Serra,
+VD0446,2024-08-21,V009,C023,cabo solar 6mm,armazenamento,8,314.02,2512.16,Não,Fechado,PR,N/A
+VD0214,31/04/2022,V001,C025,Bateria de Lítio,Painéis,1,9748.53,9748.53,Não,fechada,SP - Interior,aguardando vistoria
+VD0178,19/09/2022,V003,C030,BAT. LITIO,armazenamento,4,8031.28,32125.12,Sim,CONCLUIDO,SP - Interior,aguardando vistoria
+VD0351,09.10.24,V021,C006,Microinversor,Inversores,10,1619.49,16194.9,nenhum,fechada,Curitiba,N/A
+VD0099,07/10/2022,V002,C030,CTRL. CARGA,Armazenamento,4,703.33,2813.32,,concluida,SP,
+VD0458,31/05/2023,V003,C001,ESTR. FIXACAO,Instalação,29,458.56,13298.24,0,Cancelada,SP - Interior,
+VD0021,20/07/2022,V010,C012,CABO SOLAR,Instalação,38,"R$ 294,17","R$ 11.178,46",nenhum,concluida,RS-Serra,
+VD0519,01.08.24,V018,C033,BAT. LITIO,Armazenamento,3,8684.73,26054.19,nenhum,Pendente,goias,aguardando vistoria
+VD0183,2022-01-24,V001,C030,Estrutura de Fixação,Instalação,37,465.22,17213.14,12%,fechada,São Paulo,entrega agendada
+VD0543,2022/08/13,V021,C022,CTRL. CARGA,Armazenamento,12,710.33,8523.96,Não,Cancelada,Bahia,
+VD0235,2021/08/05,V018,C033,PAINEL SOLAR 550W,Painéis,17,842.25,14318.25,,Concluída,GO,
+VD0160,01-01-2024,V020,C016,BAT. LITIO,Armazenamento,2,8726.22,17452.44,nenhum,concluida,Pernambuco,
+VD0342,11/23/2021,V005,C028,INV. HIBRIDO,Inversores,2,"R$ 4.695,05","R$ 9.390,10",N/A,pendente,Uberlandia,entrega agendada
+VD0473,04.09.23,V020,C028,Controlador de Carga,Armazenamento,9,603.68,5433.12,Não,fechada,Uberlandia,entrega agendada
+VD0196,14/01/20,V006,C018,MICROINVERSOR,INVERSORES,7,1316.96,9218.72,nenhum,CONCLUIDO,Minas Gerais,aguardando vistoria
+VD0198,18.05.20,V009,C005,CTRL. CARGA,Armazenamento,20,627.83,12556.6,Sim,CONCLUIDO,PR,cliente recorrente
+VD0056,N/A,V016,C016,String Box,Instalação,20,"R$ 530,20","R$ 10.604,00",nenhum,Devolvida,PE,aguardando vistoria
+VD0218,2023-02-18,V016,C016,Painel Solar Mono,Painéis,32,849.89,27196.48,12%,cancelado,Recife,entrega agendada
+VD0146,2022/04/30,V003,C030,STRING BOX,Instalação,4,"R$ 619,90","R$ 2.479,60",,Concluída,SP - Interior,
+VD0084,24/03/2022,V020,C009,Controlador de Carga,Armazenamento,7,595.12,4165.84,12%,fechada,Minas Gerais,aguardando vistoria
+VD0319,2020/12/16,V004,C019,inversor hibrido,Inversores,2,5916.34,11832.68,nenhum,CONCLUIDO,sao paulo,entrega agendada
+VD0268,2024/03/09,V017,C031,PAINEL SOLAR 550W,Painéis,48,749.31,35966.88,5%,Cancelada,Recife,
+VD0386,21.06.23,V015,C004,Controlador de Carga,Armazenamento,4,"R$ 614,39","R$ 2.457,56",Não,Concluída,Ceará,
+VD0266,01/09/2024,V008,C006,CTRL. CARGA,Armazenamento,17,651.2,11070.4,8%,Devolvida,parana,
+VD0321,04/11/21,V016,C007,INV. HIBRIDO,Inversores,2,5269.18,10538.36,N/A,Concluída,Bahia,cliente recorrente
+VD0144,22.05.24,V009,C035,CTRL. CARGA,Armazenamento,14,587.5,8225.0,0,fechada,Paraná,aguardando vistoria
+VD0555,25.05.21,V012,C023,bateria litio,Armazenamento,3,9575.24,28725.72,0%,CONCLUIDO,PR,
+VD0065,21-05-2022,V010,C036,STRING BOX,Instalação,10,"R$ 531,18","R$ 5.311,80",N/A,concluida,parana,aguardando vistoria
+VD0099,07/10/2022,V002,C030,CTRL. CARGA,Armazenamento,4,703.33,2813.32,,concluida,SP,
+VD0304,11/21/2021,V010,C037,CABO SOLAR,Instalação,23,"R$ 305,18","R$ 7.019,14",N/A,concluida,RS,ok
+VD0004,2022-07-16,V014,C038,Controlador de Carga,Armazenamento,6,611.8,3670.8,N/A,Fechado,CE,
+VD0413,2020/04/15,V007,C008,estrutura fixacao,Instalação,28,"R$ 475,56","R$ 13.315,68",10,Fechado,MG,cliente recorrente
+VD0067,09-04-2020,V006,C018,ESTR. FIXACAO,Instalação,39,400.45,15617.55,nenhum,cancelado,Minas Gerais,
+VD0086,10/08/2029,V020,C018,MICROINVERSOR,Inversores,4,"R$ 1.360,59","R$ 5.442,36",0%,CONCLUIDO,M.Gerais,
+VD0024,24.11.21,V008,C015,controlador carga,Armazenamento,4,"R$ 618,10","R$ 2.472,40",0,Concluída,goias,ok
+VD9002,,,,,,,,,,,,
+VD0209,2024/12/14,V019,C025,string box CC,Instalação,3,599.57,1798.71,5%,Concluída,sao paulo,
+VD0163,2020/06/12,V003,C025,painel solar,Instalação,33,812.06,26797.98,10%,concluida,SP,
+VD0394,16/09/24,V007,C017,CTRL. CARGA,instalacao,4,673.6,2694.4,nenhum,Pendente,M.Gerais,ok
+VD0438,29/09/2022,V020,C009,string box CC,Instalação,4,579.82,2319.28,N/A,concluida,M.Gerais,
+VD0203,30/08/2020,V010,C020,painel solar,Armazenamento,43,851.28,36605.04,3%,CONCLUIDO,Rio Grande do Sul,
+VD0401,20-08-2022,V011,C020,cabo solar 6mm,instalacao,37,"R$ 297,64","R$ 11.012,68",3,Fechado,RS,
+VD0375,11/09/21,V005,C009,controlador carga,Armazenamento,3,680.56,2041.68,nenhum,devolvida,MG,
+VD0185,03/07/24,V019,C029,CTRL. CARGA,Armazenamento,17,676.41,11498.97,N/A,devolvida,sao paulo,
+VD0019,2024/08/14,V002,C030,microinversor 2000W,Inversores,7,1639.47,11476.29,0,Concluída,SP - Interior,
+VD0033,11/18/2021,V008,C005,inversor hibrido,paineis,2,"R$ 5.568,98","R$ 11.137,96",0%,concluida,Curitiba,
+VD0527,2020-02-29,V006,C009,ESTR. FIXACAO,Armazenamento,11,447.04,4917.44,0%,Pendente,Minas Gerais,
+VD0475,06/07/2023,V001,C025,Microinversor,Inversores,3,"R$ 1.412,50","R$ 4.237,50",nenhum,concluida,São Paulo,
+VD0492,04/01/2024,V002,C030,inversor hibrido,Inversores,3,"R$ 4.976,90","R$ 16.423,77",10%,concluida,SP,entrega agendada
+VD0232,29/03/22,V011,C037,inversor hibrido,Inversores,4,5784.42,23137.68,3%,Fechado,Rio Grande do Sul,cliente recorrente
+VD0247,25/03/2020,V012,C022,microinversor 2000W,Inversores,4,"R$ 1.553,55","R$ 6.214,20",N/A,Concluída,Salvador,
+VD0482,DESCONHECIDO,V021,C035,ESTR. FIXACAO,Instalação,22,427.82,9412.04,Não,CONCLUIDO,Paraná,
+VD0276,2021/09/27,V015,C026,STRING BOX,Instalação,15,601.48,9022.2,Não,Fechado,CE,entrega agendada
+VD0312,10.03.22,V008,C032,Painel Solar,Painéis,0,"R$ 723,28","R$ 0,00",N/A,Fechado,Recife,
+VD0474,04-08-2024,V013,C007,BAT. LITIO,Painéis,1,8405.86,8405.86,5,concluida,Salvador,
+VD0444,08/12/23,V011,C012,String Box,Instalação,8,"R$ 617,02","R$ 4.936,16",Não,fechada,RS-Serra,ok
+VD0207,2020/05/17,V010,C037,String Box,Instalação,19,518.75,9856.25,10%,concluida,RS-Serra,
+VD0148,29/03/2020,V008,C006,painel solar,Painéis,8,"R$ 882,33","R$ 7.058,64",Não,CONCLUIDO,PR,cliente recorrente
+VD0084,24/03/2022,V020,C009,Controlador de Carga,Armazenamento,7,595.12,4165.84,12%,fechada,Minas Gerais,aguardando vistoria
+VD0035,2020-06-18,V008,C006,ESTR. FIXACAO,Instalação,32,"R$ 391,43","R$ 12.525,76",nenhum,Pendente,PR,N/A
+VD0187,27.09.22,V007,C028,estrutura fixacao,Instalação,40,407.43,16297.2,10%,em aberto,Uberlandia,ok
+VD0229,2022/05/11,V004,C011,CABO SOLAR,Instalação,39,289.07,11273.73,Não,Concluída,sao paulo,
+VD0256,15/10/24,V001,C017,Cabo Solar,Instalação,33,319.13,10531.29,0,Fechado,Minas Gerais,cliente recorrente
+VD0224,2024-09-04,V017,C032,STRING BOX,Instalação,-9,548.03,-4932.27,0%,fechada,PE,ok
+VD0544,2022/07/05,V001,C025,bateria litio,Armazenamento,2,9487.96,18975.92,Sim,cancelado,São Paulo,
+VD0206,2021/10/13,V008,C034,controlador carga,Armazenamento,8,593.68,4749.44,0,Concluída,Salvador,ok
+VD0430,2022-10-25,V001,C025,Controlador de Carga,Armazenamento,7,599.97,4199.79,Sim,CONCLUIDO,SP - Interior,N/A
+VD0380,25.07.24,V007,C028,controlador carga,Armazenamento,12,593.51,7122.12,nenhum,fechada,MG,aguardando vistoria
+VD0455,N/A,V010,C020,Inversor Híbrido,Inversores,4,5688.99,22755.96,nenhum,em aberto,RS-Serra,
+VD0397,2023-02-01,V009,C035,bateria litio,Inversores,4,9407.28,37629.12,8%,fechada,Curitiba,cliente recorrente
+VD0515,22/12/2021,V017,C016,INV. HIBRIDO,Inversores,5,4932.17,24660.85,5,Cancelada,Recife,N/A
+VD0142,01/25/2024,V002,C010,MICROINVERSOR,Inversores,14,1397.29,19562.06,0,fechada,SP,cliente recorrente
+VD0166,21/05/2024,V021,C036,cabo solar 6mm,Instalação,0,320.43,0.0,Não,CANCELADO,Paraná,
+VD0336,16/07/2024,V011,C020,STRING BOX,Inversores,14,643.87,9014.18,N/A,CONCLUIDO,RS-Serra,cliente recorrente
+VD0210,2022/02/28,V003,C001,microinversor 2000W,Inversores,10,1662.93,16629.3,0%,CANCELADO,sao paulo,entrega agendada
+VD0154,02/11/2024,V013,C007,MICROINVERSOR,Inversores,5,1493.49,7467.45,Não,fechada,BA,ok
+VD0022,07/10/2024,V003,C019,microinversor 2000W,Inversores,13,1631.57,21210.41,10,Concluída,sao paulo,
+VD0393,06.10.22,V021,C005,inversor hibrido,Inversores,4,4919.95,19679.8,3%,pendente,parana,N/A
+VD0053,27/11/20,V020,C028,estrutura fixacao,Instalação,33,"R$ 390,73","R$ 12.894,09",,devolvida,M.Gerais,ok
+VD0409,15/04/24,V014,C027,Estrutura de Fixação,instalacao,29,384.82,11159.78,Não,CANCELADO,Ceará,cliente recorrente
+VD0128,21/07/2023,V003,C019,Inversor Híbrido,Inversores,1,5476.77,5476.77,Sim,Fechado,SP - Interior,
+VD0388,2024-09-07,V011,C020,Inversor Híbrido,armazenamento,1,4816.86,4816.86,12%,Fechado,Rio Grande do Sul,
+VD0233,21-08-2023,V007,C017,microinversor 2000W,Inversores,14,"R$ 1.442,49","R$ 20.194,86",nenhum,concluida,M.Gerais,cliente recorrente
+VD0348,14/08/24,V017,C016,bateria litio,Armazenamento,0,10156.93,0.0,12%,concluida,Pernambuco,
+VD0400,28/11/2023,V012,C021,MICROINVERSOR,Armazenamento,-14,1536.69,-21513.66,Sim,Pendente,Salvador,ok
+VD0190,29/09/2024,V004,C025,Controlador de Carga,Armazenamento,15,697.06,10455.9,Sim,Fechado,SP,cliente recorrente
+VD0433,2022-11-12,V001,C002,String Box,Instalação,13,530.04,6890.52,12%,Fechado,São Paulo,N/A
+VD0517,20-11-2021,V014,C027,ESTR. FIXACAO,Painéis,26,"R$ 470,36","R$ 13.452,30",5%,Concluída,Ceará,entrega agendada
+VD0020,N/A,V008,C005,inversor hibrido,Inversores,5,"R$ 4.942,42","R$ 24.712,10",5%,Devolvida,Curitiba,cliente recorrente
+VD0069,21/12/2024,V003,C025,ESTR. FIXACAO,Instalação,35,"R$ 468,51","R$ 16.397,85",12%,Concluída,São Paulo,aguardando vistoria
+VD0174,DESCONHECIDO,V006,C008,controlador carga,Armazenamento,4,718.02,2872.08,,pendente,M.Gerais,
+VD0529,02/11/2023,V005,C008,String Box,Instalação,18,"R$ 623,37","R$ 11.220,66",,Cancelada,MG,cliente recorrente
+VD0440,Set/2021,V007,C006,Inversor Híbrido,Inversores,4,"R$ 5.323,35","R$ 21.293,40",nenhum,em aberto,Curitiba,ok
+VD0307,10/07/2020,V006,C018,Inversor Híbrido,armazenamento,2,"R$ 5.640,08","R$ 11.280,16",nenhum,concluida,M.Gerais,N/A
+VD0263,2022-03-09,V003,C010,controlador carga,Armazenamento,5,602.8,3014.0,10,CONCLUIDO,sao paulo,N/A
+VD0546,2024/11/08,V020,C017,inversor hibrido,Instalação,2,4948.63,9897.26,12,cancelado,Uberlandia,ok
+VD0427,10/03/2023,V019,C010,INV. HIBRIDO,Inversores,5,5953.59,29767.95,Sim,Fechado,São Paulo,
+VD0406,03-01-2022,V019,C019,Bateria de Lítio,Armazenamento,4,8296.46,33185.84,3,CONCLUIDO,São Paulo,
+VD0508,24-07-2020,V004,C025,Controlador de Carga,Armazenamento,8,728.39,5827.12,Não,CONCLUIDO,sao paulo,
+VD0390,21.02.24,V017,C016,INV. HIBRIDO,Instalação,3,"R$ 5.519,87","R$ 18.215,57",8%,Cancelada,Recife,
+VD0354,2020/05/07,V008,C024,Estrutura de Fixação,Instalação,18,"R$ 466,21","R$ 8.391,78",0%,Concluída,parana,
+VD0210,2022/02/28,V003,C001,microinversor 2000W,Inversores,10,1662.93,16629.3,0%,CANCELADO,sao paulo,entrega agendada
+VD0461,06/03/22,V004,C025,estrutura fixacao,INVERSORES,5,422.92,21146.0,0%,devolvida,sao paulo,
+VD0297,19-09-2022,V006,C017,estrutura fixacao,Instalação,10,405.05,4050.5,N/A,CONCLUIDO,M.Gerais,
+VD0277,12.10.24,V021,C024,cabo solar 6mm,Instalação,14,355.46,4976.44,Não,Concluída,parana,
+VD0157,2020/05/26,V004,C003,controlador carga,Armazenamento,18,687.97,12383.46,3%,Concluída,CE,
+VD0314,09/07/23,V008,C006,inversor hibrido,Inversores,3,"R$ 5.280,31","R$ 15.840,93",N/A,Fechado,Curitiba,
+VD0223,02/11/2020,V003,C033,Painel Solar Mono,Painéis,16,867.93,13886.88,nenhum,Fechado,GO,entrega agendada
+VD0303,19/02/2024,V006,C018,Microinversor,Painéis,13,1388.76,18053.88,,concluida,MG,N/A
+VD0284,2022/06/07,V010,C037,Inversor Híbrido,Inversores,3,5968.22,17904.66,12%,CONCLUIDO,Rio Grande do Sul,
+VD0082,30/07/2023,V015,C027,Microinversor,Inversores,5,1591.0,7955.0,0,devolvida,Fortaleza,
+VD0156,2024-07-17,V007,C018,INV. HIBRIDO,Armazenamento,2,"R$ 4.810,43","R$ 9.620,86",,Devolvida,Uberlandia,aguardando vistoria
+VD0002,2024-05-22,V019,C025,Microinversor,Inversores,3,1471.52,4414.56,,concluida,SP,
+VD0545,17.04.20,V006,C009,microinversor 2000W,Inversores,3,1415.67,4247.01,0%,concluida,Minas Gerais,N/A
+VD0112,,V001,C030,string box CC,Instalação,18,603.58,10864.44,0,concluida,SP - Interior,entrega agendada
+VD0045,31/04/2021,V009,C005,Microinversor,INVERSORES,14,1562.09,21869.26,Sim,Cancelada,Paraná,entrega agendada
+VD0393,06.10.22,V021,C005,inversor hibrido,Inversores,4,4919.95,19679.8,3%,pendente,parana,N/A
+VD0315,2023-01-27,V015,C004,CABO SOLAR,Instalação,22,352.73,7760.06,12%,fechada,CE,aguardando vistoria
+VD0034,10.05.23,V020,C038,String Box,Painéis,7,"R$ 536,76","R$ 3.757,32",Sim,Cancelada,ceara,cliente recorrente
+VD0358,Mai/2022,V014,C003,Estrutura de Fixação,Instalação,14,417.77,5263.9,0%,pendente,ceara,
+VD0280,30/02/2024,V011,C020,controlador carga,Armazenamento,9,718.08,6462.72,Sim,concluida,RS-Serra,cliente recorrente
+VD0293,13/05/2023,V006,C024,Bateria de Lítio,Armazenamento,4,9180.79,36723.16,Sim,CONCLUIDO,parana,cliente recorrente
+VD0415,2024-05-09,V020,C018,Inversor Híbrido,Inversores,3,"R$ 5.425,90","R$ 16.277,70",0%,Concluída,MG,
+VD0338,10/13/2022,V021,C005,CABO SOLAR,Instalação,28,340.54,9535.12,0%,fechada,Paraná,aguardando vistoria
+VD0239,2024-03-21,V004,C011,CABO SOLAR,Instalação,11,320.44,3524.84,3%,CONCLUIDO,SP - Interior,
+VD0145,05/16/2020,V014,C029,INV. HIBRIDO,Inversores,5,"R$ 4.781,93","R$ 23.909,65",5%,Concluída,São Paulo,
+VD0425,27-09-2021,V003,C019,Bateria de Lítio,Armazenamento,3,10182.71,30548.13,3%,fechada,SP,aguardando vistoria
+VD0484,30/02/2021,V001,C002,Inversor Híbrido,Inversores,4,"R$ 5.838,06","R$ 23.352,24",10%,concluida,SP - Interior,cliente recorrente
+VD0379,07/01/24,V017,C016,Microinversor,Inversores,8,"R$ 1.494,71","R$ 11.957,68",0%,Concluída,PE,
+VD0030,01/05/22,V021,C005,inversor hibrido,Inversores,3,5813.8,17441.4,5%,Cancelada,Curitiba,
+VD0477,08/06/2023,V004,C019,estrutura fixacao,Instalação,6,"R$ 432,76","R$ 2.596,56",nenhum,Em Aberto,São Paulo,N/A
+VD0238,19/01/2022,V010,C020,ESTR. FIXACAO,Instalação,23,461.14,10606.22,N/A,concluida,Rio Grande do Sul,cliente recorrente
+VD0494,16-03-2024,V008,C025,INV. HIBRIDO,Inversores,2,"R$ 5.202,67","R$ 10.405,34",,em aberto,SP,
+VD0001,07.10.24,V001,C010,string box CC,Armazenamento,8,561.62,4492.96,,fechada,SP,
+VD0054,2021-03-10,V001,C030,String Box,Instalação,12,"R$ 507,81","R$ 6.093,72",nenhum,Fechado,SP,cliente recorrente
+VD0478,11-01-2024,V007,C028,Inversor Híbrido,Inversores,2,4925.29,9850.58,0,concluida,Uberlandia,
+VD0119,2024/10/12,V012,C034,bateria litio,Armazenamento,1,"R$ 9.258,40","R$ 9.258,40",N/A,Concluída,bahia,
+VD0422,31/04/2023,V019,C019,Inversor Híbrido,paineis,3,4953.99,14861.97,12%,fechada,sao paulo,N/A
+VD0445,DESCONHECIDO,V006,C008,Estrutura de Fixação,Instalação,11,"R$ 405,86","R$ 4.464,46",12%,concluida,Uberlandia,N/A
+VD0132,2024-06-07,V004,C019,Estrutura de Fixação,Instalação,6,455.54,2733.24,0,fechada,SP - Interior,aguardando vistoria
+VD0251,04/19/2023,V013,C034,BAT. LITIO,Armazenamento,2,"R$ 8.967,26","R$ 17.934,52",5%,pendente,Salvador,N/A
+VD0290,15-08-2020,V009,C035,Microinversor,Inversores,4,1587.9,6351.6,nenhum,Fechado,PR,
+VD0184,10/08/2029,V021,C006,Inversor Híbrido,Inversores,5,5936.81,29684.05,10%,Cancelada,parana,
+VD0201,10/11/2022,V003,C025,PAINEL SOLAR 550W,Painéis,18,890.52,17632.3,N/A,Em Aberto,sao paulo,aguardando vistoria
+VD0370,31/04/2022,V010,C012,microinversor 2000W,Inversores,9,1634.99,14714.91,3%,Fechado,RS,N/A
+VD0143,2024/06/05,V004,C025,bateria litio,Armazenamento,2,"R$ 9.552,95","R$ 19.105,90",3%,concluida,SP,entrega agendada
+VD0170,2024-03-27,V005,C017,bateria litio,Armazenamento,2,"R$ 9.290,84","R$ 18.581,68",Não,Fechado,MG,cliente recorrente
+VD0260,30/08/24,V008,C006,estrutura fixacao,Instalação,10,473.26,4732.6,N/A,Fechado,Curitiba,N/A
+VD0079,05/06/2022,V006,C013,estrutura fixacao,Instalação,15,431.35,6470.25,0%,concluida,RS,cliente recorrente
+VD0028,2024-04-10,V008,C006,painel solar,Instalação,40,"R$ 819,54","R$ 32.781,60",N/A,Cancelada,Curitiba,
+VD0186,19.09.20,V003,C019,CTRL. CARGA,Armazenamento,6,"R$ 675,74","R$ 4.054,44",Não,Fechado,SP,N/A
+VD0497,,V019,C011,string box CC,instalacao,7,558.76,39113.2,Não,Concluída,São Paulo,entrega agendada
+VD0073,07/01/2021,V003,C025,Painel Solar,Painéis,8,"R$ 808,16","R$ 6.465,28",N/A,CONCLUIDO,sao paulo,ok
+VD0013,03/17/2024,V019,C019,ESTR. FIXACAO,Instalação,27,"R$ 456,73","R$ 12.331,71",0,fechada,sao paulo,N/A
+VD0489,13/04/2020,V021,C005,inversor hibrido,armazenamento,4,"R$ 4.752,20","R$ 19.008,80",5%,CONCLUIDO,Paraná,
+VD0382,06-07-2023,V013,C022,ESTR. FIXACAO,Inversores,15,"R$ 453,22","R$ 6.798,30",Sim,Cancelada,Bahia,
+VD0512,28/07/23,V019,C030,controlador carga,Armazenamento,10,695.5,6955.0,Não,CONCLUIDO,SP - Interior,entrega agendada
+VD0165,Ago/2022,V003,C030,Estrutura de Fixação,Instalação,11,448.02,4928.22,Não,CONCLUIDO,SP,
+VD0081,2020/11/04,V008,C035,controlador carga,armazenamento,15,592.96,8894.4,,Cancelada,Paraná,
+VD0452,22/01/24,V006,C009,estrutura fixacao,Instalação,9,474.47,4270.23,0,CONCLUIDO,M.Gerais,cliente recorrente
+VD0330,09/01/2024,V003,C028,Controlador de Carga,Armazenamento,3,667.1,2001.3,0%,fechada,M.Gerais,entrega agendada
+VD0252,13/06/2024,V019,C011,CABO SOLAR,armazenamento,27,347.0,9369.0,8%,Concluída,São Paulo,ok
+VD0204,DESCONHECIDO,V009,C005,PAINEL SOLAR 550W,Painéis,15,886.15,13292.25,Sim,Devolvida,Paraná,entrega agendada
+VD0164,2023/05/15,V021,C034,PAINEL SOLAR 550W,Painéis,27,790.74,21349.98,10%,fechada,BA,
+VD0514,2022/11/29,V014,C038,controlador carga,Armazenamento,14,579.39,8111.46,0%,fechada,Fortaleza,ok
+VD0487,2023-05-08,V002,C019,CABO SOLAR,Instalação,34,"R$ 317,36","R$ 10.790,24",8,pendente,sao paulo,entrega agendada
+VD0373,2022/10/31,V015,C026,controlador carga,Armazenamento,3,619.1,1857.3,,Pendente,ceara,
+VD0255,12/09/2022,V005,C028,Cabo Solar,Instalação,16,"R$ 311,23","R$ 4.979,68",12%,Fechado,M.Gerais,
+VD0049,31.07.22,V001,C030,Controlador de Carga,Armazenamento,19,"R$ 637,94","R$ 12.120,86",N/A,fechada,São Paulo,
+VD0192,23.01.21,V001,C019,microinversor 2000W,Inversores,3,1371.05,4113.15,N/A,CONCLUIDO,SP - Interior,
+VD0339,22/05/2024,V018,C033,Cabo Solar,Armazenamento,25,345.95,8648.75,0%,pendente,GO,aguardando vistoria
+VD0360,DESCONHECIDO,V018,C031,bateria litio,Armazenamento,3,8915.27,26745.81,5%,pendente,Recife,
+VD0554,2022/07/06,V010,C037,Painel Solar,INVERSORES,24,"R$ 765,40","R$ 18.369,60",,Concluída,RS,
+VD0258,31/11/2023,V002,C002,INV. HIBRIDO,Inversores,1,"R$ 5.558,07","R$ 5.558,07",0%,CONCLUIDO,SP - Interior,cliente recorrente
+VD0234,2030-05-21,V011,C020,Bateria de Lítio,Painéis,2,9385.5,18771.0,Não,Fechado,Rio Grande do Sul,
+VD0056,N/A,V016,C016,String Box,Instalação,20,"R$ 530,20","R$ 10.604,00",nenhum,Devolvida,PE,aguardando vistoria
+VD0495,2021-08-20,V011,C020,ESTR. FIXACAO,Instalação,16,424.29,6788.64,3%,Devolvida,Rio Grande do Sul,aguardando vistoria
+VD0106,2020-12-16,V010,C017,CABO SOLAR,Instalação,19,349.84,6646.96,Não,CONCLUIDO,MG,
+VD0088,Ago/2024,V001,C019,CTRL. CARGA,Armazenamento,6,"R$ 591,95","R$ 3.551,70",8%,CONCLUIDO,SP,ok
+VD0118,05/17/2024,V006,C017,cabo solar 6mm,Instalação,-6,348.38,-2090.28,0%,concluida,M.Gerais,N/A
+VD0551,null,V019,C010,Inversor Híbrido,Inversores,2,"R$ 5.772,05","R$ 11.544,10",0%,concluida,São Paulo,
+VD0391,18/01/2022,V010,C020,inversor hibrido,Inversores,4,5776.11,23104.44,Sim,Concluída,RS-Serra,aguardando vistoria
+VD0352,11/16/2021,V007,C028,CABO SOLAR,instalacao,25,346.72,8668.0,12,CONCLUIDO,M.Gerais,entrega agendada
+VD0470,06/10/24,V004,C019,BAT. LITIO,Armazenamento,4,9806.91,39227.64,Sim,fechada,SP - Interior,entrega agendada
+VD0287,,V012,C034,Inversor Híbrido,Inversores,5,"R$ 5.625,04","R$ 28.125,20",5%,Fechado,BA,
+VD0074,23-11-2023,V002,C010,Microinversor,Inversores,9,"R$ 1.485,86","R$ 13.372,74",Sim,concluida,sao paulo,ok
+VD0323,24/10/22,V012,C007,CABO SOLAR,Inversores,39,"R$ 349,55","R$ 13.632,45",0%,em aberto,bahia,cliente recorrente
+VD0396,31.07.23,V003,C030,Painel Solar Mono,Painéis,37,766.92,28376.04,3%,concluida,SP - Interior,
+VD0011,28/03/2020,V014,C027,cabo solar 6mm,Instalação,37,352.95,13059.15,8%,CONCLUIDO,Fortaleza,entrega agendada
+VD0488,05.05.24,V007,C007,CABO SOLAR,armazenamento,19,305.38,5802.22,N/A,CONCLUIDO,bahia,N/A
+VD0267,2020-11-02,V006,C018,INV. HIBRIDO,instalacao,3,"R$ 5.872,70","R$ 17.618,10",5%,CONCLUIDO,Minas Gerais,
+VD0250,09/10/20,V012,C007,MICROINVERSOR,Inversores,11,"R$ 1.450,17","R$ 15.951,87",,fechada,BA,
+VD0399,17/08/2024,V019,C019,BAT. LITIO,Armazenamento,2,8790.79,17581.58,nenhum,CONCLUIDO,SP,
+VD0285,02.11.21,V006,C008,PAINEL SOLAR 550W,Armazenamento,13,775.82,10085.66,Não,fechada,Minas Gerais,N/A
+VD0272,2021/02/12,V021,C005,MICROINVERSOR,Inversores,11,"R$ 1.619,44","R$ 17.813,84",5%,devolvida,parana,
+VD0460,24.10.23,V005,C018,string box CC,Painéis,6,584.11,3504.66,0%,cancelado,Minas Gerais,ok
+VD0180,null,V019,C038,inversor hibrido,Inversores,3,5054.95,15164.85,10%,pendente,Ceará,
+VD0068,2022/06/12,V017,C016,controlador carga,armazenamento,7,643.09,4501.63,N/A,concluida,Recife,cliente recorrente
+VD0279,12-12-2020,V020,C017,microinversor 2000W,Inversores,4,1597.23,6388.92,0,em aberto,MG,cliente recorrente
+VD0016,12.05.22,V019,C011,Microinversor,Instalação,6,1448.12,8688.72,12%,CONCLUIDO,sao paulo,N/A
+VD0306,10/21/2023,V013,C034,microinversor 2000W,Inversores,12,1620.77,19449.24,5%,Cancelada,Bahia,
+VD0479,24/01/22,V013,C013,microinversor 2000W,Instalação,11,1376.02,15136.22,0,em aberto,Rio Grande do Sul,
+VD0027,03/12/2022,V012,C007,ESTR. FIXACAO,Instalação,24,397.25,9534.0,Não,Fechado,Salvador,
+VD0241,Dez/2023,V004,C019,MICROINVERSOR,Inversores,8,"R$ 1.347,75","R$ 10.782,00",Não,Pendente,São Paulo,
+VD0243,29.06.21,V001,C011,PAINEL SOLAR 550W,instalacao,19,744.31,14141.89,3%,em aberto,SP,cliente recorrente
+VD0102,10/01/2020,V003,C001,painel solar,Inversores,36,874.39,31478.04,nenhum,Em Aberto,sao paulo,N/A
+VD0318,2024/09/17,V021,C005,cabo solar 6mm,Instalação,10,327.49,3602.39,12,Fechado,parana,N/A
+VD0286,05/27/2023,V017,C032,CTRL. CARGA,Armazenamento,12,714.68,8576.16,0,concluida,Pernambuco,
+VD0070,04-10-2024,V015,C004,Cabo Solar,instalacao,13,"R$ 354,10","R$ 4.603,30",Sim,Pendente,Ceará,cliente recorrente
+VD0169,18/10/2021,V020,C018,PAINEL SOLAR 550W,Painéis,46,880.25,40491.5,,cancelado,MG,
+VD0063,06/04/2020,V008,C006,INV. HIBRIDO,Painéis,1,5159.39,5159.39,Não,em aberto,Curitiba,N/A
+VD0153,2023-06-28,V002,C002,String Box,Instalação,12,"R$ 513,66","R$ 6.163,92",5%,Concluída,SP - Interior,cliente recorrente
+VD0173,30/02/2022,V020,C017,controlador carga,Armazenamento,6,698.98,4193.88,Não,pendente,Uberlandia,N/A
+VD0341,26-05-2024,V001,C006,cabo solar 6mm,paineis,22,331.7,7297.4,Sim,concluida,Paraná,
+VD0507,07/13/2024,V011,C020,estrutura fixacao,Painéis,18,455.89,8206.02,Não,Fechado,RS,
+VD0414,24/12/24,V013,C034,STRING BOX,Instalação,4,"R$ 588,82","R$ 2.355,28",Não,Concluída,bahia,N/A
+VD0261,17.08.22,V014,C018,CABO SOLAR,Instalação,6,"R$ 285,87","R$ 1.715,22",0,Fechado,M.Gerais,
+VD0225,2024-02-21,V014,C004,CTRL. CARGA,Armazenamento,4,590.17,2360.68,nenhum,Fechado,Ceará,aguardando vistoria
+VD0528,27/08/20,V005,C018,Microinversor,Inversores,9,"R$ 1.508,87","R$ 13.579,83",Sim,concluida,M.Gerais,aguardando vistoria
+VD0064,2023-10-02,V006,C018,PAINEL SOLAR 550W,Painéis,23,869.93,20008.39,12%,devolvida,Minas Gerais,
+VD0149,2022/06/19,V006,C006,Cabo Solar,Instalação,22,"R$ 337,65","R$ 7.428,30",nenhum,concluida,Curitiba,N/A
+VD0221,2024/12/01,V009,C035,INV. HIBRIDO,Inversores,5,"R$ 5.719,54","R$ 28.597,70",12%,Concluída,parana,entrega agendada
+VD0213,2022/01/18,V017,C032,controlador carga,Armazenamento,0,"R$ 680,29","R$ 0,00",0,Fechado,Pernambuco,aguardando vistoria
+VD0558,06/04/2022,V004,C030,inversor hibrido,Inversores,1,5162.69,5162.69,,Fechado,SP,
+VD0510,10/03/2021,V012,C022,INV. HIBRIDO,Instalação,5,4868.3,24341.5,0,pendente,Bahia,N/A
+VD0389,30.11.22,V005,C009,Inversor Híbrido,Inversores,2,"R$ 5.159,29","R$ 10.318,58",N/A,Fechado,MG,N/A
+VD0498,2022/06/24,V021,C005,Estrutura de Fixação,Instalação,15,460.12,7591.98,nenhum,Fechado,parana,cliente recorrente
+VD0211,10/12/2022,V008,C006,Controlador de Carga,INVERSORES,11,658.42,7242.62,3%,CONCLUIDO,Paraná,
+VD0509,2024-06-02,V003,C019,microinversor 2000W,Inversores,14,1386.43,19410.02,,concluida,SP - Interior,N/A
+VD0480,Ago/2022,V019,C019,Controlador de Carga,Armazenamento,19,669.1,12712.9,10,concluida,SP,entrega agendada
+VD0317,18/02/2022,V009,C023,CABO SOLAR,instalacao,7,"R$ 314,15","R$ 2.199,05",,Concluída,Curitiba,
+VD0419,N/A,V004,C029,Inversor Híbrido,Inversores,5,5560.86,27804.3,Sim,CANCELADO,São Paulo,
+VD0194,16/11/2022,V021,C005,MICROINVERSOR,Inversores,14,"R$ 1.417,01","R$ 19.838,14",Sim,Fechado,parana,N/A
+VD0023,07/05/2021,V005,C028,bateria litio,Armazenamento,4,9392.88,37571.52,12%,Fechado,Minas Gerais,entrega agendada
+VD0481,02.10.21,V010,C020,bateria litio,Armazenamento,2,8427.86,16855.72,Sim,Concluída,RS,N/A
+VD0405,08/01/2020,V020,C017,ESTR. FIXACAO,Instalação,19,"R$ 477,17","R$ 9.066,23",N/A,fechada,MG,N/A
+VD0364,02/05/2021,V012,C022,Controlador de Carga,Armazenamento,7,"R$ 621,71","R$ 4.351,97",nenhum,CANCELADO,Salvador,
+VD0043,10/11/2023,V002,C029,PAINEL SOLAR 550W,Painéis,34,"R$ 731,60","R$ 24.874,40",3,Fechado,São Paulo,
+VD0072,2024-04-27,V020,C017,microinversor 2000W,Armazenamento,14,1309.04,18326.56,0%,Concluída,M.Gerais,
+VD0387,25.10.22,V007,C028,string box CC,Instalação,7,623.37,4363.59,0,pendente,M.Gerais,entrega agendada
+VD0556,Out/2020,V014,C026,INV. HIBRIDO,Inversores,3,"R$ 5.394,45","R$ 16.183,35",3,Cancelada,Ceará,aguardando vistoria
+VD0281,25/09/2022,V002,C025,Cabo Solar,Instalação,7,355.01,2485.07,0,CONCLUIDO,sao paulo,
+VD0222,14/09/2024,V001,C019,Bateria de Lítio,Instalação,4,8838.93,35355.72,Sim,Concluída,SP,ok
+VD0025,N/A,V005,C008,inversor hibrido,Inversores,4,"R$ 5.643,68","R$ 22.574,72",Não,CANCELADO,Minas Gerais,cliente recorrente
+VD0524,21/07/24,V005,C028,inversor hibrido,Inversores,3,5289.95,15869.85,N/A,CANCELADO,Minas Gerais,entrega agendada
+VD0010,2024-08-06,V002,C033,BAT. LITIO,INVERSORES,3,9205.16,27615.48,8,CONCLUIDO,Goiás,aguardando vistoria
+VD0062,2023/05/24,V013,C022,bateria litio,Armazenamento,1,8422.82,8422.82,0,pendente,Salvador,
+VD0242,16.08.23,V003,C025,STRING BOX,Instalação,8,616.18,4929.44,Não,pendente,São Paulo,
+VD0014,2024-07-28,V009,C035,BAT. LITIO,Armazenamento,3,"R$ 10.037,58","R$ 30.112,74",Sim,Pendente,parana,entrega agendada
+VD0506,26/11/23,V011,C020,Painel Solar,Painéis,43,"R$ 853,15","R$ 36.685,45",10,fechada,RS-Serra,
+VD0459,05-10-2024,V009,C035,BAT. LITIO,Armazenamento,1,9537.56,9537.56,N/A,fechada,Paraná,entrega agendada
+VD0392,DESCONHECIDO,V012,C021,Bateria de Lítio,Armazenamento,3,8983.81,26951.43,nenhum,pendente,bahia,
+VD0191,08/03/2022,V005,C008,bateria litio,Armazenamento,4,9085.93,32709.35,nenhum,CONCLUIDO,M.Gerais,cliente recorrente
+VD0496,13/02/2024,V001,C029,String Box,Instalação,14,583.59,81702.6,nenhum,fechada,sao paulo,
+VD0091,2024-09-02,V001,C001,MICROINVERSOR,Inversores,14,1320.21,18482.94,10,concluida,SP - Interior,entrega agendada
+VD0029,31/10/2024,V015,C003,String Box,Inversores,8,"R$ 558,29","R$ 4.466,32",N/A,Cancelada,CE,ok
+VD0302,12/08/23,V013,C034,INV. HIBRIDO,Inversores,5,5706.04,28530.2,nenhum,Cancelada,BA,
+VD0493,04-01-2021,V016,C032,inversor hibrido,Inversores,2,4806.12,9612.24,10%,Fechado,Recife,entrega agendada
+VD0447,21/08/20,V010,C020,Estrutura de Fixação,Armazenamento,15,"R$ 437,67","R$ 6.565,05",Não,Fechado,RS-Serra,ok
+VD0431,09-11-2020,V006,C016,PAINEL SOLAR 550W,Painéis,10,886.05,8860.5,12%,Fechado,PE,
+VD0308,25/08/2022,V004,C030,Painel Solar,Painéis,24,791.6,18998.4,,Cancelada,SP,entrega agendada
+VD0230,08.08.20,V010,C037,Painel Solar,Painéis,18,"R$ 747,33","R$ 13.451,94",8%,em aberto,RS-Serra,
+VD0337,26/12/24,V008,C023,STRING BOX,Instalação,12,508.68,6104.16,3,CONCLUIDO,PR,N/A
+VD0092,30/02/2024,V021,C035,cabo solar 6mm,Instalação,14,"R$ 341,47","R$ 4.780,58",,fechada,Paraná,cliente recorrente
+VD0453,2021/07/23,V013,C006,Painel Solar Mono,INVERSORES,18,849.47,15290.46,12,Devolvida,Curitiba,N/A
+VD0559,2021/06/01,V015,C038,CABO SOLAR,Instalação,13,319.7,4156.1,nenhum,fechada,Ceará,cliente recorrente
+VD0018,2023/10/24,V009,C005,BAT. LITIO,Armazenamento,4,9794.34,39177.36,N/A,Pendente,parana,
+VD0309,08/03/2023,V013,C034,Controlador de Carga,Armazenamento,20,"R$ 630,42","R$ 12.608,40",N/A,Fechado,BA,ok
+VD0018,2023/10/24,V009,C005,BAT. LITIO,Armazenamento,4,9794.34,39177.36,N/A,Pendente,parana,
+VD0244,12/09/2020,V009,C023,estrutura fixacao,Instalação,27,421.51,11380.77,Não,fechada,PR,
+VD0050,07/25/2023,V015,C003,CABO SOLAR,Instalação,4,"R$ 281,15","R$ 1.124,60",0,Fechado,Fortaleza,
+VD0228,2023/08/03,V010,C037,CTRL. CARGA,Armazenamento,15,701.22,10518.3,10%,Concluída,RS-Serra,ok
+VD0346,25-04-2021,V008,C036,INV. HIBRIDO,Inversores,4,5024.02,20096.08,0%,fechada,parana,ok
+VD0537,2022/03/15,V010,C037,BAT. LITIO,Armazenamento,4,9778.85,39115.4,3%,em aberto,RS,entrega agendada
+VD0533,2023/06/01,V021,C006,Controlador de Carga,Armazenamento,3,640.17,1920.51,3%,Devolvida,Paraná,
+VD0044,06/27/2022,V005,C028,Estrutura de Fixação,Instalação,20,"R$ 445,66","R$ 8.913,20",0,CONCLUIDO,Uberlandia,
+VD0130,2030-05-21,V003,C001,ESTR. FIXACAO,Instalação,34,412.52,14025.68,5,Em Aberto,sao paulo,
+VD0542,null,V005,C017,controlador carga,Painéis,16,601.69,9627.04,8,CONCLUIDO,Uberlandia,
+VD0246,26.09.20,V003,C019,MICROINVERSOR,Inversores,14,1659.41,23231.74,Não,Concluída,São Paulo,aguardando vistoria
+VD0428,03/11/21,V006,C008,Painel Solar,Instalação,20,784.38,156876.0,10%,Em Aberto,M.Gerais,entrega agendada
+VD0205,07/10/2021,V003,C025,painel solar,Painéis,8,"R$ 785,06","R$ 6.280,48",0%,Em Aberto,sao paulo,
+VD0150,25/10/2021,V005,C028,Bateria de Lítio,Armazenamento,4,9783.22,39132.88,12,fechada,Minas Gerais,aguardando vistoria
+VD0051,10-12-2024,V008,C036,PAINEL SOLAR 550W,Painéis,22,"R$ 748,47","R$ 16.466,34",Não,CONCLUIDO,Curitiba,
+VD0333,16/05/22,V003,C025,ESTR. FIXACAO,Instalação,24,414.93,9958.32,10%,Fechado,sao paulo,
+VD0376,27/05/2022,V001,C004,BAT. LITIO,Armazenamento,1,"R$ 8.403,39","R$ 8.403,39",0,Fechado,Fortaleza,
+VD0172,28/12/22,V002,C019,Inversor Híbrido,Inversores,5,5159.04,25795.2,Sim,fechada,SP - Interior,aguardando vistoria
+VD0412,15/04/2021,V006,C018,String Box,Instalação,3,"R$ 579,62","R$ 1.738,86",0%,Cancelada,MG,cliente recorrente
+VD0523,08.08.24,V011,C020,Bateria de Lítio,Armazenamento,-4,"R$ 9.386,82","R$ -37.547,28",8%,concluida,RS-Serra,
+VD0229,2022/05/11,V004,C011,CABO SOLAR,Instalação,39,289.07,11273.73,Não,Concluída,sao paulo,
+VD0031,09.07.24,V019,C023,microinversor 2000W,Inversores,5,1649.8,8249.0,0,CONCLUIDO,PR,entrega agendada
+VD0026,31/11/2021,V019,C019,Microinversor,Inversores,13,1391.52,18089.76,10%,em aberto,SP - Interior,
+VD0080,24/02/2024,V002,C010,inversor hibrido,Inversores,3,5788.79,17366.37,0,fechada,SP,aguardando vistoria
+VD0300,19/10/2022,V019,C025,Cabo Solar,Instalação,10,346.27,3462.7,N/A,concluida,SP - Interior,aguardando vistoria
+VD0548,09/11/2022,V004,C010,microinversor 2000W,Inversores,3,1639.53,5902.31,0%,concluida,São Paulo,N/A
+VD0491,2024/05/20,V019,C001,BAT. LITIO,Armazenamento,3,"R$ 8.852,23","R$ 26.556,69",10%,Concluída,SP - Interior,
+VD0057,09/22/2024,V010,C020,MICROINVERSOR,Inversores,10,"R$ 1.397,49","R$ 13.974,90",Sim,CONCLUIDO,RS,N/A

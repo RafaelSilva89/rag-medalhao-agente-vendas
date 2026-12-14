@@ -1,0 +1,30 @@
+# Deploy: API do agente + tela Streamlit
+# Subir: docker compose up -d --build    |    Parar: docker compose down
+
+name: agente-vendas                        # nome próprio: não se mistura com outros projetos em pastas "Deploy"
+
+services:
+
+  # API do agente (FastAPI) - mesma imagem do Dockerfile
+  api:
+    build: .
+    env_file: .env                         # a chave entra só na execução (não está na imagem)
+    ports:
+      - "8000:8000"
+    volumes:
+      - banco_vetorial:/app/rag            # o banco vetorial sobrevive se o container for recriado
+
+  # Tela Streamlit que chama a API
+  interface:
+    build:
+      context: .
+      dockerfile: Dockerfile.streamlit
+    environment:
+      API_URL: http://api:8000             # dentro do compose, a API é encontrada pelo nome "api"
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+
+volumes:
+  banco_vetorial:

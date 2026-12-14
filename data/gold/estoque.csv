@@ -1,0 +1,13 @@
+chave_produto,id_produto,nome_produto,categoria,estoque_atual,estoque_minimo,ultima_reposicao,lead_time_dias,fornecedor,custo_unitario,localizacao_deposito,status,estoque_negativo,abaixo_do_minimo
+550w monocristalino painel solar,P001,Painel Solar Monocristalino 550W,Painéis,640,120,2024-05-23,30.0,Fornecedor K,610.0,Deposito-BA-B2,Disponível,False,False
+600w bifacial painel solar,P003,Painel Solar Bifacial 600W,Painéis,85,100,2024-09-23,15.0,Fornecedor L,790.0,Deposito-MG-C1,Disponível,False,True
+2000w microinversor,P004,Microinversor 2000W,Inversores,96,30,2024-10-01,10.0,Fornecedor M,1080.0,Deposito-MG-A2,Disponível,False,False
+5kw hibrido inversor,P006,Inversor Híbrido 5kW,Inversores,18,10,2024-04-15,30.0,Fornecedor N,3950.0,Deposito-MG-B1,Disponível,False,False
+10kw hibrido inversor,P008,Inversor Híbrido 10kW,Inversores,4,6,2024-03-18,10.0,Fornecedor K,6900.0,Deposito-MG-B3,Disponível,False,True
+5kwh bateria litio,P009,Bateria de Lítio 5kWh,Armazenamento,22,8,2024-10-12,10.0,Fornecedor L,6800.0,Deposito-SP-A1,Disponível,False,False
+60a carga controlador,P012,Controlador de Carga 60A,Armazenamento,130,40,2024-07-17,15.0,Fornecedor N,455.0,Deposito-BA-B3,Disponível,False,False
+ceramica estrutura fixacao telha,P014,Estrutura de Fixação Telha Cerâmica,Instalação,310,80,2024-08-18,30.0,Fornecedor K,290.0,Deposito-SP-B2,Disponível,False,False
+estrutura fixacao laje,P016,Estrutura de Fixação Laje,Instalação,48,60,2024-04-27,10.0,Fornecedor L,345.0,Deposito-SP-B3,Disponível,False,True
+100m 6mm cabo rolo solar,P017,Cabo Solar 6mm Rolo 100m,Instalação,205,50,2024-05-17,5.0,Fornecedor M,215.0,Deposito-SP-A2,Disponível,False,False
+2 box cc entradas string,P019,String Box CC 2 Entradas,Instalação,74,25,2024-02-09,5.0,Fornecedor N,385.0,Deposito-SP-A3,Disponível,False,False
+10kwh bateria litio,P011,Bateria de Lítio 10kWh,Armazenamento,7,5,,10.0,Fornecedor M,12400.0,Deposito-SP-A3,Disponível,False,False

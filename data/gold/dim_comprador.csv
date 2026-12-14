@@ -1,0 +1,25 @@
+id_comprador,razao_social,cnpj,cidade,uf,segmento,porte,contato,email,data_cadastro,limite_credito,status,cnpj_invalido,compras_concluidas,unidades_compradas,valor_comprado,ids_consolidados
+C001,Telhado Vivo Energia,11156281000197,Campinas,SP,Comércio,Micro,Ester Bastos,contato@telhadovivoenergia.example,2023-02-10,20000.0,Ativo,False,9,98,100897.63,C002
+C003,Raio Norte Instalações,26194682000109,Fortaleza,CE,Integradores,Pequeno,Gisele Miranda,contato@raionorteinstalacoes.example,2019-06-01,90000.0,Ativo,False,10,83,87008.0,C004
+C005,Cooperativa Campo Claro,59571664000158,Londrina,PR,Agronegócio,Pequeno,Flávio Bastos,contato@cooperativacampoclaro.example,2022-03-23,90000.0,Ativo,False,25,330,275439.85,C006
+C007,Usina Boa Luz,47804634000165,Feira de Santana,BA,Agronegócio,Médio,Ester Furtado,contato@usinaboaluz.example,2022-04-26,20000.0,Ativo,False,9,103,131390.88,
+C008,Girassol Engenharia,89443864000196,Uberlândia,MG,Condomínios,Micro,Gisele Pacheco,contato@girassolengenharia.example,2022-02-07,250000.0,Ativo,False,13,102,144669.63999999998,C009
+C011,Condomínio Alto do Ipê,29404836000138,Campinas,SP,Comércio,Médio,Bruna Coelho,contato@condominioaltodoipe.example,2020-06-29,20000.0,Ativo,False,9,183,89040.58,
+C012,Serra Azul Solar,52691393000125,Porto Alegre,RS,Agronegócio,Grande,Bruna Furtado,contato@serraazulsolar.example,2021-01-26,60000.0,Ativo,False,11,181,126120.92,C013
+C014,Fazenda Três Lagoas,40946294000168,Goiânia,GO,Condomínios,Pequeno,César Miranda,contato@fazendatreslagoas.example,2022-04-02,250000.0,Ativo,False,3,29,21965.7,C015
+C016,Litoral Sustentável,26860724000102,Recife,PE,Condomínios,Médio,Hugo Coelho,contato@litoralsustentavel.example,2021-12-31,150000.0,Ativo,False,12,121,106648.77,
+C017,Horizonte Fotovoltaica,52675875000192,Uberlândia,MG,Condomínios,Pequeno,César Coelho,contato@horizontefotovoltaica.example,2019-10-11,90000.0,Ativo,False,29,316,414103.48,C018
+C019,Mercado Bom Vizinho,88888888888888,São Paulo,SP,Condomínios,Micro,Bruna Coelho,contato@mercadobomvizinho.example,2019-09-10,90000.0,Ativo,True,28,260,488118.32,
+C020,Pampa Renováveis,98358474000109,Porto Alegre,RS,Agronegócio,Grande,Diego Guerra,contato@pamparenovaveis.example,2023-03-18,250000.0,Ativo,False,17,323,252260.29,
+C021,Sertão Elétrico,55029884000102,Feira de Santana,BA,Agronegócio,Micro,Flávio Lemos,contato@sertaoeletrico.example,2021-05-08,150000.0,Ativo,False,7,116,75243.67,C022
+C023,Vale Verde Integradora,88021746000127,Curitiba,PR,Agronegócio,Pequeno,César Toledo,contato@valeverdeintegradora.example,2021-09-22,20000.0,Ativo,False,13,158,154206.05,C024
+C025,Clínica Nova Manhã,85098673000184,Campinas,SP,Comércio,Grande,Gisele Coelho,contato@clinicanovamanha.example,2020-01-24,90000.0,Ativo,False,21,288,208402.84,
+C026,Aurora Instalações,17814158000101,Fortaleza,CE,Condomínios,Grande,Hugo Guerra,contato@aurorainstalacoes.example,2019-10-22,250000.0,Ativo,False,5,127,69834.73,C027
+C028,Granja Santa Rita,13862230000106,Uberlândia,MG,Integradores,Micro,Flávio Furtado,contato@granjasantarita.example,2020-12-04,40000.0,Ativo,False,19,252,223429.4,
+C030,Escola Pequeno Sol,94120451000101,São Paulo,SP,Agronegócio,Micro,Flávio Guerra,contato@escolapequenosol.example,2022-07-19,20000.0,Ativo,False,24,332,292807.24,
+C031,Mirante Energia Limpa,98679302000137,Recife,PE,Integradores,Grande,Diego Toledo,contato@miranteenergialimpa.example,2020-11-27,90000.0,Ativo,False,3,37,34356.479999999996,C032
+C033,Planalto Solar,27113012000184,Goiânia,GO,Agronegócio,Pequeno,Hugo Miranda,contato@planaltosolar.example,2020-08-04,150000.0,Ativo,False,7,58,90227.13,
+C034,Hotel Brisa Mansa,78684235000132,Salvador,BA,Comércio,Micro,César Guerra,contato@hotelbrisamansa.example,2020-04-13,90000.0,Ativo,False,9,84,72548.01999999999,
+C035,Araucária Sistemas,46626679000125,Curitiba,PR,Condomínios,Médio,César Toledo,contato@araucariasistemas.example,2023-06-30,20000.0,Ativo,False,13,125,199376.77000000002,C036
+C037,Padaria Trigo de Ouro,42827199000171,Caxias do Sul,RS,Comércio,Grande,Hugo Toledo,contato@padariatrigodeouro.example,2022-01-08,150000.0,Ativo,False,7,108,98345.83,
+C038,Nordeste Integrador,93239608000159,Fortaleza,CE,Condomínios,Micro,Ester Furtado,contato@nordesteintegrador.example,2022-04-18,250000.0,Ativo,False,10,141,90311.64,

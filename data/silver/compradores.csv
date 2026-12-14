@@ -1,0 +1,25 @@
+chave,id_comprador,razao_social,cnpj,cidade,estado,segmento,porte,contato,email,data_cadastro,limite_credito,status,arquivo_origem,linha_origem,cnpj_invalido,pontuacao
+11156281000197,C001,Telhado Vivo Energia,11156281000197,Campinas,SP,Comércio,Micro,Ester Bastos,contato@telhadovivoenergia.example,2023-02-10,20000.0,Ativo,compradores.csv,2,False,10
+26194682000109,C003,Raio Norte Instalações,26194682000109,Fortaleza,CE,Integradores,Pequeno,Gisele Miranda,contato@raionorteinstalacoes.example,2019-06-01,90000.0,Ativo,compradores.csv,4,False,10
+59571664000158,C005,Cooperativa Campo Claro,59571664000158,Londrina,PR,Agronegócio,Pequeno,Flávio Bastos,contato@cooperativacampoclaro.example,2022-03-23,90000.0,Ativo,compradores.csv,6,False,10
+47804634000165,C007,Usina Boa Luz,47804634000165,Feira de Santana,BA,Agronegócio,Médio,Ester Furtado,contato@usinaboaluz.example,2022-04-26,20000.0,Ativo,compradores.csv,8,False,10
+89443864000196,C008,Girassol Engenharia,89443864000196,Uberlândia,MG,Condomínios,Micro,Gisele Pacheco,contato@girassolengenharia.example,2022-02-07,250000.0,Ativo,compradores.csv,9,False,10
+29404836000138,C011,Condomínio Alto do Ipê,29404836000138,Campinas,SP,Comércio,Médio,Bruna Coelho,contato@condominioaltodoipe.example,2020-06-29,20000.0,Ativo,compradores.csv,12,False,10
+52691393000125,C012,Serra Azul Solar,52691393000125,Porto Alegre,RS,Agronegócio,Grande,Bruna Furtado,contato@serraazulsolar.example,2021-01-26,60000.0,Ativo,compradores.csv,13,False,10
+40946294000168,C014,Fazenda Três Lagoas,40946294000168,Goiânia,GO,Condomínios,Pequeno,César Miranda,contato@fazendatreslagoas.example,2022-04-02,250000.0,Ativo,compradores.csv,15,False,10
+26860724000102,C016,Litoral Sustentável,26860724000102,Recife,PE,Condomínios,Médio,Hugo Coelho,contato@litoralsustentavel.example,2021-12-31,150000.0,Ativo,compradores.csv,17,False,10
+52675875000192,C017,Horizonte Fotovoltaica,52675875000192,Uberlândia,MG,Condomínios,Pequeno,César Coelho,contato@horizontefotovoltaica.example,2019-10-11,90000.0,Ativo,compradores.csv,18,False,10
+C019,C019,Mercado Bom Vizinho,88888888888888,São Paulo,SP,Condomínios,Micro,Bruna Coelho,contato@mercadobomvizinho.example,2019-09-10,90000.0,Ativo,compradores.csv,20,True,10
+98358474000109,C020,Pampa Renováveis,98358474000109,Porto Alegre,RS,Agronegócio,Grande,Diego Guerra,contato@pamparenovaveis.example,2023-03-18,250000.0,Ativo,compradores.csv,21,False,10
+55029884000102,C021,Sertão Elétrico,55029884000102,Feira de Santana,BA,Agronegócio,Micro,Flávio Lemos,contato@sertaoeletrico.example,2021-05-08,150000.0,Ativo,compradores.csv,22,False,10
+88021746000127,C023,Vale Verde Integradora,88021746000127,Curitiba,PR,Agronegócio,Pequeno,César Toledo,contato@valeverdeintegradora.example,2021-09-22,20000.0,Ativo,compradores.csv,24,False,10
+85098673000184,C025,Clínica Nova Manhã,85098673000184,Campinas,SP,Comércio,Grande,Gisele Coelho,contato@clinicanovamanha.example,2020-01-24,90000.0,Ativo,compradores.csv,26,False,10
+17814158000101,C026,Aurora Instalações,17814158000101,Fortaleza,CE,Condomínios,Grande,Hugo Guerra,contato@aurorainstalacoes.example,2019-10-22,250000.0,Ativo,compradores.csv,27,False,10
+13862230000106,C028,Granja Santa Rita,13862230000106,Uberlândia,MG,Integradores,Micro,Flávio Furtado,contato@granjasantarita.example,2020-12-04,40000.0,Ativo,compradores.csv,29,False,10
+94120451000101,C030,Escola Pequeno Sol,94120451000101,São Paulo,SP,Agronegócio,Micro,Flávio Guerra,contato@escolapequenosol.example,2022-07-19,20000.0,Ativo,compradores.csv,31,False,10
+98679302000137,C031,Mirante Energia Limpa,98679302000137,Recife,PE,Integradores,Grande,Diego Toledo,contato@miranteenergialimpa.example,2020-11-27,90000.0,Ativo,compradores.csv,32,False,10
+27113012000184,C033,Planalto Solar,27113012000184,Goiânia,GO,Agronegócio,Pequeno,Hugo Miranda,contato@planaltosolar.example,2020-08-04,150000.0,Ativo,compradores.csv,34,False,10
+78684235000132,C034,Hotel Brisa Mansa,78684235000132,Salvador,BA,Comércio,Micro,César Guerra,contato@hotelbrisamansa.example,2020-04-13,90000.0,Ativo,compradores.csv,35,False,10
+46626679000125,C035,Araucária Sistemas,46626679000125,Curitiba,PR,Condomínios,Médio,César Toledo,contato@araucariasistemas.example,2023-06-30,20000.0,Ativo,compradores.csv,36,False,10
+42827199000171,C037,Padaria Trigo de Ouro,42827199000171,Caxias do Sul,RS,Comércio,Grande,Hugo Toledo,contato@padariatrigodeouro.example,2022-01-08,150000.0,Ativo,compradores.csv,38,False,10
+93239608000159,C038,Nordeste Integrador,93239608000159,Fortaleza,CE,Condomínios,Micro,Ester Furtado,contato@nordesteintegrador.example,2022-04-18,250000.0,Ativo,compradores.csv,39,False,10

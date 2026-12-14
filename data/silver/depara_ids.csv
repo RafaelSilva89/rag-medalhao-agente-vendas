@@ -1,0 +1,21 @@
+id_descartado,id_mantido,razao_social,linha_origem,nome_produto,estoque_atual
+C002,C001,Telhado Vivo Energia ME,3,,
+C004,C003,Raio Norte Instalações Ltda,5,,
+C006,C005,Cooperativa Campo Claro ME,7,,
+C009,C008,Girassol Engenharia Ltda,10,,
+C013,C012,Serra Azul Solar ME,14,,
+C015,C014,Fazenda Três Lagoas Ltda,16,,
+C018,C017,Horizonte Fotovoltaica ME,19,,
+C022,C021,Sertão Elétrico ME,23,,
+C024,C023,Vale Verde Integradora ME,25,,
+C027,C026,Aurora Instalações ME,28,,
+C032,C031,Mirante Energia Limpa Ltda,33,,
+C036,C035,Araucária Sistemas ME,37,,
+P002,P001,,3,painel solar mono 550w,640.0
+P005,P004,,6,MICROINVERSOR 2000W,-12.0
+P007,P006,,8,Inv. Hibrido 5kw,18.0
+P010,P009,,11,Bat. Litio 5kwh,22.0
+P013,P012,,14,ctrl carga 60a,130.0
+P015,P014,,16,estr. fixacao telha ceramica,-3.0
+P018,P017,,19,CABO SOLAR 6MM ROLO 100M,205.0
+P020,P019,,21,string box cc 2 entradas,74.0

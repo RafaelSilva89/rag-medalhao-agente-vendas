@@ -1,0 +1,6 @@
+# Dependências para reexecutar o 01_preparacao_dados_medalhao.ipynb
+pandas>=2.2
+numpy
+scipy
+matplotlib
+jupyter

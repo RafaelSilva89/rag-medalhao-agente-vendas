@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1060" viewBox="0 0 1500 1060" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+<title id="t">Agente de Vendas · RAG + Multi-Agente rodando no computador local</title>
+<desc id="d">Arquitetura local do projeto. Preparação: os 5 CSVs de data/raw passam pelo notebook 01 (Bronze, Silver, Gold) e viram o knowledge.jsonl com 647 documentos; uma cópia vai para Deploy/dados. O agente roda de duas formas. Modo 1, local sem Docker, na pasta Agente: sem Streamlit pelo 02_agente_rag.py no terminal, ou com Streamlit pelo 03_app_agente.py na porta 8501, usando o banco Agente/rag/lancedb. Modo 2, deploy local com Docker, na pasta Deploy: o container interface (Streamlit, porta 8501) chama o container api (FastAPI, porta 8000); sem Streamlit, o cliente_api.py, a página /docs ou o PowerShell chamam a api; o banco fica no volume banco_vetorial. Nos dois modos o agente é o mesmo: a busca transforma a pergunta em vetor com o text-embedding-3-small da OpenAI, o LanceDB devolve os 5 documentos mais parecidos e descarta os com similaridade menor que 0,45, o Agente de Vendas (gpt-4o, temperatura 0) responde só com esses documentos e envia as contas ao Agente Matematico (calculadora com numexpr). A resposta volta com o id do documento ou com "Não encontrei".</desc>
+<defs>
+  <marker id="aDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
+  <marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B7A0F"/></marker>
+  <marker id="aTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#017E6B"/></marker>
+  <marker id="aPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B3FD1"/></marker>
+  <marker id="aOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C25E00"/></marker>
+  <marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D63ED"/></marker>
+</defs>
+
+<rect x="0" y="0" width="1500" height="1060" fill="#FFFFFF"/>
+
+<!-- ===================== título ===================== -->
+<text x="750" y="36" font-size="20" font-weight="bold" fill="#232F3E" text-anchor="middle">Agente de Vendas · RAG + Multi-Agente rodando no seu computador</text>
+<text x="750" y="60" font-size="13.5" fill="#545B64" text-anchor="middle">Dados limpos no medalhão → um agente, duas formas de rodar (Python ou Docker), com e sem a tela Streamlit</text>
+
+<!-- ===================== moldura: computador local ===================== -->
+<rect x="10" y="80" width="1240" height="735" fill="none" stroke="#6B737C" stroke-width="2" stroke-dasharray="8,5"/>
+<rect x="10" y="80" width="200" height="28" fill="#6B737C"/>
+<text x="110" y="99" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Seu computador (local)</text>
+
+<!-- ===================== coluna A: dados ===================== -->
+<rect x="22" y="125" width="278" height="675" fill="#FAFCF5" stroke="#7AA116" stroke-width="1.8"/>
+<rect x="22" y="125" width="150" height="28" fill="#7AA116"/>
+<text x="97" y="144" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Preparação dos dados</text>
+
+<rect x="35" y="170" width="250" height="65" rx="5" fill="#FFFFFF" stroke="#AAB7B8" stroke-width="1.2"/>
+<text x="160" y="190" font-size="12.5" font-weight="bold" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">data/raw/</text>
+<text x="160" y="208" font-size="11.5" fill="#232F3E" text-anchor="middle">5 CSVs sujos: vendas, vendedores,</text>
+<text x="160" y="224" font-size="11.5" fill="#232F3E" text-anchor="middle">compradores, estoque, decisões</text>
+
+<line x1="160" y1="235" x2="160" y2="257" stroke="#5B7A0F" stroke-width="2.2" marker-end="url(#aGreen)"/>
+
+<rect x="35" y="260" width="250" height="70" rx="5" fill="#FFFFFF" stroke="#F37626" stroke-width="1.6"/>
+<text x="160" y="280" font-size="12.5" font-weight="bold" fill="#232F3E" text-anchor="middle">Notebook 01 (Jupyter)</text>
+<text x="160" y="298" font-size="11" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">01_preparacao_dados_medalhao.ipynb</text>
+<text x="160" y="318" font-size="11.5" fill="#545B64" text-anchor="middle">limpeza · qualidade · EDA · análise</text>
+
+<line x1="160" y1="330" x2="160" y2="350" stroke="#5B7A0F" stroke-width="2.2" marker-end="url(#aGreen)"/>
+
+<rect x="35" y="352" width="75" height="50" rx="4" fill="#F8EDE3" stroke="#B87333" stroke-width="1.5"/>
+<text x="72" y="373" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="middle">Bronze</text>
+<text x="72" y="391" font-size="11" fill="#545B64" text-anchor="middle">cru</text>
+<rect x="122" y="352" width="75" height="50" rx="4" fill="#F0F2F3" stroke="#8A9597" stroke-width="1.5"/>
+<text x="159" y="373" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="middle">Silver</text>
+<text x="159" y="391" font-size="11" fill="#545B64" text-anchor="middle">limpo</text>
+<rect x="210" y="352" width="75" height="50" rx="4" fill="#FBF5E1" stroke="#C9A227" stroke-width="1.5"/>
+<text x="247" y="373" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="middle">Gold</text>
+<text x="247" y="391" font-size="11" fill="#545B64" text-anchor="middle">pronto p/ IA</text>
+<line x1="110" y1="377" x2="120" y2="377" stroke="#5B7A0F" stroke-width="2" marker-end="url(#aGreen)"/>
+<line x1="197" y1="377" x2="208" y2="377" stroke="#5B7A0F" stroke-width="2" marker-end="url(#aGreen)"/>
+
+<line x1="247" y1="402" x2="247" y2="423" stroke="#5B7A0F" stroke-width="2.2" marker-end="url(#aGreen)"/>
+
+<rect x="35" y="426" width="250" height="74" rx="5" fill="#FFFFFF" stroke="#7AA116" stroke-width="2"/>
+<text x="160" y="447" font-size="12.5" font-weight="bold" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">data/gold/knowledge.jsonl</text>
+<text x="160" y="467" font-size="11.5" fill="#232F3E" text-anchor="middle">647 documentos escritos em frase</text>
+<text x="160" y="485" font-size="11.5" fill="#545B64" text-anchor="middle">1 documento = 1 chunk</text>
+
+<line x1="160" y1="500" x2="160" y2="527" stroke="#5B7A0F" stroke-width="2.2" marker-end="url(#aGreen)"/>
+
+<rect x="35" y="530" width="250" height="70" rx="5" fill="#FFFFFF" stroke="#AAB7B8" stroke-width="1.2"/>
+<text x="160" y="550" font-size="12.5" font-weight="bold" fill="#232F3E" text-anchor="middle">Cópia para o Docker</text>
+<text x="160" y="568" font-size="11" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">Deploy/dados/knowledge.jsonl</text>
+<text x="160" y="586" font-size="11.5" fill="#545B64" text-anchor="middle">vai dentro da imagem da api</text>
+
+<rect x="35" y="625" width="250" height="160" rx="5" fill="#FDECEE" stroke="#DD344C" stroke-width="1.3"/>
+<text x="160" y="648" font-size="12.5" font-weight="bold" fill="#232F3E" text-anchor="middle">Regra do projeto</text>
+<g font-size="11.5" fill="#232F3E" text-anchor="middle">
+  <text x="160" y="672">o agente lê <tspan font-weight="bold">só</tspan> a camada Gold</text>
+  <text x="160" y="696">o prompt injection da D011</text>
+  <text x="160" y="712">foi removido antes da Gold</text>
+  <text x="160" y="736" fill="#545B64">sem dados confiáveis, não há</text>
+  <text x="160" y="752" fill="#545B64">agente de IA confiável</text>
+</g>
+
+<!-- ===================== coluna B: modo 1 (sem Docker) ===================== -->
+<rect x="330" y="125" width="390" height="295" fill="none" stroke="#3776AB" stroke-width="2"/>
+<rect x="330" y="125" width="230" height="28" fill="#3776AB"/>
+<text x="445" y="144" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Modo 1 · Local, sem Docker</text>
+<text x="345" y="173" font-size="11.5" fill="#545B64">pasta <tspan font-family="Consolas, monospace" fill="#232F3E">Agente/</tspan> · ambiente conda <tspan font-family="Consolas, monospace" fill="#232F3E">agente-vendas</tspan></text>
+
+<rect x="345" y="185" width="175" height="135" rx="5" fill="#FFFFFF" stroke="#545B64" stroke-width="1.5"/>
+<text x="432" y="205" font-size="12" font-weight="bold" fill="#545B64" text-anchor="middle">SEM STREAMLIT</text>
+<text x="432" y="229" font-size="11.5" font-weight="bold" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">02_agente_rag.py</text>
+<text x="432" y="246" font-size="11.5" fill="#545B64" text-anchor="middle">pergunta no terminal</text>
+<text x="432" y="266" font-size="11.5" fill="#545B64" text-anchor="middle">cria o banco vetorial</text>
+<text x="432" y="283" font-size="11.5" fill="#545B64" text-anchor="middle">na 1ª execução</text>
+
+<rect x="540" y="185" width="165" height="135" rx="5" fill="#FFFFFF" stroke="#FF4B4B" stroke-width="2"/>
+<text x="622" y="205" font-size="12" font-weight="bold" fill="#FF4B4B" text-anchor="middle">COM STREAMLIT</text>
+<text x="622" y="229" font-size="11.5" font-weight="bold" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">03_app_agente.py</text>
+<text x="622" y="246" font-size="11.5" fill="#545B64" text-anchor="middle">streamlit run</text>
+<text x="622" y="266" font-size="11.5" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">localhost:8501</text>
+<text x="622" y="291" font-size="11.5" fill="#545B64" text-anchor="middle">chama o agente direto,</text>
+<text x="622" y="307" font-size="11.5" fill="#545B64" text-anchor="middle">sem API</text>
+
+<line x1="432" y1="320" x2="432" y2="333" stroke="#232F3E" stroke-width="1.8" marker-end="url(#aDark)"/>
+<line x1="622" y1="320" x2="622" y2="333" stroke="#232F3E" stroke-width="1.8" marker-end="url(#aDark)"/>
+
+<rect x="345" y="335" width="360" height="70" rx="5" fill="#EEF8F6" stroke="#01A88D" stroke-width="1.5"/>
+<text x="525" y="355" font-size="12.5" font-weight="bold" fill="#232F3E" text-anchor="middle">Banco vetorial local · LanceDB</text>
+<text x="525" y="373" font-size="11.5" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">Agente/rag/lancedb</text>
+<text x="525" y="392" font-size="11" fill="#545B64" text-anchor="middle">criado pelo 02 na 1ª vez; o 03 só abre</text>
+
+<!-- ===================== coluna C: modo 2 (Docker) ===================== -->
+<rect x="750" y="125" width="490" height="295" fill="none" stroke="#1D63ED" stroke-width="2"/>
+<rect x="750" y="125" width="260" height="28" fill="#1D63ED"/>
+<text x="880" y="144" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Modo 2 · Deploy local com Docker</text>
+<text x="765" y="173" font-size="11.5" fill="#545B64">pasta <tspan font-family="Consolas, monospace" fill="#232F3E">Deploy/</tspan> · <tspan font-family="Consolas, monospace" fill="#232F3E">docker compose up -d --build</tspan></text>
+
+<rect x="765" y="185" width="460" height="225" rx="6" fill="#F3F7FF" stroke="#1D63ED" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="777" y="201" font-size="10.5" fill="#1D63ED" font-family="Consolas, monospace">docker compose · rede interna do Docker</text>
+
+<rect x="780" y="210" width="175" height="90" rx="5" fill="#FFFFFF" stroke="#FF4B4B" stroke-width="2"/>
+<text x="867" y="228" font-size="11.5" font-weight="bold" fill="#FF4B4B" text-anchor="middle">COM STREAMLIT</text>
+<text x="867" y="246" font-size="13" font-weight="bold" fill="#232F3E" text-anchor="middle">container interface</text>
+<text x="867" y="266" font-size="11.5" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">localhost:8501</text>
+<text x="867" y="285" font-size="11" fill="#545B64" text-anchor="middle" font-family="Consolas, monospace">app_streamlit.py</text>
+
+<rect x="1030" y="210" width="185" height="110" rx="5" fill="#FFFFFF" stroke="#1D63ED" stroke-width="2"/>
+<text x="1122" y="230" font-size="13" font-weight="bold" fill="#232F3E" text-anchor="middle">container api</text>
+<text x="1122" y="248" font-size="11.5" fill="#232F3E" text-anchor="middle">FastAPI · <tspan font-family="Consolas, monospace">localhost:8000</tspan></text>
+<text x="1122" y="268" font-size="11" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">POST /perguntar</text>
+<text x="1122" y="284" font-size="11" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">GET /saude · /docs</text>
+<text x="1122" y="306" font-size="10" fill="#545B64" text-anchor="middle" font-family="Consolas, monospace">app.py + agente_vendas.py</text>
+
+<rect x="780" y="315" width="175" height="85" rx="5" fill="#FFFFFF" stroke="#545B64" stroke-width="1.5"/>
+<text x="867" y="333" font-size="11.5" font-weight="bold" fill="#545B64" text-anchor="middle">SEM STREAMLIT</text>
+<text x="867" y="351" font-size="11" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">cliente_api.py</text>
+<text x="867" y="368" font-size="11" fill="#232F3E" text-anchor="middle">/docs no navegador</text>
+<text x="867" y="385" font-size="10.5" fill="#232F3E" text-anchor="middle">PowerShell (Invoke-RestMethod)</text>
+
+<rect x="1030" y="335" width="185" height="65" rx="5" fill="#EEF8F6" stroke="#01A88D" stroke-width="1.5"/>
+<text x="1122" y="353" font-size="12" font-weight="bold" fill="#232F3E" text-anchor="middle" font-family="Consolas, monospace">volume banco_vetorial</text>
+<text x="1122" y="370" font-size="11" fill="#545B64" text-anchor="middle">LanceDB criado pela api</text>
+<text x="1122" y="387" font-size="11" fill="#545B64" text-anchor="middle">na 1ª subida (cópia da Gold)</text>
+
+<!-- setas do modo 2 -->
+<line x1="955" y1="255" x2="1027" y2="255" stroke="#1D63ED" stroke-width="2.2" marker-end="url(#aBlue)"/>
+<text x="991" y="247" font-size="10.5" fill="#1D63ED" text-anchor="middle">HTTP</text>
+<line x1="955" y1="345" x2="1027" y2="300" stroke="#1D63ED" stroke-width="2.2" marker-end="url(#aBlue)"/>
+<line x1="1122" y1="320" x2="1122" y2="333" stroke="#017E6B" stroke-width="1.8" marker-end="url(#aTeal)"/>
+
+<!-- ===================== o agente ===================== -->
+<rect x="330" y="450" width="910" height="350" fill="#FBF9FF" stroke="#6B3FD1" stroke-width="2.2"/>
+<rect x="330" y="450" width="110" height="28" fill="#6B3FD1"/>
+<text x="385" y="469" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">O agente</text>
+<text x="452" y="469" font-size="13.5" font-weight="bold" fill="#232F3E">mesmo código e mesmas regras nos dois modos · phidata 2.5.5</text>
+<text x="345" y="491" font-size="11.5" fill="#545B64">Modo 1: roda dentro do script Python · Modo 2: roda dentro do container api</text>
+
+<!-- busca -->
+<rect x="350" y="510" width="240" height="170" rx="5" fill="#FFFFFF" stroke="#01A88D" stroke-width="2"/>
+<text x="470" y="532" font-size="13" font-weight="bold" fill="#232F3E" text-anchor="middle">Busca no banco vetorial</text>
+<text x="470" y="550" font-size="11" fill="#545B64" text-anchor="middle" font-family="Consolas, monospace">tool buscar_documentos</text>
+<g font-size="11.5" fill="#232F3E">
+  <text x="365" y="578">a) pergunta → vetor</text>
+  <text x="381" y="594" fill="#545B64">(text-embedding-3-small)</text>
+  <text x="365" y="618">b) LanceDB: os 5 mais</text>
+  <text x="381" y="634">parecidos (k = 5)</text>
+  <text x="365" y="658">c) descarta similaridade &lt; 0,45</text>
+</g>
+
+<!-- coordenador -->
+<rect x="620" y="510" width="330" height="170" rx="5" fill="#FFFFFF" stroke="#6B3FD1" stroke-width="2.2"/>
+<text x="785" y="532" font-size="13.5" font-weight="bold" fill="#232F3E" text-anchor="middle">Agente de Vendas · coordenador</text>
+<text x="785" y="550" font-size="11.5" fill="#545B64" text-anchor="middle">gpt-4o · temperatura 0</text>
+<g font-size="11.5" fill="#232F3E">
+  <text x="636" y="576">• responde só com os documentos recuperados</text>
+  <text x="636" y="596">• sem documento → “Não encontrei essa informação”</text>
+  <text x="636" y="616">• cita o id do documento usado</text>
+  <text x="636" y="636">• ignora ordens escritas dentro dos dados</text>
+  <text x="636" y="656">• toda conta vai para o Agente Matematico</text>
+</g>
+
+<!-- agente matemático -->
+<rect x="980" y="510" width="245" height="170" rx="5" fill="#FFFFFF" stroke="#C25E00" stroke-width="2"/>
+<text x="1102" y="532" font-size="13" font-weight="bold" fill="#232F3E" text-anchor="middle">Agente Matematico</text>
+<text x="1102" y="550" font-size="11" fill="#545B64" text-anchor="middle" font-family="Consolas, monospace">tool calculadora (numexpr)</text>
+<g font-size="11.5" fill="#232F3E" text-anchor="middle">
+  <text x="1102" y="580">o LLM monta a expressão,</text>
+  <text x="1102" y="598">o Python faz a conta</text>
+  <text x="1102" y="628" fill="#545B64">ex.: variação %, somas,</text>
+  <text x="1102" y="646" fill="#545B64">diferenças entre anos</text>
+</g>
+
+<!-- setas internas do agente -->
+<line x1="592" y1="585" x2="617" y2="585" stroke="#017E6B" stroke-width="2.2" marker-start="url(#aTeal)" marker-end="url(#aTeal)"/>
+<line x1="952" y1="585" x2="977" y2="585" stroke="#C25E00" stroke-width="2.2" marker-start="url(#aOrange)" marker-end="url(#aOrange)"/>
+
+<!-- resposta -->
+<rect x="350" y="705" width="875" height="80" rx="5" fill="#F5F1FF" stroke="#6B3FD1" stroke-width="1.3"/>
+<text x="395" y="731" font-size="13" font-weight="bold" fill="#232F3E">Resposta</text>
+<text x="470" y="731" font-size="12" fill="#232F3E">texto + <tspan font-family="Consolas, monospace">[id do documento]</tspan>, ou “Não encontrei essa informação nos documentos”</text>
+<text x="395" y="755" font-size="11.5" fill="#545B64">Na API, o JSON também traz os documentos usados com a similaridade:</text>
+<text x="395" y="773" font-size="11.5" fill="#232F3E" font-family="Consolas, monospace">{"pergunta": ..., "resposta": ..., "documentos": [{"id": ..., "similaridade": ...}]}</text>
+<line x1="785" y1="680" x2="785" y2="702" stroke="#6B3FD1" stroke-width="2.2" marker-end="url(#aPurple)"/>
+
+<!-- ===================== fora: internet ===================== -->
+<rect x="1265" y="80" width="220" height="735" fill="none" stroke="#6B737C" stroke-width="2" stroke-dasharray="8,5"/>
+<rect x="1265" y="80" width="100" height="28" fill="#6B737C"/>
+<text x="1315" y="99" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Internet</text>
+
+<rect x="1280" y="510" width="190" height="170" rx="5" fill="#FFFFFF" stroke="#232F3E" stroke-width="2"/>
+<circle cx="1304" cy="536" r="13" fill="#232F3E"/>
+<path d="M1297,536 h14 M1304,529 v14" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1324" y="541" font-size="13.5" font-weight="bold" fill="#232F3E">OpenAI API</text>
+<g font-size="11.5" fill="#232F3E">
+  <text x="1294" y="570" font-family="Consolas, monospace" font-size="11">text-embedding-3-small</text>
+  <text x="1294" y="586" fill="#545B64">vetores das perguntas</text>
+  <text x="1294" y="602" fill="#545B64">e dos 647 documentos</text>
+  <text x="1294" y="626" font-family="Consolas, monospace" font-size="11">gpt-4o</text>
+  <text x="1294" y="642" fill="#545B64">respostas dos 2 agentes</text>
+  <text x="1294" y="666" fill="#545B64" font-size="11">chave no .env (fora do Git)</text>
+</g>
+
+<!-- busca → OpenAI (embeddings) -->
+<polyline points="470,510 470,500 1340,500 1340,507" fill="none" stroke="#017E6B" stroke-width="2.2" stroke-dasharray="7,4" marker-end="url(#aTeal)"/>
+<text x="1280" y="494" font-size="10.5" fill="#017E6B">embeddings</text>
+<!-- agentes → OpenAI (gpt-4o) -->
+<polyline points="900,680 900,692 1420,692 1420,683" fill="none" stroke="#6B3FD1" stroke-width="2.2" stroke-dasharray="7,4" marker-end="url(#aPurple)"/>
+<line x1="1102" y1="680" x2="1102" y2="692" stroke="#6B3FD1" stroke-width="2.2"/>
+<text x="1430" y="705" font-size="10.5" fill="#6B3FD1" text-anchor="middle">gpt-4o</text>
+
+<!-- dados → modo 1 (indexação) -->
+<polyline points="285,463 315,463 315,370 342,370" fill="none" stroke="#5B7A0F" stroke-width="2.2" marker-end="url(#aGreen)"/>
+
+<!-- modos → agente (a pergunta entra) -->
+<line x1="525" y1="420" x2="525" y2="447" stroke="#232F3E" stroke-width="2.5" marker-end="url(#aDark)"/>
+<line x1="1122" y1="420" x2="1122" y2="447" stroke="#232F3E" stroke-width="2.5" marker-end="url(#aDark)"/>
+
+<!-- ===================== números dos fluxos ===================== -->
+<g font-size="13" font-weight="bold" text-anchor="middle" fill="#FFFFFF">
+  <circle cx="545" cy="434" r="11" fill="#232F3E"/><text x="545" y="439">1</text>
+  <circle cx="1142" cy="434" r="11" fill="#232F3E"/><text x="1142" y="439">1</text>
+  <circle cx="900" cy="500" r="11" fill="#017E6B"/><text x="900" y="505">2</text>
+  <circle cx="605" cy="610" r="11" fill="#017E6B"/><text x="605" y="615">3</text>
+  <circle cx="965" cy="610" r="11" fill="#C25E00"/><text x="965" y="615">4</text>
+  <circle cx="1250" cy="692" r="11" fill="#6B3FD1"/><text x="1250" y="697">4</text>
+  <circle cx="372" cy="727" r="11" fill="#6B3FD1"/><text x="372" y="732">5</text>
+  <circle cx="185" cy="246" r="11" fill="#5B7A0F"/><text x="185" y="251">A</text>
+  <circle cx="315" cy="410" r="11" fill="#5B7A0F"/><text x="315" y="415">B</text>
+  <circle cx="1010" cy="380" r="11" fill="#017E6B"/><text x="1010" y="385">C</text>
+  <circle cx="1060" cy="169" r="11" fill="#1D63ED"/><text x="1060" y="174">D</text>
+</g>
+
+<!-- ===================== legenda ===================== -->
+<text x="30" y="848" font-size="13.5" font-weight="bold" fill="#232F3E">Fluxo de uma pergunta</text>
+<text x="760" y="848" font-size="13.5" font-weight="bold" fill="#232F3E">Preparação (uma vez)</text>
+<g font-size="12.5" fill="#232F3E">
+  <g font-weight="bold" text-anchor="middle" fill="#FFFFFF" font-size="13">
+    <circle cx="42" cy="872" r="11" fill="#232F3E"/><text x="42" y="877">1</text>
+    <circle cx="42" cy="900" r="11" fill="#017E6B"/><text x="42" y="905">2</text>
+    <circle cx="42" cy="928" r="11" fill="#017E6B"/><text x="42" y="933">3</text>
+    <circle cx="42" cy="956" r="11" fill="#C25E00"/><text x="42" y="961">4</text>
+    <circle cx="42" cy="984" r="11" fill="#6B3FD1"/><text x="42" y="989">5</text>
+    <circle cx="772" cy="872" r="11" fill="#5B7A0F"/><text x="772" y="877">A</text>
+    <circle cx="772" cy="900" r="11" fill="#5B7A0F"/><text x="772" y="905">B</text>
+    <circle cx="772" cy="928" r="11" fill="#017E6B"/><text x="772" y="933">C</text>
+    <circle cx="772" cy="956" r="11" fill="#1D63ED"/><text x="772" y="961">D</text>
+  </g>
+  <text x="62" y="877">A pergunta entra: terminal (02), tela local (03), tela no Docker (interface) ou direto na api.</text>
+  <text x="62" y="905">A busca transforma a pergunta em vetor com o text-embedding-3-small da OpenAI.</text>
+  <text x="62" y="933">O LanceDB devolve os 5 documentos mais parecidos; os com similaridade &lt; 0,45 são descartados.</text>
+  <text x="62" y="961">O gpt-4o responde só com esses documentos; as contas vão para o Agente Matematico.</text>
+  <text x="62" y="989">A resposta volta com o id do documento; sem documento, o agente diz “Não encontrei”.</text>
+  <text x="792" y="877">O notebook 01 limpa os 5 CSVs (Bronze → Silver → Gold) e gera o knowledge.jsonl.</text>
+  <text x="792" y="905">No Modo 1, o 02_agente_rag.py indexa o knowledge.jsonl em Agente/rag/lancedb.</text>
+  <text x="792" y="933">No Modo 2, a api indexa a cópia da Gold no volume banco_vetorial na 1ª subida.</text>
+  <text x="792" y="961">docker compose sobe api + interface; a chave entra pelo .env, fora da imagem.</text>
+  <text x="760" y="1000" font-size="11.5" fill="#545B64">Obs.: o deploy na AWS (EC2 + Caddy com HTTPS) usa os mesmos containers do Modo 2:</text>
+  <text x="760" y="1016" font-size="11.5" fill="#545B64">ver AWS/LEIAME.txt.</text>
+</g>
+</svg>
