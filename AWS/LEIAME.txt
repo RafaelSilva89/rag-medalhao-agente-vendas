@@ -20,6 +20,7 @@ https://agente.seudominio.com.br
 # docker-compose.aws.yml  -> sobe os 3 containers na EC2: caddy, interface (Streamlit) e api (FastAPI).
 #                            Usa as mesmas imagens da pasta ../Deploy (deploy local).
 # Caddyfile               -> configuração do Caddy: atende agente.seudominio.com.br e repassa para a tela.
+# guia-aws.html           -> guia passo a passo do deploy (abra no navegador).
 # LEIAME.txt              -> este arquivo.
 # Diagrama da arquitetura: ../notebooks/imagens/arquitetura_aws.svg
 
@@ -78,7 +79,7 @@ https://agente.seudominio.com.br
 #   - reverse_proxy interface:8501: para onde mandar quem chega (o container da tela Streamlit).
 
 # ---------------------------------------------------------------------
-# Como foi feito o deploy (resumo)
+# Como foi feito o deploy (resumo do guia-aws.html)
 # ---------------------------------------------------------------------
 # Fase 1: alerta de orçamento na AWS + chave da OpenAI só para o deploy, com limite de gasto
 # Fase 2: bucket S3 privado + envio do código empacotado (sem .env e sem o banco vetorial)

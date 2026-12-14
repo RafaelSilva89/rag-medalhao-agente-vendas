@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Guia passo a passo para publicar o Agente de Vendas (RAG) na AWS: uma EC2 t3.micro com Docker Compose, Caddy com HTTPS automático no seu domínio, acesso pela SSM e chave da OpenAI protegida.">
+<meta name="color-scheme" content="light dark">
+<title>Agente de Vendas na AWS</title>
+<script>
+  /* Aplica o tema salvo antes da primeira pintura, para nao piscar branco no escuro. */
+  (function () {
+    try {
+      var t = localStorage.getItem("agente-vendas-aws-tema");
+      if (t === "dark" || t === "light") {
+        document.documentElement.setAttribute("data-theme", t);
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+
+<style>
+  :root {
+    --bg:        #E9EDEF;
+    --surface:   #FFFFFF;
+    --surface-2: #F3F6F7;
+    --ink:       #0E1619;
+    --ink-2:     #44555C;
+    --ink-3:     #6F8188;
+    --line:      #D3DBDE;
+    --line-2:    #E4EAEC;
+    --accent:    #0A6A72;
+    --accent-2:  #08535A;
+    --accent-soft:#DBECED;
+    --warn:      #A05712;
+    --warn-soft: #FAEDDC;
+    --ok:        #1E6F45;
+    --ok-soft:   #DEF0E6;
+    --stop:      #A13327;
+    --stop-soft: #FAE3E0;
+    --term-bg:   #0D1619;
+    --term-line: #1E2E34;
+    --term-ink:  #D6E3E7;
+    --term-dim:  #7C949B;
+    --shadow:    0 1px 2px rgba(14,22,25,.05), 0 8px 24px -16px rgba(14,22,25,.28);
+    --radius: 10px;
+    --maxw: 1180px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #0B1214;
+      --surface:   #121B1E;
+      --surface-2: #162126;
+      --ink:       #E7EFF1;
+      --ink-2:     #A8BBC1;
+      --ink-3:     #7C9199;
+      --line:      #24343A;
+      --line-2:    #1C282D;
+      --accent:    #5AC6CE;
+      --accent-2:  #8BDBE1;
+      --accent-soft:#10333A;
+      --warn:      #E2A75E;
+      --warn-soft: #2C2216;
+      --ok:        #6FCB95;
+      --ok-soft:   #13291D;
+      --stop:      #EA8B7D;
+      --stop-soft: #2E1A17;
+      --term-bg:   #08100F;
+      --term-line: #1B2A2F;
+      --shadow:    0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.8);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg:        #0B1214;
+    --surface:   #121B1E;
+    --surface-2: #162126;
+    --ink:       #E7EFF1;
+    --ink-2:     #A8BBC1;
+    --ink-3:     #7C9199;
+    --line:      #24343A;
+    --line-2:    #1C282D;
+    --accent:    #5AC6CE;
+    --accent-2:  #8BDBE1;
+    --accent-soft:#10333A;
+    --warn:      #E2A75E;
+    --warn-soft: #2C2216;
+    --ok:        #6FCB95;
+    --ok-soft:   #13291D;
+    --stop:      #EA8B7D;
+    --stop-soft: #2E1A17;
+    --term-bg:   #08100F;
+    --term-line: #1B2A2F;
+    --shadow:    0 1px 2px rgba(0,0,0,.4), 0 10px 28px -18px rgba(0,0,0,.8);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    text-wrap: balance;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+
+  code, kbd, pre, .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px;
+  }
+
+  /* ---------- barra superior ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-in {
+    max-width: var(--maxw); margin: 0 auto; padding: 10px 24px;
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  }
+  .topbar-id { display: flex; align-items: baseline; gap: 10px; margin-right: auto; }
+  .topbar-id strong { font-family: "Archivo", sans-serif; font-size: 15px; font-weight: 700; }
+  .topbar-id span { font-size: 12px; color: var(--ink-3); font-family: "IBM Plex Mono", monospace; }
+
+  .prog { display: flex; align-items: center; gap: 10px; }
+  .prog-track { width: 190px; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+  .prog-fill { height: 100%; width: 0%; background: var(--accent); transition: width .25s ease; }
+  .prog-num {
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 500;
+    color: var(--ink-2); font-variant-numeric: tabular-nums; min-width: 78px;
+  }
+  .btn-ghost {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .04em;
+    text-transform: uppercase; color: var(--ink-3); background: none;
+    border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; cursor: pointer;
+  }
+  .btn-ghost:hover { color: var(--ink); border-color: var(--ink-3); }
+
+  /* ---------- estrutura ---------- */
+  .shell { max-width: var(--maxw); margin: 0 auto; padding: 0 24px 96px; display: grid; gap: 40px; grid-template-columns: 218px minmax(0,1fr); }
+  @media (max-width: 940px) { .shell { grid-template-columns: 1fr; gap: 0; } }
+
+  nav.toc { position: sticky; top: 72px; align-self: start; padding: 32px 0; max-height: calc(100vh - 90px); overflow-y: auto; }
+  @media (max-width: 940px) { nav.toc { display: none; } }
+  .toc-label { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; }
+  .toc a {
+    display: flex; gap: 9px; align-items: baseline; padding: 5px 0;
+    color: var(--ink-2); text-decoration: none; font-size: 13.5px; line-height: 1.35;
+    border-left: 2px solid transparent; padding-left: 10px; margin-left: -12px;
+  }
+  .toc a b { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-3); font-weight: 500; }
+  .toc a:hover { color: var(--ink); }
+  .toc a.on { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+  .toc a.on b { color: var(--accent); }
+  .toc a.done b::after { content: "✓"; margin-left: 4px; color: var(--ok); }
+
+  main { padding: 32px 0 0; min-width: 0; }
+
+  /* ---------- abertura ---------- */
+  .hero { padding: 26px 0 34px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 14px;
+  }
+  h1 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.08; font-weight: 700; }
+  .lede { font-size: 17px; color: var(--ink-2); max-width: 64ch; margin-top: 16px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .fact {
+    font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--ink-2);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px;
+  }
+  .fact b { color: var(--ink-3); font-weight: 500; }
+
+  /* ---------- fases ---------- */
+  .phase { margin: 0 0 60px; scroll-margin-top: 76px; }
+  .phase-head { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 18px; }
+  .phase-n {
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft); border-radius: 6px;
+    padding: 6px 9px; line-height: 1; margin-top: 5px; white-space: nowrap;
+  }
+  .phase-head h2 { font-size: clamp(21px, 2.6vw, 27px); font-weight: 600; }
+  .phase-head p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; max-width: 68ch; }
+  .phase-count {
+    margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 11px;
+    color: var(--ink-3); white-space: nowrap; padding-top: 9px; font-variant-numeric: tabular-nums;
+  }
+  .phase-count.full { color: var(--ok); }
+
+  /* ---------- passo ---------- */
+  .step {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px 22px; margin-bottom: 14px; box-shadow: var(--shadow); scroll-margin-top: 76px;
+  }
+  .step-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+  .step-id {
+    font-family: "IBM Plex Mono", monospace; font-size: 12px; font-weight: 600;
+    color: var(--ink-3); font-variant-numeric: tabular-nums;
+    text-decoration: none; transition: color .12s;
+  }
+  a.step-id:hover, a.step-id:focus-visible { color: var(--accent); }
+  .step h3 { font-size: 17px; font-weight: 600; }
+  .where {
+    font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .07em;
+    text-transform: uppercase; padding: 3px 7px; border-radius: 4px; margin-left: auto; white-space: nowrap;
+  }
+  .w-wsl { background: var(--accent-soft); color: var(--accent); }
+  .w-console { background: var(--warn-soft); color: var(--warn); }
+  .w-web { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line); }
+  .w-ssm { background: var(--ok-soft); color: var(--ok); }
+  .w-kiro { background: var(--stop-soft); color: var(--stop); }
+  .why { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; font-size: 14.5px; color: var(--ink-2); max-width: 78ch; }
+  .why > b { color: var(--accent); font-family: "Archivo", sans-serif; margin-right: 6px; }
+  .stage { margin: 8px 0 36px; padding: 18px 22px; border-radius: var(--radius); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); scroll-margin-top: 76px; }
+  .stage > span { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .stage > b { display: block; font-family: "Archivo", sans-serif; font-size: clamp(20px, 2.4vw, 25px); margin-top: 4px; }
+  .stage > p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; max-width: 72ch; }
+  .arch { margin: -20px 0 36px; }
+  .arch-cap { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding: 14px 20px 0; }
+  .arch pre { padding-top: 10px; }
+  .arch .d-done { color: var(--ok); }
+  .arch .d-now { color: var(--warn); font-weight: 600; }
+  .arch pre.arch-ch { border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.55; }
+  .arch .d-todo { color: var(--ink-3); opacity: .5; }
+  .arch-leg { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0 20px 14px; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; }
+  .recap { margin: 34px 0 0; padding: 18px 0 0; border-top: 2px solid var(--accent); }
+  .recap-head { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .recap, .recap .arch { min-width: 0; max-width: 100%; }
+  .recap .arch { margin: 10px 0 0; }
+  .recap .arch pre { font-size: 11.5px; line-height: 1.45; }
+  .arch .d-next { color: var(--accent); font-weight: 600; background: var(--accent-soft); text-decoration: underline dashed; text-underline-offset: 3px; }
+  .arch-leg .d-next { text-decoration: none; padding: 0 4px; }
+  .recap-txt { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 14px 0 0; font-size: 14.5px; max-width: 86ch; }
+  .recap-txt dt { font-family: "Archivo", sans-serif; font-weight: 600; color: var(--ink); }
+  .recap-txt dd { margin: 0; color: var(--ink-2); }
+  .recap-passos, .recap-termos { margin: 0; padding-left: 1.35em; }
+  .recap-passos li + li, .recap-termos li + li { margin-top: 4px; }
+  .recap-passos li::marker { color: var(--ink-3); font-weight: 600; }
+  .recap-termos b { color: var(--ink); font-weight: 600; }
+  .recap-next { margin: 12px 0 0; font-size: 14.5px; }
+  .recap-next b { font-family: "Archivo", sans-serif; color: var(--accent); margin-right: 6px; }
+  @media (max-width: 640px) { .recap-txt { grid-template-columns: 1fr; gap: 2px; } .recap-txt dd { margin-bottom: 8px; } .recap-passos, .recap-termos { padding-left: 1.15em; } }
+  .arch-leg .d-now { padding: 0 4px; }  .toc-group { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 16px 0 4px; }
+  /* ---------- mapa de arquitetura (SVG) ---------- */
+  .arch-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .arch-svg { position: relative; margin: 12px 20px 14px; background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .arch-svg svg { display: block; width: 100%; height: auto; }
+  .arch-svg [data-k] { transition: opacity .2s; }
+  .arch-svg .d-todo { opacity: .16; }
+  .arch-svg text.d-todo tspan.d-todo { fill-opacity: 1; }
+  .arch-svg tspan.d-todo { fill-opacity: .35; }
+  .arch-svg .d-next { filter: url(#arch-next); }
+  .arch-svg .d-now { filter: url(#arch-now); }
+  .arch-svg .d-now, .arch-svg .d-next { text-decoration: none; background: none; }
+  .arch-svg text.d-now:not([fill="#fff"]), .arch-svg tspan.d-now { fill: #B45309; font-weight: bold; }
+  .arch-svg text.d-next:not([fill="#fff"]), .arch-svg tspan.d-next { fill: #0A6A72; font-weight: bold; }
+  .arch-svg rect.d-now[fill="none"], .arch-svg rect.d-now[fill="#fff"] { stroke: #FF8A00; stroke-width: 4; }
+  .arch-svg rect.d-next[fill="none"], .arch-svg rect.d-next[fill="#fff"] { stroke: #0A8A94; stroke-width: 3; stroke-dasharray: 8 5; }
+  .arch-svg rect.d-now[data-k="vpc"], .arch-svg rect.d-now[data-k="dbsubnet"] { stroke-width: 2; }
+  .arch-svg rect.d-next[data-k="vpc"], .arch-svg rect.d-next[data-k="dbsubnet"] { stroke-width: 2; }
+  .arch-svg text.d-done:not([fill="#fff"]), .arch-svg tspan.d-done { fill: #1A6340; }
+  .arch-svg rect.d-done[data-k="tools"], .arch-svg rect.d-done[data-k="cluster"][fill="none"], .arch-svg rect.d-done[data-k="cluster"][fill="#fff"] { stroke: #2E9E5B; stroke-width: 2.5; }
+  .arch-svg rect.d-done[data-k="service"][fill="#FDF3EA"] { fill: #fff; stroke: #2E9E5B; stroke-width: 1.5; }
+  .arch-svg .arch-hl { pointer-events: none; }
+  .arch-zoom { position: absolute; top: 8px; right: 8px; font: 500 11px "IBM Plex Mono", monospace; letter-spacing: .04em; color: #0E1619; background: rgba(255,255,255,.92); border: 1px solid #C9D3D6; border-radius: 6px; padding: 4px 9px; cursor: zoom-in; }
+  .arch-zoom:hover, .arch-zoom:focus-visible { border-color: #0A6A72; color: #0A6A72; }
+  .arch-leg .d-done { color: #155232; background: #DEF0E6; border-radius: 3px; padding: 0 4px; }
+  .arch-leg .d-done::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Ccircle r='11' fill='%2323864C'/%3E%3Cpath d='M-5,0.5 L-1.5,4 L5,-3.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain; }
+  .arch-leg .d-now { color: #B45309; background: #FFE7C7; border-radius: 3px; }
+  .arch-leg .d-next { color: #0A6A72; background: #DBECED; border-radius: 3px; }
+  :root[data-theme="dark"] .arch-leg .d-done { color: #6FCB95; background: #13291D; }
+  :root[data-theme="dark"] .arch-leg .d-now { color: #F4B266; background: #3A2812; }
+  :root[data-theme="dark"] .arch-leg .d-next { color: #8BDBE1; background: #10333A; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .arch-leg .d-done { color: #6FCB95; background: #13291D; }
+    :root:not([data-theme="light"]) .arch-leg .d-now { color: #F4B266; background: #3A2812; }
+    :root:not([data-theme="light"]) .arch-leg .d-next { color: #8BDBE1; background: #10333A; }
+  }
+  .arch-dlg { width: min(96vw, 1800px); max-height: 94vh; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .arch-dlg::backdrop { background: rgba(8,16,18,.72); }
+  .arch-dlg .arch-dlg-bar { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px; background: #F3F6F7; border-bottom: 1px solid #D3DBDE; font: 500 12px "IBM Plex Mono", monospace; color: #44555C; z-index: 1; }
+  .arch-dlg button { font: inherit; border: 1px solid #C9D3D6; background: #fff; border-radius: 6px; padding: 4px 10px; cursor: pointer; color: #0E1619; }
+  .arch-dlg .arch-dlg-body { overflow: auto; }
+  .arch-dlg .arch-dlg-body svg { display: block; width: 1728px; max-width: none; height: auto; }
+  @media (max-width: 640px) { .arch-svg { margin: 10px 12px 12px; } .arch-zoom { top: auto; bottom: 6px; right: 6px; font-size: 10px; padding: 2px 6px; } }
+  .arch-dlg .arch-leg { padding: 0; }
+  /* estado "removido" do mapa v3 (Preparatório · Desafio 2) */
+  .arch-svg .d-gone { opacity: .45; }
+  .arch-svg rect.d-gone { stroke: #A13327; stroke-dasharray: 6 4; }
+  .arch-svg text.d-gone:not([fill="#fff"]) { fill: #A13327; text-decoration: line-through; }
+  .arch-leg .d-gone { color: #A13327; text-decoration: line-through; padding: 0 4px; }
+  /* ---------- diagramas fixos (SVG feito a mao) ---------- */
+  .diag { margin: 16px 0 0; }
+  .diag-cap { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); padding: 0 0 8px; }
+  .diag-svg { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .diag-svg svg { display: block; width: 100%; height: auto; }
+  .diag-1 svg { min-width: 900px; }
+  .diag-2 svg { min-width: 720px; }
+  .step > p { color: var(--ink-2); font-size: 14.5px; margin: 8px 0 0; max-width: 72ch; }
+
+  /* ---------- comandos ---------- */
+  .cmd { position: relative; margin: 14px 0 0; }
+  .cmd-label, .out-label {
+    font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; display: block;
+  }
+  pre {
+    margin: 0; padding: 14px 16px; border-radius: 8px; overflow-x: auto;
+    font-size: 13px; line-height: 1.62; tab-size: 2;
+  }
+  .cmd pre { background: var(--term-bg); color: var(--term-ink); border: 1px solid var(--term-line); }
+  .cmd pre .p { color: #6FCB95; user-select: none; }
+  .cmd pre .c { color: var(--term-dim); }
+  .copy {
+    position: absolute; top: 22px; right: 8px; font-family: "IBM Plex Mono", monospace;
+    font-size: 10px; letter-spacing: .06em; text-transform: uppercase;
+    background: rgba(255,255,255,.07); color: #9FB6BC; border: 1px solid rgba(255,255,255,.13);
+    border-radius: 5px; padding: 4px 8px; cursor: pointer; opacity: 0; transition: opacity .15s;
+  }
+  .cmd:hover .copy, .copy:focus-visible { opacity: 1; }
+  .copy.ok { color: #6FCB95; border-color: #6FCB95; opacity: 1; }
+  .out { margin-top: 14px; }
+  .out pre {
+    background: var(--surface-2); color: var(--ink-2);
+    border: 1px solid var(--line-2); border-left: 3px solid var(--ink-3);
+  }
+  .out.good pre { border-left-color: var(--ok); }
+  .out.bad pre { border-left-color: var(--stop); }
+  .out.clicks pre { border-left-color: var(--warn); color: var(--ink); }
+  p code, li code, td code {
+    background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 4px;
+    padding: 1px 5px; font-size: .875em; color: var(--ink);
+  }
+
+  /* ---------- instrucoes de interface: Console da AWS, Docker Desktop, GitHub, navegador ---------- */
+  .console { margin: 14px 0 0; border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 8px; background: var(--surface); overflow: hidden; }
+  .console.c-web { border-left-color: var(--ink-2); }
+  .console-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0; padding: 8px 14px; background: var(--warn-soft); color: var(--ink); font-size: 13px; border-bottom: 1px solid var(--line-2); }
+  .console.c-web .console-head { background: var(--surface-2); }
+  .console-head b { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .console-head > * + *::before { content: "·"; margin: 0 9px; font-weight: 400; }
+  .console-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; padding: 12px 14px 2px; font-size: 14px; color: var(--ink); }
+  .console-path > i { font-style: normal; margin: 0 7px; color: var(--ink-2); }
+  .console-lbl, .console-n { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  .console-lbl { margin-right: 10px; }
+  .ui { font-weight: 600; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; overflow-wrap: anywhere; }
+  .ui-btn { display: inline-block; font-family: "IBM Plex Sans", sans-serif; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--ink); background: var(--surface); border: 1px solid var(--ink-2); border-bottom-width: 2px; border-radius: 6px; padding: 0 10px; white-space: nowrap; }
+  .console-tela { padding: 12px 14px 14px; }
+  .console-path + .console-tela, .console-tela + .console-tela { border-top: 1px dashed var(--line); }
+  .console-path + .console-tela { margin-top: 10px; }
+  .console-tela > h4 { font-family: "IBM Plex Sans", sans-serif; font-size: 14.5px; font-weight: 600; letter-spacing: 0; color: var(--ink); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+  .console-tela > p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
+  .acao { font-weight: 600; color: var(--ink); }
+  table.console-campos { min-width: 0; width: 100%; margin-top: 8px; font-size: 14px; border: 1px solid var(--line-2); border-radius: 6px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+  .console-campos th { color: var(--ink-2); padding: 7px 10px; border-bottom: 1px solid var(--line-2); }
+  .console-campos td { padding: 8px 10px; color: var(--ink-2); }
+  .console-campos td:first-child { min-width: 0; width: 38%; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .console-campos td:nth-child(2) { width: 31%; color: var(--ink); }
+  .console-campos td.pt { font-weight: 400; font-style: italic; color: var(--ink-2); }
+  .console-campos td code { overflow-wrap: anywhere; }
+  .console-campos .opc { font-weight: 400; font-style: italic; color: var(--ink-2); }
+  p.console-fim { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 10px 0 0; padding: 7px 10px; background: var(--surface-2); border-radius: 6px; font-size: 14px; color: var(--ink); }
+  p.console-fim::before { content: "→"; font-weight: 600; color: var(--ink); }
+  @media (max-width: 640px) {
+    .console-head, .console-path, .console-tela { padding-left: 12px; padding-right: 12px; }
+    table.console-campos, .console-campos tbody, .console-campos tr, .console-campos td { display: block; width: auto !important; }
+    table.console-campos { border: 0; }
+    .console-campos thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .console-campos tr { border: 1px solid var(--line-2); border-radius: 6px; padding: 6px 10px 8px; margin-top: 8px; background: var(--surface); }
+    .console-campos td, .console-campos tbody tr:last-child td { border: 0; padding: 3px 0 0; }
+    .console-campos td:empty { display: none; }
+    .console-campos td::before { display: block; font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 500; font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+    .console-campos td:nth-child(1) { padding-top: 0; }
+    .console-campos td:nth-child(1)::before { content: none; }
+    .console-campos td:nth-child(2)::before { content: "O que fazer"; }
+    .console-campos td:nth-child(3)::before { content: "Para quê"; }
+  }
+  .mapa-h { font-size: 17px; font-weight: 600; margin: 30px 0 0; scroll-margin-top: 76px; }
+  .mapa-h + p, .mapa-h + ul { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; max-width: 78ch; }
+  .mapa-lista { padding-left: 1.2em; }
+  .mapa-lista li + li { margin-top: 4px; }
+
+  /* ---------- checklist ---------- */
+  .check { margin: 16px 0 0; padding: 14px 16px; background: var(--surface-2); border-radius: 8px; border: 1px solid var(--line-2); }
+  .check-label { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+  .check ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .check li label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  .check input[type=checkbox] {
+    appearance: none; -webkit-appearance: none; flex: 0 0 auto;
+    width: 17px; height: 17px; margin: 3px 0 0; border: 1.5px solid var(--ink-3);
+    border-radius: 4px; background: var(--surface); cursor: pointer; position: relative; transition: .12s;
+  }
+  .check input[type=checkbox]:hover { border-color: var(--accent); }
+  .check input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
+  .check input[type=checkbox]:checked::after {
+    content: ""; position: absolute; left: 5px; top: 1.5px; width: 4px; height: 9px;
+    border: solid var(--surface); border-width: 0 2px 2px 0; transform: rotate(43deg);
+  }
+  .check label span { font-size: 14.5px; color: var(--ink-2); line-height: 1.45; }
+  .check input:checked + span { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line); }
+
+  /* ---------- avisos ---------- */
+  .note { border-radius: 8px; padding: 13px 16px; margin: 14px 0 0; font-size: 14.5px; border: 1px solid; }
+  .note > b { display: block; font-family: "Archivo", sans-serif; font-size: 13px; letter-spacing: .01em; margin-bottom: 3px; }
+  .note p { margin: 0; }
+  .note p + p { margin-top: 7px; }
+  .note ul, .note ol { margin: 6px 0 7px; padding-left: 20px; }
+  .note li + li { margin-top: 3px; }
+  .note pre { margin: 8px 0; background: var(--term-bg); color: var(--term-ink); border: 1px solid var(--term-line); }
+  .n-warn { background: var(--warn-soft); border-color: color-mix(in srgb, var(--warn) 35%, transparent); color: var(--ink); }
+  .n-warn > b { color: var(--warn); }
+  .n-tip  { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 32%, transparent); color: var(--ink); }
+  .n-tip > b { color: var(--accent); }
+  .n-key  { background: var(--stop-soft); border-color: color-mix(in srgb, var(--stop) 32%, transparent); color: var(--ink); }
+  .n-key > b { color: var(--stop); }
+
+  details.fallback { margin-top: 14px; border: 1px dashed var(--line); border-radius: 8px; padding: 0 14px; background: var(--surface-2); }
+  details.fallback summary { cursor: pointer; padding: 11px 0; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+  details.fallback[open] summary { border-bottom: 1px solid var(--line-2); margin-bottom: 12px; }
+  details.fallback > *:last-child { margin-bottom: 14px; }
+
+  /* ---------- tabelas ---------- */
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin-top: 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 520px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+  th {
+    font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--ink-3); font-weight: 500; background: var(--surface-2);
+  }
+  td:first-child { min-width: 150px; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .ascii { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 16px; }
+  .ascii pre { background: none; color: var(--ink-2); font-size: 12px; line-height: 1.5; padding: 20px; }
+
+  footer { max-width: var(--maxw); margin: 0 auto; padding: 28px 24px 60px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; }
+  footer p { margin: 0 0 6px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @media (max-width: 620px) {
+    .shell, .topbar-in, footer { padding-left: 16px; padding-right: 16px; }
+    .step { padding: 16px; }
+    .where { margin-left: 0; }
+    .prog-track { width: 110px; }
+    td:first-child { white-space: normal; }
+  }
+  /* ---------- impressao ---------- */
+  @media print {
+    :root, :root[data-theme="dark"], :root[data-theme="light"] {
+      --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F5F7F8;
+      --ink: #000000; --ink-2: #263338; --ink-3: #55666C;
+      --line: #B9C4C8; --line-2: #DDE4E6;
+      --accent: #0A6A72; --accent-2: #08535A; --accent-soft: #EDF4F5;
+      --warn: #7A430E; --warn-soft: #FBF3E9; --ok: #165634; --ok-soft: #EDF6F1;
+      --stop: #7D2820; --stop-soft: #FBEEEC;
+      --term-bg: #F2F5F6; --term-line: #C8D2D5; --term-ink: #0E1619; --term-dim: #55666C;
+      --shadow: none;
+    }
+    .topbar, nav.toc, .copy, #tema, #reset { display: none !important; }
+    .shell { display: block; max-width: none; padding: 0; }
+    body { background: #fff; }
+    .step, .cmd, .out, .console, .note, .check, .ascii, .tablewrap, details {
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    h2, h3, .step-top, .phase-head { break-after: avoid; page-break-after: avoid; }
+    .phase { margin-bottom: 24px; }
+    .step { box-shadow: none; border-color: #B9C4C8; }
+    pre { white-space: pre-wrap; word-wrap: break-word; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="topbar-id">
+      <strong>Agente de Vendas · Deploy na AWS</strong>
+      <span>EC2 + Docker + HTTPS · us-east-1</span>
+    </div>
+    <div class="prog">
+      <span class="prog-num" id="progNum">0 / 0</span>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </div>
+    <button class="btn-ghost" id="tema" type="button">Tema: claro</button>
+    <button class="btn-ghost" id="reset" type="button">Limpar progresso</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="toc" id="toc" aria-label="Fases do deploy">
+    <div class="toc-label">Roteiro</div>
+  </nav>
+
+  <main>
+
+    <header class="hero">
+      <div class="eyebrow">Agente de Vendas · Guia de deploy do agente RAG na AWS</div>
+      <h1>O Agente de Vendas numa EC2, com Docker e o seu domínio em HTTPS</h1>
+      <p class="lede">
+        O mesmo <code>docker compose</code> que roda no seu PC passa a rodar numa máquina da AWS. Na frente dele, um
+        container <b>Caddy</b> recebe o <code>https://agente.seudominio.com.br</code>, cuida do certificado e repassa para a tela Streamlit.
+        O <b>Console da AWS</b> cria a infraestrutura; o <b>WSL</b> empacota e envia o código; a <b>sessão SSM</b> roda os comandos dentro da EC2.
+        Cada passo traz: o que fazer, por quê, a resposta esperada e um checklist.
+      </p>
+      <div class="facts">
+        <span class="fact"><b>região</b> us-east-1</span>
+        <span class="fact"><b>EC2</b> agente-vendas · t3.micro · Amazon Linux 2023</span>
+        <span class="fact"><b>SG</b> agente-vendas-web (80 e 443)</span>
+        <span class="fact"><b>role</b> agente-vendas-ec2-role</span>
+        <span class="fact"><b>S3</b> agente-vendas-deploy-seunome</span>
+        <span class="fact"><b>endereço</b> https://agente.seudominio.com.br</span>
+      </div>
+    </header>
+
+    <!-- ================================================================ VISÃO GERAL -->
+    <section class="phase" id="p-mapa" data-group="Visão geral" data-title="Arquitetura e custos">
+      <div class="phase-head">
+        <span class="phase-n">MAPA</span>
+        <div>
+          <h2>Uma máquina, quatro portas fechadas e duas abertas</h2>
+          <p>Por que este desenho é o mais simples e seguro para este projeto, e quanto ele custa.</p>
+        </div>
+      </div>
+
+      <figure class="diag">
+        <figcaption class="diag-cap">Do navegador ao agente: só o Caddy fala com a internet</figcaption>
+        <div class="diag-svg diag-1">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" role="img" aria-label="O navegador acessa https://agente.seudominio.com.br. O DNS (hosted zone do Route 53) aponta para o Elastic IP da EC2. O Security Group agente-vendas-web libera só as portas 80 e 443. Dentro da EC2, o Docker Compose roda o Caddy, que repassa para a interface Streamlit na porta 8501, que chama a API FastAPI na porta 8000. A API usa o banco vetorial LanceDB num volume e chama a OpenAI.">
+            <defs>
+              <marker id="seta" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#44555C"/></marker>
+            </defs>
+            <rect x="0" y="0" width="980" height="330" fill="#ffffff"/>
+            <!-- navegador -->
+            <rect x="16" y="120" width="130" height="64" rx="8" fill="#F3F6F7" stroke="#6F8188"/>
+            <text x="81" y="147" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#0E1619">Navegador</text>
+            <text x="81" y="166" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#44555C">qualquer pessoa</text>
+            <!-- DNS -->
+            <rect x="182" y="40" width="150" height="56" rx="8" fill="#FAEDDC" stroke="#A05712"/>
+            <text x="257" y="63" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0E1619">DNS</text>
+            <text x="257" y="81" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#44555C">Route 53 · hosted zone</text>
+            <line x1="120" y1="120" x2="190" y2="96" stroke="#44555C" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#seta)"/>
+            <text x="98" y="104" font-family="Arial, sans-serif" font-size="10.5" fill="#44555C">1. qual é o IP?</text>
+            <!-- AWS -->
+            <rect x="186" y="110" width="780" height="206" rx="10" fill="none" stroke="#232F3E" stroke-width="1.5"/>
+            <text x="200" y="130" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#232F3E">AWS · us-east-1 · VPC padrão</text>
+            <!-- SG -->
+            <rect x="290" y="140" width="660" height="164" rx="8" fill="none" stroke="#A13327" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="302" y="158" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#A13327">SG agente-vendas-web: entra só 80 e 443</text>
+            <!-- EIP -->
+            <rect x="200" y="196" width="76" height="40" rx="6" fill="#DBECED" stroke="#0A6A72"/>
+            <text x="238" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0E1619">Elastic IP</text>
+            <text x="238" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#44555C">IP fixo</text>
+            <line x1="146" y1="160" x2="198" y2="208" stroke="#44555C" stroke-width="1.5" marker-end="url(#seta)"/>
+            <text x="120" y="222" font-family="Arial, sans-serif" font-size="10.5" fill="#44555C">2. HTTPS</text>
+            <!-- EC2 -->
+            <rect x="302" y="168" width="636" height="124" rx="8" fill="#FDF3EA" stroke="#B04F00"/>
+            <text x="314" y="186" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#B04F00">EC2 agente-vendas · Docker Compose</text>
+            <!-- Caddy -->
+            <rect x="316" y="198" width="140" height="78" rx="6" fill="#ffffff" stroke="#1E6F45" stroke-width="2"/>
+            <text x="386" y="224" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0E1619">caddy</text>
+            <text x="386" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#44555C">portas 80 e 443</text>
+            <text x="386" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#44555C">certificado grátis</text>
+            <line x1="276" y1="216" x2="314" y2="230" stroke="#44555C" stroke-width="1.5" marker-end="url(#seta)"/>
+            <!-- interface -->
+            <rect x="490" y="198" width="140" height="78" rx="6" fill="#ffffff" stroke="#6F8188"/>
+            <text x="560" y="224" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0E1619">interface</text>
+            <text x="560" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#44555C">Streamlit · 8501</text>
+            <text x="560" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#44555C">só rede interna</text>
+            <line x1="456" y1="237" x2="488" y2="237" stroke="#44555C" stroke-width="1.5" marker-end="url(#seta)"/>
+            <!-- api -->
+            <rect x="664" y="198" width="140" height="78" rx="6" fill="#ffffff" stroke="#6F8188"/>
+            <text x="734" y="224" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0E1619">api</text>
+            <text x="734" y="242" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#44555C">FastAPI · 8000</text>
+            <text x="734" y="258" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#44555C">só rede interna</text>
+            <line x1="630" y1="237" x2="662" y2="237" stroke="#44555C" stroke-width="1.5" marker-end="url(#seta)"/>
+            <!-- volume -->
+            <rect x="828" y="198" width="98" height="78" rx="6" fill="#ffffff" stroke="#6F8188" stroke-dasharray="4 3"/>
+            <text x="877" y="228" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0E1619">LanceDB</text>
+            <text x="877" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#44555C">volume</text>
+            <line x1="804" y1="237" x2="826" y2="237" stroke="#44555C" stroke-width="1.5" marker-end="url(#seta)"/>
+            <!-- OpenAI -->
+            <rect x="700" y="30" width="150" height="56" rx="8" fill="#F3F6F7" stroke="#6F8188"/>
+            <text x="775" y="54" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#0E1619">OpenAI</text>
+            <text x="775" y="72" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#44555C">gpt-4o · embeddings</text>
+            <line x1="740" y1="198" x2="765" y2="88" stroke="#44555C" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#seta)"/>
+            <text x="760" y="140" font-family="Arial, sans-serif" font-size="10.5" fill="#44555C">saída livre</text>
+          </svg>
+        </div>
+      </figure>
+
+      <h3 class="mapa-h">Por que uma EC2 e não ECS, ALB ou App Runner</h3>
+      <ul class="mapa-lista">
+        <li><b>É o mesmo <code>docker compose</code> do seu PC.</b> Sem cluster, task definition, target group ou pipeline: menos peças para errar e para pagar.</li>
+        <li><b>Sem ALB.</b> O ALB cobra por hora mesmo parado. Aqui o HTTPS fica com o <b>Caddy</b>, um container que pede e renova sozinho um certificado gratuito do Let's Encrypt.</li>
+        <li><b>Sem ACM.</b> O certificado do ACM só pode ser usado em ALB, CloudFront e API Gateway, não dentro de uma EC2. Por isso o Caddy.</li>
+        <li><b>Sem ECR.</b> A imagem da API tem cerca de 2,3 GB e o ECR grátis guarda 500 MB. A imagem é montada na própria EC2, a partir do código enviado por S3.</li>
+        <li><b>t3.micro aguenta.</b> No PC, os dois containers usam cerca de 250 MB de RAM. A t3.micro tem 1 GB; o swap de 2 GB do passo 5.2 cobre o pico do <code>pip install</code> no build.</li>
+      </ul>
+
+      <h3 class="mapa-h">Segurança × IAM e rede</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Camada</th><th>O que fica aberto</th><th>Por quê</th></tr></thead>
+          <tbody>
+            <tr><td>SG <code>agente-vendas-web</code></td><td>Entrada só TCP 80 e 443, de <code>0.0.0.0/0</code>. <b>Sem porta 22.</b></td><td>80 é usada pelo Let's Encrypt para validar o domínio e para redirecionar para HTTPS; 443 é o site.</td></tr>
+            <tr><td>Containers</td><td><code>api</code> (8000) e <code>interface</code> (8501) não publicam porta: só <code>expose</code>.</td><td>A internet só fala com o Caddy. A API não fica exposta.</td></tr>
+            <tr><td>Acesso à máquina</td><td>Sessão SSM pelo Console, sem key pair.</td><td>Nenhuma porta de administração aberta; o acesso passa pelo IAM.</td></tr>
+            <tr><td>Role <code>agente-vendas-ec2-role</code></td><td><code>AmazonSSMManagedInstanceCore</code> + leitura só no bucket do deploy.</td><td>Privilégio mínimo: a EC2 não consegue mexer em mais nada da conta.</td></tr>
+            <tr><td>Chave da OpenAI</td><td>Fica só no <code>.env</code> dentro da EC2, com <code>chmod 600</code>.</td><td>Não vai para o S3, para a imagem nem para este guia.</td></tr>
+            <tr><td>Metadados da EC2</td><td>IMDSv2 obrigatório.</td><td>Padrão recomendado: dificulta roubar as credenciais da role.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note n-key"><b>O site fica aberto para qualquer pessoa: proteja a chave da OpenAI</b>
+        <p>Cada pergunta feita no site gasta créditos da sua conta da OpenAI. A proteção vem do <a href="#passo-1-2">1.2</a>: uma chave <b>só para este deploy</b>, num projeto com limite de gasto, e a conta da OpenAI <b>sem recarga automática</b>. No pior caso, o gasto para quando o crédito acaba e você revoga a chave.</p>
+      </div>
+
+      <h3 class="mapa-h">Custos</h3>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Recurso</th><th>Preço de referência (us-east-1)</th><th>No free tier</th></tr></thead>
+          <tbody>
+            <tr><td>EC2 t3.micro</td><td>~US$ 0,0104/hora (~US$ 7,6/mês ligada)</td><td>Elegível ao free tier</td></tr>
+            <tr><td>EBS gp3 30 GB</td><td>~US$ 2,4/mês</td><td>Elegível ao free tier (até 30 GB)</td></tr>
+            <tr><td>IPv4 público (Elastic IP)</td><td>~US$ 0,005/hora (~US$ 3,6/mês), <b>mesmo com a EC2 parada</b></td><td>Conta antiga: 750 h/mês grátis no 1º ano. Free plan novo: sai dos créditos</td></tr>
+            <tr><td>Hosted zone no Route 53</td><td>US$ 0,50/mês (a zona <code>seudominio.com.br</code>)</td><td>Não entra no free tier</td></tr>
+            <tr><td>S3 (um arquivo de ~40 KB)</td><td>Centavos</td><td>Elegível</td></tr>
+            <tr><td>Caddy e Let's Encrypt</td><td>Grátis</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note n-tip"><b>Qual é o seu tipo de conta?</b>
+        <p>Contas criadas a partir de 15/07/2025 escolhem entre o <b>Free plan</b> (créditos em dólar por até 6 meses; os serviços elegíveis consomem os créditos) e o <b>Paid plan</b>. Contas mais antigas têm o free tier de 12 meses. Confira em <span class="ui">Billing and Cost Management</span> › <span class="ui">Free tier</span> (ou <span class="ui">Credits</span>). Os preços acima são de referência; confira na calculadora da AWS antes de subir.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================ FASE 1 -->
+    <section class="phase" id="p1" data-group="Preparar" data-title="Orçamento e chave da OpenAI">
+      <div class="phase-head">
+        <span class="phase-n">FASE 1</span>
+        <div>
+          <h2>Antes de criar qualquer coisa: alarme de custo e chave exclusiva</h2>
+          <p>Dois freios de gasto, um na AWS e outro na OpenAI.</p>
+        </div>
+        <span class="phase-count" data-count-for="p1"></span>
+      </div>
+
+      <div class="step" id="passo-1-1">
+        <div class="step-top"><a class="step-id" href="#passo-1-1">1.1</a><h3>Criar o alerta de orçamento na AWS</h3><span class="where w-console" title="Console da AWS, no navegador">CONSOLE</span></div>
+        <div class="why"><b>Por quê</b> Se algo começar a cobrar fora do esperado (um IP esquecido, uma EC2 maior), você recebe um e-mail no primeiro centavo.</div>
+        <div class="console">
+          <div class="console-head"><b>Console da AWS</b><span>usuário administrador</span></div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">Billing and Cost Management</span><i>›</i><span class="ui">Budgets</span><i>›</i><span class="ui">Create budget</span></div>
+          <div class="console-tela">
+            <h4><span class="console-n">Tela única</span>Create budget</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Budget setup</td><td><b class="acao">Selecionar</b> <span class="ui">Use a template (simplified)</span></td><td>—</td></tr>
+                <tr><td>Templates</td><td><b class="acao">Selecionar</b> <span class="ui">Zero spend budget</span></td><td>Avisa quando o gasto passar de US$ 0,01</td></tr>
+                <tr><td>Budget name</td><td><b class="acao">Digitar</b> <code>agente-vendas-zero</code></td><td>—</td></tr>
+                <tr><td>Email recipients</td><td><b class="acao">Digitar</b> o seu e-mail</td><td>Para onde vai o alerta</td></tr>
+              </tbody>
+            </table>
+            <p class="console-fim"><b class="acao">Clicar</b> <kbd class="ui-btn">Create budget</kbd></p>
+          </div>
+        </div>
+        <div class="note n-tip"><b>Já tem um orçamento de gasto zero?</b><p>Se você já criou um em outro projeto e ele ainda existe, não precisa de outro.</p></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Orçamento de gasto zero criado (ou já existente) com o seu e-mail</span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-1-2">
+        <div class="step-top"><a class="step-id" href="#passo-1-2">1.2</a><h3>Criar uma chave da OpenAI só para este deploy</h3><span class="where w-web" title="Site da OpenAI, no navegador">OPENAI</span></div>
+        <div class="why"><b>Por quê</b> O site fica aberto. Com uma chave separada, num projeto com limite, você controla o gasto do deploy e pode revogar só ela, sem afetar a chave que usa no PC.</div>
+        <div class="console c-web">
+          <div class="console-head"><b>platform.openai.com</b><span>logado na sua conta</span></div>
+          <div class="console-tela">
+            <table class="console-campos">
+              <thead><tr><th>Onde</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td><span class="ui">Settings</span> › <span class="ui">Projects</span></td><td><b class="acao">Criar</b> o projeto <code>agente-vendas-aws</code></td><td>Separa o gasto do deploy</td></tr>
+                <tr><td><span class="ui">Projects</span> › <code>agente-vendas-aws</code> › <span class="ui">Limits</span></td><td><b class="acao">Definir</b> um orçamento mensal baixo (ex.: US$ 5) e o alerta</td><td>Aviso quando o deploy gastar perto do limite</td></tr>
+                <tr><td><span class="ui">API keys</span> › <kbd class="ui-btn">Create new secret key</kbd></td><td><b class="acao">Selecionar</b> o projeto <code>agente-vendas-aws</code>, nome <code>agente-vendas-ec2</code></td><td>A chave que vai para a EC2</td></tr>
+                <tr><td><span class="ui">Settings</span> › <span class="ui">Billing</span></td><td><b class="acao">Conferir</b> que <span class="ui">Auto recharge</span> está <b>desligado</b></td><td>Com crédito pré-pago e sem recarga, o gasto máximo é o saldo</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="note n-key"><b>Guarde a chave só por alguns minutos</b><p>Ela aparece uma vez. Copie e deixe à mão até o <a href="#passo-6-2">6.2</a>, quando ela vai direto para o <code>.env</code> da EC2. Não cole a chave em arquivo do projeto, no S3 nem em print.</p></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Projeto <code>agente-vendas-aws</code> com orçamento mensal</span></label></li>
+          <li><label><input type="checkbox"><span>Chave <code>agente-vendas-ec2</code> criada nesse projeto</span></label></li>
+          <li><label><input type="checkbox"><span>Recarga automática desligada</span></label></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ FASE 2 -->
+    <section class="phase" id="p2" data-group="Preparar" data-title="Empacotar e enviar ao S3">
+      <div class="phase-head">
+        <span class="phase-n">FASE 2</span>
+        <div>
+          <h2>Levar o código até a AWS por um bucket privado</h2>
+          <p>Um arquivo <code>.tar.gz</code> com as pastas <code>Deploy/</code> e <code>AWS/</code>, sem o <code>.env</code> e sem o banco vetorial.</p>
+        </div>
+        <span class="phase-count" data-count-for="p2"></span>
+      </div>
+
+      <div class="step" id="passo-2-1">
+        <div class="step-top"><a class="step-id" href="#passo-2-1">2.1</a><h3>Criar o bucket privado do deploy</h3><span class="where w-console" title="Console da AWS, no navegador">CONSOLE</span></div>
+        <div class="why"><b>Por quê</b> A EC2 não tem acesso ao seu PC. O S3 é o ponto de troca: você envia do WSL e a EC2 baixa usando a role. O bucket fica <b>privado</b>: nada de website hosting nem policy pública.</div>
+        <div class="console">
+          <div class="console-head"><b>Console da AWS</b><span>us-east-1</span></div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">S3</span><i>›</i><span class="ui">Buckets</span><i>›</i><span class="ui">Create bucket</span></div>
+          <div class="console-tela">
+            <h4><span class="console-n">Tela única</span>Create bucket</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Bucket name</td><td><b class="acao">Digitar</b> <code>agente-vendas-deploy-seunome</code></td><td>O nome precisa ser único no mundo; é o usado no resto do guia</td></tr>
+                <tr><td>Block Public Access settings</td><td><b class="acao">Deixar</b> <span class="ui">Block all public access</span> marcado</td><td>Ninguém de fora lê o bucket</td></tr>
+                <tr><td>Demais campos</td><td><b class="acao">Deixar no padrão</b></td><td>Criptografia SSE-S3 já vem ligada</td></tr>
+              </tbody>
+            </table>
+            <p class="console-fim"><b class="acao">Clicar</b> <kbd class="ui-btn">Create bucket</kbd></p>
+          </div>
+        </div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Bucket criado em us-east-1, com o acesso público bloqueado</span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-2-2">
+        <div class="step-top"><a class="step-id" href="#passo-2-2">2.2</a><h3>Empacotar e enviar o código</h3><span class="where w-wsl" title="Terminal Ubuntu (WSL), com o AWS CLI logado">WSL</span></div>
+        <div class="why"><b>Por quê</b> O <code>tar</code> leva as duas pastas de uma vez. Os <code>--exclude</code> deixam de fora o <code>.env</code> (a chave), o banco vetorial local (a EC2 cria o dela) e o cache do Python.</div>
+        <div class="note n-tip"><b>O projeto está no Windows e o terminal é o Linux (WSL): tudo bem</b><p>O WSL enxerga o disco <code>C:</code> do Windows em <code>/mnt/c/</code>. Por isso o <code>cd</code> do item b usa <code>/mnt/c/Users/...</code>, entre aspas por causa dos espaços no nome das pastas. O pacote é criado em <code>/tmp</code>, no disco do Linux, e nada é copiado para dentro do projeto.</p></div>
+        <div class="cmd"><span class="cmd-label">a) Conferir o login da AWS CLI (perfil meu-perfil)</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>export AWS_PROFILE=meu-perfil
+<span class="p">$ </span>aws sts get-caller-identity --query Arn --output text</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>arn:aws:iam::&lt;ID_DA_CONTA&gt;:user/meu-perfil</pre></div>
+        <div class="note n-key"><b>Apareceu <code>:root</code> no fim? Refaça o login antes de seguir</b>
+          <p>O <code>aws login</code> usa a sessão que está aberta no navegador. Se o Console estava logado como root, o perfil recebe as credenciais do root, que pode tudo na conta (até fechá-la) e não deve ser usado no dia a dia.</p>
+          <ol>
+            <li>No navegador, saia do Console e entre com o <b>usuário IAM</b> <code>meu-perfil</code> (não com o e-mail da conta).</li>
+            <li>No WSL, rode <code>aws login --profile meu-perfil</code>. A mensagem <code>gio: ... Operation not supported</code> é normal: o WSL não abre o navegador sozinho. Copie o link para o navegador.</li>
+            <li>Rode de novo o item a e confira o <code>:user/meu-perfil</code>.</li>
+          </ol>
+        </div>
+        <div class="cmd"><span class="cmd-label">b) Ir para a pasta do projeto e gravar o nome do bucket</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>cd "/mnt/c/Users/&lt;SEU_USUARIO&gt;/projetos/rag-medalhao-agente-vendas"
+<span class="p">$ </span>BUCKET=agente-vendas-deploy-seunome</pre></div>
+        <div class="cmd"><span class="cmd-label">c) Criar o pacote e conferir que a chave ficou de fora</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>tar -czf /tmp/agente-vendas.tar.gz --exclude='Deploy/.env' --exclude='Deploy/rag' --exclude='__pycache__' Deploy AWS/docker-compose.aws.yml AWS/Caddyfile
+<span class="p">$ </span>tar -tzf /tmp/agente-vendas.tar.gz | grep -E '\.env$|rag/' || echo "OK: sem .env e sem rag/"</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>OK: sem .env e sem rag/</pre></div>
+        <div class="cmd"><span class="cmd-label">d) Enviar para o bucket</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>aws s3 cp /tmp/agente-vendas.tar.gz s3://$BUCKET/agente-vendas.tar.gz
+<span class="p">$ </span>aws s3 ls s3://$BUCKET/</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>upload: /tmp/agente-vendas.tar.gz to s3://agente-vendas-deploy-seunome/agente-vendas.tar.gz
+2026-12-01 10:00:00      40106 agente-vendas.tar.gz</pre></div>
+        <div class="note n-warn"><b>Aparece o <code>.env.example</code>? Tudo certo</b><p>Ele só tem o texto <code>coloque_sua_chave_aqui</code>. O <code>grep</code> procura nomes que terminam exatamente em <code>.env</code>.</p></div>
+        <div class="note n-warn"><b>O <code>tar</code> deu <code>Input/output error</code> ou <code>Cannot open</code>?</b><p>O projeto está no OneDrive, e alguns arquivos podem estar só "na nuvem". No Explorador de Arquivos do Windows, clique com o botão direito na pasta <code>rag-medalhao-agente-vendas</code> › <span class="ui">Sempre manter neste dispositivo</span>, espere sincronizar e rode o item c de novo.</p></div>
+        <div class="note n-warn"><b>O <code>aws s3 cp</code> deu <code>Unable to locate credentials</code> ou <code>ExpiredToken</code>?</b><p>Faltou o <code>export AWS_PROFILE=meu-perfil</code> nesta janela do terminal, ou a sessão do <code>aws login</code> expirou. Refaça o item a.</p></div>
+        <details class="fallback"><summary>Sem AWS CLI no WSL? Envie pelo Console</summary>
+          <p>Crie o pacote no PowerShell, na pasta <code>rag-medalhao-agente-vendas</code> (o <code>tar</code> já vem no Windows 10 e 11):</p>
+          <div class="cmd"><span class="cmd-label">PowerShell</span><button class="copy" type="button">copiar</button><pre>tar -czf "$env:TEMP\agente-vendas.tar.gz" --exclude=Deploy/.env --exclude=Deploy/rag --exclude=__pycache__ Deploy AWS/docker-compose.aws.yml AWS/Caddyfile</pre></div>
+          <p>Depois: <span class="ui">S3</span> › o bucket › <kbd class="ui-btn">Upload</kbd> › escolha <code>%TEMP%\agente-vendas.tar.gz</code> › <kbd class="ui-btn">Upload</kbd>.</p>
+        </details>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Login conferido: <code>:user/meu-perfil</code>, não <code>:root</code></span></label></li>
+          <li><label><input type="checkbox"><span>Pacote criado sem <code>.env</code> e sem <code>rag/</code></span></label></li>
+          <li><label><input type="checkbox"><span><code>agente-vendas.tar.gz</code> aparece no bucket</span></label></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ FASE 3 -->
+    <section class="phase" id="p3" data-group="Infraestrutura" data-title="Role e Security Group">
+      <div class="phase-head">
+        <span class="phase-n">FASE 3</span>
+        <div>
+          <h2>Quem a máquina é (role) e quem pode falar com ela (SG)</h2>
+          <p>As duas peças de segurança, criadas antes da EC2 para já entrarem no lançamento.</p>
+        </div>
+        <span class="phase-count" data-count-for="p3"></span>
+      </div>
+
+      <div class="step" id="passo-3-1">
+        <div class="step-top"><a class="step-id" href="#passo-3-1">3.1</a><h3>Criar a role <code>agente-vendas-ec2-role</code></h3><span class="where w-console" title="Console da AWS, no navegador">CONSOLE</span></div>
+        <div class="why"><b>Por quê</b> A role dá à EC2 duas permissões e nada mais: falar com o SSM (para você entrar sem SSH) e ler o bucket do deploy. Nenhuma chave de acesso fica gravada na máquina.</div>
+        <div class="console">
+          <div class="console-head"><b>Console da AWS</b><span>usuário administrador</span></div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">IAM</span><i>›</i><span class="ui">Roles</span><i>›</i><span class="ui">Create role</span></div>
+          <div class="console-tela">
+            <h4><span class="console-n">Tela 1</span>Select trusted entity</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Trusted entity type</td><td><b class="acao">Selecionar</b> <span class="ui">AWS service</span></td><td>—</td></tr>
+                <tr><td>Use case</td><td><b class="acao">Selecionar</b> <span class="ui">EC2</span> › <kbd class="ui-btn">Next</kbd></td><td>Só a EC2 pode assumir a role</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="console-tela">
+            <h4><span class="console-n">Tela 2</span>Add permissions</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Permissions policies</td><td><b class="acao">Marcar</b> <code>AmazonSSMManagedInstanceCore</code> › <kbd class="ui-btn">Next</kbd></td><td>Sessão SSM sem porta 22</td></tr>
+                <tr><td>Role name</td><td><b class="acao">Digitar</b> <code>agente-vendas-ec2-role</code></td><td>—</td></tr>
+              </tbody>
+            </table>
+            <p class="console-fim"><b class="acao">Clicar</b> <kbd class="ui-btn">Create role</kbd></p>
+          </div>
+          <div class="console-tela">
+            <h4><span class="console-n">Tela 3</span>Roles › agente-vendas-ec2-role › Add permissions › Create inline policy</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Policy editor</td><td><b class="acao">Selecionar</b> <span class="ui">JSON</span> e colar o bloco abaixo, trocando o nome do bucket</td><td>Leitura só nos arquivos deste bucket</td></tr>
+                <tr><td>Policy name</td><td><b class="acao">Digitar</b> <code>ler-bucket-deploy</code></td><td>—</td></tr>
+              </tbody>
+            </table>
+            <p class="console-fim"><b class="acao">Clicar</b> <kbd class="ui-btn">Create policy</kbd></p>
+          </div>
+        </div>
+        <div class="cmd"><span class="cmd-label">Inline policy (JSON)</span><button class="copy" type="button">copiar</button><pre>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LerPacoteDoDeploy",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::agente-vendas-deploy-seunome/*"
+    }
+  ]
+}</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>agente-vendas-ec2-role › Permissions: AmazonSSMManagedInstanceCore (AWS managed) · ler-bucket-deploy (Customer inline)</pre></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Role com <code>AmazonSSMManagedInstanceCore</code></span></label></li>
+          <li><label><input type="checkbox"><span>Inline <code>ler-bucket-deploy</code> com o nome certo do bucket</span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-3-2">
+        <div class="step-top"><a class="step-id" href="#passo-3-2">3.2</a><h3>Criar o Security Group <code>agente-vendas-web</code></h3><span class="where w-console" title="Console da AWS, no navegador">CONSOLE</span></div>
+        <div class="why"><b>Por quê</b> É o firewall da EC2. Só entram 80 (validação do certificado e redirecionamento) e 443 (o site). Sem regra de SSH: o acesso é pela SSM, que funciona de dentro para fora.</div>
+        <div class="console">
+          <div class="console-head"><b>Console da AWS</b><span>us-east-1</span></div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">EC2</span><i>›</i><span class="ui">Security Groups</span><i>›</i><span class="ui">Create security group</span></div>
+          <div class="console-tela">
+            <h4><span class="console-n">Parte 1</span>Basic details</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Security group name</td><td><b class="acao">Digitar</b> <code>agente-vendas-web</code></td><td>—</td></tr>
+                <tr><td>Description</td><td><b class="acao">Digitar</b> <code>HTTP e HTTPS do Agente de Vendas</code></td><td>—</td></tr>
+                <tr><td>VPC</td><td><b class="acao">Selecionar</b> a VPC <span class="ui">default</span></td><td>Tem subnets públicas prontas</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="console-tela">
+            <h4><span class="console-n">Parte 2 · Inbound rules · regra 1 de 2</span>HTTP (porta 80)</h4>
+            <p><b class="acao">Clicar</b> <kbd class="ui-btn">Add rule</kbd> e preencher a primeira linha:</p>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Type</td><td><b class="acao">Selecionar</b> <span class="ui">HTTP</span></td><td>Protocol <code>TCP</code> e Port range <code>80</code> são preenchidos sozinhos</td></tr>
+                <tr><td>Source type</td><td><b class="acao">Selecionar</b> <span class="ui">Anywhere-IPv4</span></td><td>Source vira <code>0.0.0.0/0</code></td></tr>
+                <tr><td>Description</td><td><b class="acao">Digitar</b> <code>LetsEncrypt e redirecionamento para HTTPS</code></td><td>O Let's Encrypt valida o domínio por esta porta, e o Caddy manda quem digitar <code>http://</code> para <code>https://</code>. O site não funciona por aqui.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="console-tela">
+            <h4><span class="console-n">Parte 2 · Inbound rules · regra 2 de 2</span>HTTPS (porta 443)</h4>
+            <p><b class="acao">Clicar</b> <kbd class="ui-btn">Add rule</kbd> <b>de novo</b> e preencher a segunda linha:</p>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Type</td><td><b class="acao">Selecionar</b> <span class="ui">HTTPS</span></td><td>Protocol <code>TCP</code> e Port range <code>443</code> são preenchidos sozinhos</td></tr>
+                <tr><td>Source type</td><td><b class="acao">Selecionar</b> <span class="ui">Anywhere-IPv4</span></td><td>Source vira <code>0.0.0.0/0</code></td></tr>
+                <tr><td>Description</td><td><b class="acao">Digitar</b> <code>Site aberto ao publico</code></td><td>É por esta porta que o site funciona: <code>https://agente.seudominio.com.br</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="console-tela">
+            <h4><span class="console-n">Parte 3</span>Outbound rules e criar</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Outbound rules</td><td><b class="acao">Deixar no padrão</b> (All traffic, <code>0.0.0.0/0</code>)</td><td>A EC2 precisa baixar pacotes, falar com a SSM e chamar a OpenAI</td></tr>
+              </tbody>
+            </table>
+            <p class="console-fim"><b class="acao">Clicar</b> <kbd class="ui-btn">Create security group</kbd></p>
+          </div>
+        </div>
+        <div class="out good"><span class="out-label">Resposta esperada · agente-vendas-web › Inbound rules (exatamente 2 linhas)</span><pre>Type    Protocol  Port range  Source       Description
+HTTP    TCP       80          0.0.0.0/0    LetsEncrypt e redirecionamento para HTTPS
+HTTPS   TCP       443         0.0.0.0/0    Site aberto ao publico</pre></div>
+        <div class="note n-key"><b>Descrição das regras: sem acento e sem apóstrofo</b><p>A AWS só aceita nas descrições das regras letras sem acento, números, espaço e os símbolos <code>. _-:/()#,@[]+=&amp;;{}!$*</code>. Por isso é <code>LetsEncrypt</code> (sem o apóstrofo) e <code>publico</code> (sem acento). Com outro caractere, aparece <code>Invalid rule description</code> e a AWS desfaz a criação do Security Group inteiro (<i>Rolling back</i>): é só corrigir a descrição e clicar em <kbd class="ui-btn">Create security group</kbd> de novo.</p></div>
+        <div class="note n-warn"><b>Só uma regra, a HTTP? Falta a HTTPS</b><p>Sem a regra 443, o certificado até pode ser emitido, mas <code>https://agente.seudominio.com.br</code> não abre (tempo esgotado). Para corrigir depois de criado: <span class="ui">Security Groups</span> › <code>agente-vendas-web</code> › <span class="ui">Inbound rules</span> › <kbd class="ui-btn">Edit inbound rules</kbd> › <kbd class="ui-btn">Add rule</kbd> › preencha como a regra 2 › <kbd class="ui-btn">Save rules</kbd>.</p></div>
+        <div class="note n-warn"><b>Não abra 8000, 8501 nem 22</b><p>Os containers não publicam essas portas e a administração é pela SSM. Uma regra a mais aqui só aumenta a superfície de ataque.</p></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Regra 1: HTTP 80 de <code>0.0.0.0/0</code> (Let's Encrypt e redirecionamento)</span></label></li>
+          <li><label><input type="checkbox"><span>Regra 2: HTTPS 443 de <code>0.0.0.0/0</code> (site aberto ao público)</span></label></li>
+          <li><label><input type="checkbox"><span>Nenhuma outra regra de entrada (sem 22, 8000, 8501)</span></label></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ FASE 4 -->
+    <section class="phase" id="p4" data-group="Infraestrutura" data-title="Lançar a EC2 e o IP fixo">
+      <div class="phase-head">
+        <span class="phase-n">FASE 4</span>
+        <div>
+          <h2>A máquina e o endereço fixo dela</h2>
+          <p>Uma t3.micro com Amazon Linux 2023 e um Elastic IP, para o DNS não quebrar se a EC2 reiniciar.</p>
+        </div>
+        <span class="phase-count" data-count-for="p4"></span>
+      </div>
+
+      <div class="step" id="passo-4-0">
+        <div class="step-top"><a class="step-id" href="#passo-4-0">4.0</a><h3>Conferir (e, se faltar, criar) a subnet da VPC default</h3><span class="where w-console" title="Console da AWS, no navegador">CONSOLE</span></div>
+        <div class="why"><b>Por quê</b> A EC2 precisa de uma subnet para nascer. Se a subnet da VPC default foi apagada (por exemplo, numa limpeza da conta), o 4.1 mostra <i>"No subnets found"</i>. Sem subnet, não dá para lançar a EC2. Este passo descobre o VPC ID da VPC default, confere se ela tem subnet e cria uma subnet pública quando não tiver.</div>
+        <div class="console">
+          <div class="console-head"><b>Console da AWS</b><span>us-east-1</span></div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">VPC</span><i>›</i><span class="ui">Your VPCs</span></div>
+          <div class="console-tela">
+            <h4><span class="console-n">Parte 1</span>Pegar o VPC ID da VPC default</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Região (canto superior direito)</td><td><b class="acao">Conferir</b> <span class="ui">N. Virginia (us-east-1)</span></td><td>Cada região tem as suas VPCs</td></tr>
+                <tr><td>Coluna <span class="ui">Default VPC</span></td><td><b class="acao">Achar</b> a linha com <b>Yes</b> (IPv4 CIDR <code>172.31.0.0/16</code>)</td><td>As VPCs criadas por você aparecem com <b>No</b>: não são ela</td></tr>
+                <tr><td>Coluna <span class="ui">VPC ID</span> dessa linha</td><td><b class="acao">Copiar</b> o valor, ex.: <code>vpc-0abc123def4567890</code> (ícone de copiar ao lado)</td><td>É o filtro da Parte 2 e o VPC do 4.1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">VPC</span><i>›</i><span class="ui">Subnets</span></div>
+          <div class="console-tela">
+            <h4><span class="console-n">Parte 2</span>Filtrar as subnets por esse VPC ID</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Caixa de busca <span class="ui">Find resources by attribute or tag</span></td><td><b class="acao">Clicar</b> na caixa › <b class="acao">Selecionar</b> <span class="ui">VPC ID</span> › <b class="acao">Colar</b> o VPC ID da Parte 1 › <kbd class="ui-btn">Enter</kbd></td><td>Mostra só as subnets da VPC default</td></tr>
+                <tr><td>Resultado</td><td><b class="acao">Conferir</b>: aparece alguma linha (ex.: <code>us-east-1a</code>)?</td><td><b>Sim</b>: pule para o 4.1. <b>Nenhuma</b> (aparece <i>"No matching resource found"</i>): limpe o filtro (<span class="ui">Clear filters</span>) e siga para a Parte 3</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="console-tela">
+            <h4><span class="console-n">Parte 3 · só se a lista veio vazia</span>Create subnet (na VPC default)</h4>
+            <p>O Console não tem mais o botão <i>Create default subnet</i>. Use <kbd class="ui-btn">Create subnet</kbd> e, depois, faça os dois ajustes das Partes 4 e 5.</p>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>VPC ID</td><td><b class="acao">Selecionar</b> o VPC ID da Parte 1 (ex.: <code>vpc-0abc123def4567890</code>)</td><td>Associated VPC CIDRs mostra <code>172.31.0.0/16</code></td></tr>
+                <tr><td>Subnet name</td><td><b class="acao">Digitar</b> <code>agente-vendas-publica-1a</code></td><td>Fica fácil achar e apagar no fim</td></tr>
+                <tr><td>Availability Zone</td><td><b class="acao">Selecionar</b> <code>us-east-1a</code> (não deixe <i>No preference</i>)</td><td>Zona fixa e conhecida</td></tr>
+                <tr><td>IPv4 VPC CIDR block</td><td><b class="acao">Deixar</b> <code>172.31.0.0/16</code></td><td>—</td></tr>
+                <tr><td>IPv4 subnet CIDR block</td><td><b class="acao">Deixar</b> <code>172.31.0.0/20</code></td><td>4.096 endereços; sobra muito</td></tr>
+              </tbody>
+            </table>
+            <p class="console-fim"><b class="acao">Clicar</b> <kbd class="ui-btn">Create subnet</kbd></p>
+          </div>
+          <div class="console-tela">
+            <h4><span class="console-n">Parte 4</span>Ligar o IP público automático</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td><span class="ui">Subnets</span> › <code>agente-vendas-publica-1a</code> › <span class="ui">Actions</span></td><td><b class="acao">Clicar</b> <span class="ui">Edit subnet settings</span></td><td>—</td></tr>
+                <tr><td>Auto-assign IP settings</td><td><b class="acao">Marcar</b> <span class="ui">Enable auto-assign public IPv4 address</span> › <kbd class="ui-btn">Save</kbd></td><td>Sem IP público, a EC2 não fala com a SSM nem recebe o site</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="console-tela">
+            <h4><span class="console-n">Parte 5</span>Conferir a rota para a internet</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td><span class="ui">Subnets</span> › <code>agente-vendas-publica-1a</code> › aba <span class="ui">Route table</span></td><td><b class="acao">Conferir</b> uma linha <code>0.0.0.0/0</code> → <code>igw-xxxxxxxx</code></td><td>É a saída para a internet (Internet Gateway). A subnet nova usa a tabela principal da VPC default, que já tem essa rota</td></tr>
+                <tr><td>Se só aparecer <code>172.31.0.0/16</code> → <code>local</code></td><td><span class="ui">VPC</span> › <span class="ui">Internet gateways</span>: confira se há um IGW com <i>State = Attached</i> à VPC default (se não houver, <kbd class="ui-btn">Create internet gateway</kbd> › <span class="ui">Actions</span> › <span class="ui">Attach to VPC</span>). Depois, <span class="ui">Route tables</span> › a tabela da subnet › <span class="ui">Edit routes</span> › <kbd class="ui-btn">Add route</kbd> <code>0.0.0.0/0</code> → <span class="ui">Internet Gateway</span> › <kbd class="ui-btn">Save changes</kbd></td><td>Sem essa rota a subnet não é pública</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="out good"><span class="out-label">Resposta esperada · Subnets, filtrado pelo VPC ID</span><pre>Name                  State      VPC                     IPv4 CIDR       Availability Zone  Auto-assign public IPv4
+agente-vendas-publica-1a  Available  vpc-0abc123def4567890   172.31.0.0/20   us-east-1a         Yes</pre></div>
+        <div class="note n-tip"><b>O que faz uma subnet ser "pública"?</b><p>Duas coisas: a rota <code>0.0.0.0/0</code> → Internet Gateway (Parte 5) e o IP público automático (Parte 4). Sem as duas, a EC2 fica sem SSM e sem site. Subnet não tem custo. Pelo terminal, o comando <code>create-default-subnet</code> (abaixo) faz as três partes de uma vez.</p></div>
+        <details class="fallback"><summary>Prefere pelo terminal? O mesmo passo no WSL</summary>
+          <div class="cmd"><span class="cmd-label">Pegar o VPC ID, listar as subnets e criar se faltar</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>export AWS_PROFILE=meu-perfil
+<span class="p">$ </span>VPC_ID=$(aws ec2 describe-vpcs --region us-east-1 --filters Name=is-default,Values=true --query "Vpcs[0].VpcId" --output text); echo $VPC_ID
+<span class="p">$ </span>aws ec2 describe-subnets --region us-east-1 --filters Name=vpc-id,Values=$VPC_ID --query "Subnets[].[SubnetId,AvailabilityZone,CidrBlock]" --output table
+<span class="p">$ </span>aws ec2 create-default-subnet --region us-east-1 --availability-zone us-east-1a --query "Subnet.[SubnetId,AvailabilityZone,MapPublicIpOnLaunch]" --output table</pre></div>
+          <p>Rode o último comando só se a lista do terceiro veio vazia. <code>MapPublicIpOnLaunch</code> deve sair <code>True</code>.</p>
+        </details>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>VPC ID da VPC default anotado (Default VPC = Yes)</span></label></li>
+          <li><label><input type="checkbox"><span>A VPC default tem uma subnet em <code>us-east-1a</code> com <i>Auto-assign public IPv4 = Yes</i></span></label></li>
+          <li><label><input type="checkbox"><span>A tabela de rotas da subnet tem <code>0.0.0.0/0</code> → <code>igw-...</code></span></label></li>
+          <li><label><input type="checkbox"><span>O SG <code>agente-vendas-web</code> está nesse mesmo VPC ID (coluna <span class="ui">VPC ID</span> em <span class="ui">Security Groups</span>)</span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-4-1">
+        <div class="step-top"><a class="step-id" href="#passo-4-1">4.1</a><h3>Lançar a EC2 <code>agente-vendas</code></h3><span class="where w-console" title="Console da AWS, no navegador">CONSOLE</span></div>
+        <div class="why"><b>Por quê</b> O Amazon Linux 2023 já vem com o agente da SSM e o AWS CLI. Sem key pair, não existe chave SSH para perder.</div>
+        <div class="console">
+          <div class="console-head"><b>Console da AWS</b><span>us-east-1</span></div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">EC2</span><i>›</i><span class="ui">Instances</span><i>›</i><span class="ui">Launch instances</span></div>
+          <div class="console-tela">
+            <h4><span class="console-n">Tela única</span>Launch an instance</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Name</td><td><b class="acao">Digitar</b> <code>agente-vendas</code></td><td>—</td></tr>
+                <tr><td>Application and OS Images</td><td><b class="acao">Selecionar</b> <span class="ui">Amazon Linux 2023 AMI</span>, arquitetura <span class="ui">64-bit (x86)</span></td><td>Traz SSM e AWS CLI instalados</td></tr>
+                <tr><td>Instance type</td><td><b class="acao">Selecionar</b> <span class="ui">t3.micro</span> (com o selo <i>Free tier eligible</i>)</td><td>1 GB de RAM basta, com o swap da 5.2</td></tr>
+                <tr><td>Key pair</td><td><b class="acao">Selecionar</b> <span class="ui">Proceed without a key pair</span></td><td>Acesso só pela SSM</td></tr>
+                <tr><td>Network settings › <kbd class="ui-btn">Edit</kbd></td><td>VPC <span class="ui">default</span> (o VPC ID do <a href="#passo-4-0">4.0</a>) · Subnet: a do 4.0 (ex.: <code>us-east-1a</code>) · <span class="ui">Auto-assign public IP</span>: <b>Enable</b></td><td>A SSM e o build precisam de saída para a internet</td></tr>
+                <tr><td>Firewall (security groups)</td><td><b class="acao">Selecionar</b> <span class="ui">Select existing security group</span> › <code>agente-vendas-web</code></td><td>O SG da 3.2</td></tr>
+                <tr><td>Configure storage</td><td><b class="acao">Digitar</b> <code>30</code> GiB, <span class="ui">gp3</span></td><td>As imagens ocupam ~3 GB; sobra espaço para o cache do build</td></tr>
+                <tr><td>Advanced details › IAM instance profile</td><td><b class="acao">Selecionar</b> <code>agente-vendas-ec2-role</code></td><td>A role da 3.1</td></tr>
+                <tr><td>Advanced details › Metadata version</td><td><b class="acao">Selecionar</b> <span class="ui">V2 only (token required)</span></td><td>IMDSv2 obrigatório</td></tr>
+              </tbody>
+            </table>
+            <p class="console-fim"><b class="acao">Clicar</b> <kbd class="ui-btn">Launch instance</kbd></p>
+          </div>
+        </div>
+        <div class="note n-warn"><b>Subnet: "No subnets found"?</b><p>A VPC selecionada não tem subnet. Não clique para criar subnet por essa tela: ela cria uma subnet sem rota para a internet. Volte ao <a href="#passo-4-0">4.0</a>, confira o VPC ID da VPC default e crie a subnet pública. Depois, recomece o 4.1.</p></div>
+        <div class="out good"><span class="out-label">Resposta esperada (depois de 1 a 2 minutos)</span><pre>Instances › agente-vendas: Instance state Running · Status check 3/3 checks passed</pre></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>EC2 <code>agente-vendas</code> rodando, t3.micro, sem key pair</span></label></li>
+          <li><label><input type="checkbox"><span>Com o SG <code>agente-vendas-web</code> e a role <code>agente-vendas-ec2-role</code></span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-4-2">
+        <div class="step-top"><a class="step-id" href="#passo-4-2">4.2</a><h3>Alocar e associar o Elastic IP</h3><span class="where w-console" title="Console da AWS, no navegador">CONSOLE</span></div>
+        <div class="why"><b>Por quê</b> O IP público automático muda quando a EC2 é parada e religada; o DNS ficaria apontando para o lugar errado. O Elastic IP é fixo.</div>
+        <div class="console">
+          <div class="console-head"><b>Console da AWS</b><span>us-east-1</span></div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">EC2</span><i>›</i><span class="ui">Elastic IPs</span><i>›</i><span class="ui">Allocate Elastic IP address</span></div>
+          <div class="console-tela">
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Allocate Elastic IP address</td><td><b class="acao">Deixar no padrão</b> › <kbd class="ui-btn">Allocate</kbd></td><td>Reserva o IP</td></tr>
+                <tr><td>Actions › Associate Elastic IP address</td><td>Resource type <span class="ui">Instance</span> › <b class="acao">Selecionar</b> <code>agente-vendas</code> › <kbd class="ui-btn">Associate</kbd></td><td>Liga o IP à EC2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="note n-tip"><b>Anote o IP</b><p>É o número que vai no registro A da <a href="#passo-7-2">7.2</a> (formato <code>203.0.113.10</code>). Também aparece em <span class="ui">Instances</span> › <code>agente-vendas</code> › <span class="ui">Public IPv4 address</span>.</p></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Elastic IP associado à <code>agente-vendas</code> e anotado</span></label></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ FASE 5 -->
+    <section class="phase" id="p5" data-group="Dentro da EC2" data-title="SSM, swap e Docker">
+      <div class="phase-head">
+        <span class="phase-n">FASE 5</span>
+        <div>
+          <h2>Entrar pela SSM e preparar o Docker</h2>
+          <p>Todos os comandos desta fase e das próximas rodam na sessão SSM, dentro da EC2.</p>
+        </div>
+        <span class="phase-count" data-count-for="p5"></span>
+      </div>
+
+      <div class="step" id="passo-5-1">
+        <div class="step-top"><a class="step-id" href="#passo-5-1">5.1</a><h3>Abrir a sessão SSM</h3><span class="where w-console" title="Console da AWS, no navegador">CONSOLE</span></div>
+        <div class="why"><b>Por quê</b> O agente da SSM dentro da EC2 abre a conexão para fora; por isso não precisa de porta 22 nem de key pair.</div>
+        <div class="console">
+          <div class="console-head"><b>Console da AWS</b><span>us-east-1</span></div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">EC2</span><i>›</i><span class="ui">Instances</span><i>›</i><span class="ui">agente-vendas</span><i>›</i><span class="ui">Connect</span><i>›</i><span class="ui">Session Manager</span><i>›</i><span class="ui">Connect</span></div>
+        </div>
+        <div class="cmd"><span class="cmd-label">Conferir onde você está</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>whoami; cat /etc/os-release | grep PRETTY; aws --version</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>ssm-user
+PRETTY_NAME="Amazon Linux 2023..."
+aws-cli/2.x.x Python/3.x Linux/...</pre></div>
+        <div class="note n-warn"><b>O botão Connect da SSM está cinza?</b><p>Espere 2 a 3 minutos depois do <i>Running</i>. Se continuar, veja <a href="#p-erros">Quando der errado</a>: em geral é a role faltando ou o IP público desligado.</p></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Sessão SSM aberta como <code>ssm-user</code></span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-5-2">
+        <div class="step-top"><a class="step-id" href="#passo-5-2">5.2</a><h3>Criar 2 GB de swap</h3><span class="where w-ssm" title="Sessão SSM, dentro da EC2">SSM</span></div>
+        <div class="why"><b>Por quê</b> A t3.micro tem 1 GB de RAM. O <code>pip install</code> do build (pandas, pyarrow, lancedb) passa disso por alguns minutos e o build morre sem aviso. O swap usa o disco como memória extra.</div>
+        <div class="cmd"><span class="cmd-label">Criar, ligar e manter depois de reiniciar</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>sudo dd if=/dev/zero of=/swapfile bs=1M count=2048
+<span class="p">$ </span>sudo chmod 600 /swapfile
+<span class="p">$ </span>sudo mkswap /swapfile
+<span class="p">$ </span>sudo swapon /swapfile
+<span class="p">$ </span>echo '/swapfile swap swap defaults 0 0' | sudo tee -a /etc/fstab
+<span class="p">$ </span>free -h</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>               total        used        free ...
+Mem:           916Mi        ...
+Swap:          2.0Gi          0B       2.0Gi</pre></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span><code>free -h</code> mostra Swap de 2.0Gi</span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-5-3">
+        <div class="step-top"><a class="step-id" href="#passo-5-3">5.3</a><h3>Instalar o Docker e o Docker Compose</h3><span class="where w-ssm" title="Sessão SSM, dentro da EC2">SSM</span></div>
+        <div class="why"><b>Por quê</b> O Docker vem do repositório do Amazon Linux. O plugin <code>docker compose</code> não vem, então é baixado do GitHub oficial do Docker, numa versão fixa.</div>
+        <div class="cmd"><span class="cmd-label">a) Docker</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>sudo dnf install -y docker
+<span class="p">$ </span>sudo systemctl enable --now docker</pre></div>
+        <div class="cmd"><span class="cmd-label">b) Plugin do Compose (versão fixa)</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>sudo mkdir -p /usr/local/lib/docker/cli-plugins
+<span class="p">$ </span>sudo curl -fsSL https://github.com/docker/compose/releases/download/v2.29.7/docker-compose-linux-x86_64 -o /usr/local/lib/docker/cli-plugins/docker-compose
+<span class="p">$ </span>sudo chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
+<span class="p">$ </span>sudo docker version --format '{{.Server.Version}}'; sudo docker compose version</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>25.x.x
+Docker Compose version v2.29.7</pre></div>
+        <div class="note n-tip"><b>Por que tudo com <code>sudo</code>?</b><p>A sessão SSM entra como <code>ssm-user</code>, que não está no grupo <code>docker</code>. Usar <code>sudo</code> evita reabrir a sessão e deixa claro que esses comandos mexem no sistema.</p></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Docker rodando e habilitado no boot</span></label></li>
+          <li><label><input type="checkbox"><span><code>docker compose version</code> responde v2.29.7</span></label></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ FASE 6 -->
+    <section class="phase" id="p6" data-group="Dentro da EC2" data-title="Código, chave e domínio">
+      <div class="phase-head">
+        <span class="phase-n">FASE 6</span>
+        <div>
+          <h2>Trazer o código, guardar a chave e dizer qual é o domínio</h2>
+          <p>Tudo fica em <code>/opt/agente-vendas</code>, com a mesma estrutura do seu PC: <code>Deploy/</code> e <code>AWS/</code> lado a lado.</p>
+        </div>
+        <span class="phase-count" data-count-for="p6"></span>
+      </div>
+
+      <div class="step" id="passo-6-1">
+        <div class="step-top"><a class="step-id" href="#passo-6-1">6.1</a><h3>Baixar o pacote do S3 e abrir</h3><span class="where w-ssm" title="Sessão SSM, dentro da EC2">SSM</span></div>
+        <div class="why"><b>Por quê</b> O <code>aws s3 cp</code> usa a role da EC2 (a inline <code>ler-bucket-deploy</code>): nenhuma credencial é digitada.</div>
+        <div class="cmd"><span class="cmd-label">Baixar e abrir o pacote</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>BUCKET=agente-vendas-deploy-seunome
+<span class="p">$ </span>sudo mkdir -p /opt/agente-vendas
+<span class="p">$ </span>sudo aws s3 cp s3://$BUCKET/agente-vendas.tar.gz /opt/agente-vendas/
+<span class="p">$ </span>sudo tar -xzf /opt/agente-vendas/agente-vendas.tar.gz -C /opt/agente-vendas
+<span class="p">$ </span>ls /opt/agente-vendas /opt/agente-vendas/AWS</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>AWS  Deploy  agente-vendas.tar.gz
+Caddyfile  docker-compose.aws.yml</pre></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span><code>/opt/agente-vendas</code> tem <code>Deploy/</code> e <code>AWS/</code></span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-6-2">
+        <div class="step-top"><a class="step-id" href="#passo-6-2">6.2</a><h3>Criar o <code>.env</code> com a chave, sem ela aparecer na tela</h3><span class="where w-ssm" title="Sessão SSM, dentro da EC2">SSM</span></div>
+        <div class="why"><b>Por quê</b> O <code>read -s</code> lê a chave sem mostrar o que você cola e sem gravar no histórico do terminal. O <code>chmod 600</code> deixa o arquivo legível só pelo root.</div>
+        <div class="note n-warn"><b>Rode em duas vezes: primeiro o item a, depois o item b</b><p>Não cole os dois blocos juntos. Se várias linhas forem coladas de uma vez, o <code>read</code> pode ler a linha seguinte (o <code>echo ...</code>) como se fosse a chave, e o <code>.env</code> fica errado. Se isso já aconteceu, tecle <kbd class="ui-btn">Ctrl+C</kbd> e recomece pelo item a.</p></div>
+        <div class="cmd"><span class="cmd-label">a) Só esta linha. Quando aparecer "Chave da OpenAI:", cole a chave da 1.2 e tecle Enter (nada aparece na tela, é de propósito)</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>read -rsp "Chave da OpenAI: " CHAVE; echo</pre></div>
+        <div class="cmd"><span class="cmd-label">b) Depois: gravar o .env, fechar a permissão e conferir o começo</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>echo "OPENAI_API_KEY=$CHAVE" | sudo tee /opt/agente-vendas/Deploy/.env > /dev/null; unset CHAVE
+<span class="p">$ </span>sudo chmod 600 /opt/agente-vendas/Deploy/.env
+<span class="p">$ </span>sudo cut -c1-18 /opt/agente-vendas/Deploy/.env</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada (só o começo, para conferir)</span><pre>OPENAI_API_KEY=sk-</pre></div>
+        <div class="note n-key"><b>Apareceu outra coisa?</b><p>Se a linha não for exatamente <code>OPENAI_API_KEY=sk-</code> (por exemplo, <code>OPENAI_API_KEY=</code> vazio ou um pedaço de comando), o <code>.env</code> ficou errado. Repita o item a e depois o item b: o <code>tee</code> sobrescreve o arquivo.</p></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span><code>.env</code> criado com <code>OPENAI_API_KEY=sk-...</code> e permissão 600</span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-6-3">
+        <div class="step-top"><a class="step-id" href="#passo-6-3">6.3</a><h3>Conferir o domínio no <code>Caddyfile</code></h3><span class="where w-ssm" title="Sessão SSM, dentro da EC2">SSM</span></div>
+        <div class="why"><b>Por quê</b> O Caddy pede o certificado para o nome que está no <code>Caddyfile</code>. Ele precisa ser exatamente o nome do registro DNS da Fase 7. O projeto traz <code>agente.seudominio.com.br</code> como exemplo: <b>troque pelo seu domínio</b> em <code>AWS/Caddyfile</code> antes de empacotar (2.2) e confira aqui.</div>
+        <div class="cmd"><span class="cmd-label">Mostrar o Caddyfile sem os comentários</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>grep -v '^#' /opt/agente-vendas/AWS/Caddyfile</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>agente.seudominio.com.br {
+	reverse_proxy interface:8501
+}</pre></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span><code>Caddyfile</code> com <code>agente.seudominio.com.br</code></span></label></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ FASE 7 -->
+    <section class="phase" id="p7" data-group="Domínio" data-title="Apontar o subdomínio">
+      <div class="phase-head">
+        <span class="phase-n">FASE 7</span>
+        <div>
+          <h2>Fazer <code>agente.seudominio.com.br</code> chegar na EC2</h2>
+          <p>Um registro do tipo A na hosted zone do Route 53, que já responde pelo domínio.</p>
+        </div>
+        <span class="phase-count" data-count-for="p7"></span>
+      </div>
+
+      <div class="step" id="passo-7-1">
+        <div class="step-top"><a class="step-id" href="#passo-7-1">7.1</a><h3>Conferir a delegação para o Route 53</h3><span class="where w-web" title="PowerShell no seu PC">PC</span></div>
+        <div class="why"><b>Por quê</b> No registro.br, o DNS do <code>seudominio.com.br</code> foi delegado para os 4 servidores da hosted zone do Route 53. Então o registro do subdomínio é criado no Route 53, não no registro.br.</div>
+        <div class="cmd"><span class="cmd-label">PowerShell</span><button class="copy" type="button">copiar</button><pre>nslookup -type=NS seudominio.com.br 8.8.8.8</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada (a ordem pode mudar)</span><pre>Não é resposta autoritativa:
+seudominio.com.br  nameserver = ns-11.awsdns-11.com
+seudominio.com.br  nameserver = ns-22.awsdns-22.co.uk
+seudominio.com.br  nameserver = ns-33.awsdns-33.net
+seudominio.com.br  nameserver = ns-44.awsdns-44.org</pre></div>
+        <div class="note n-tip"><b>"Não é resposta autoritativa" é normal</b><p>Quem respondeu foi o DNS do Google (8.8.8.8), que guarda uma cópia, e não o servidor dono do domínio. O que importa são os 4 servidores <code>awsdns</code>, em qualquer ordem.</p></div>
+        <div class="note n-warn"><b>Os 4 NS precisam ser os mesmos da hosted zone</b><p>Em <span class="ui">Route 53</span> › <span class="ui">Hosted zones</span> › <span class="ui">seudominio.com.br</span>, o registro do tipo <code>NS</code> deve listar exatamente esses 4 servidores. Se existir mais de uma hosted zone com esse nome (por exemplo, uma que foi recriada), use a que tem esses 4 NS e apague a outra: um registro criado na zona errada nunca é encontrado.</p></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span><code>nslookup</code> mostra os 4 servidores <code>awsdns</code></span></label></li>
+          <li><label><input type="checkbox"><span>A hosted zone <code>seudominio.com.br</code> tem esses mesmos 4 NS</span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-7-2">
+        <div class="step-top"><a class="step-id" href="#passo-7-2">7.2</a><h3>Criar o registro A <code>agente</code> → Elastic IP</h3><span class="where w-console" title="Console da AWS, no navegador">CONSOLE</span></div>
+        <div class="why"><b>Por quê</b> O registro A diz "o nome <code>agente.seudominio.com.br</code> fica neste IP". O Let's Encrypt usa esse mesmo registro para confirmar que o domínio é seu.</div>
+        <div class="note n-tip"><b>Neste passo, o exemplo usa o IP <code>203.0.113.10</code></b><p>É só um exemplo, para mostrar o formato: quatro números separados por pontos, sem <code>http://</code>, sem porta e sem barra. No seu caso, use o número que aparece na Parte 1.</p></div>
+        <div class="console">
+          <div class="console-head"><b>Console da AWS</b><span>us-east-1 para o Elastic IP · Route 53 é global</span></div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">EC2</span><i>›</i><span class="ui">Elastic IPs</span></div>
+          <div class="console-tela">
+            <h4><span class="console-n">Parte 1</span>Copiar o Elastic IP (o mesmo da 4.2)</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Coluna <span class="ui">Associated instance ID</span></td><td><b class="acao">Achar</b> a linha associada à EC2 <code>agente-vendas</code></td><td>Se houver mais de um Elastic IP, é esse</td></tr>
+                <tr><td>Coluna <span class="ui">Allocated IPv4 address</span></td><td><b class="acao">Copiar</b> o número (ícone de copiar). Exemplo: <code>203.0.113.10</code></td><td>É o valor do registro A, na Parte 2</td></tr>
+              </tbody>
+            </table>
+            <p>Outro lugar com o mesmo número: <span class="ui">EC2</span> › <span class="ui">Instances</span> › <code>agente-vendas</code> › <span class="ui">Public IPv4 address</span>. Depois da 4.2, ele é igual ao Elastic IP.</p>
+            <details class="fallback"><summary>Prefere por comando? Duas opções</summary>
+              <p><b>No WSL</b> (AWS CLI logada no perfil <code>meu-perfil</code>): o primeiro lista os Elastic IPs com a EC2 de cada um; o segundo mostra só o IP da <code>agente-vendas</code>.</p>
+              <div class="cmd"><span class="cmd-label">WSL</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>export AWS_PROFILE=meu-perfil
+<span class="p">$ </span>aws ec2 describe-addresses --region us-east-1 --query "Addresses[].[PublicIp,InstanceId]" --output table
+<span class="p">$ </span>aws ec2 describe-instances --region us-east-1 --filters Name=tag:Name,Values=agente-vendas Name=instance-state-name,Values=running --query "Reservations[].Instances[].PublicIpAddress" --output text</pre></div>
+              <p><b>Dentro da EC2</b> (sessão SSM): mostra o IP com que a máquina aparece na internet, que é o Elastic IP depois da 4.2.</p>
+              <div class="cmd"><span class="cmd-label">SSM</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>curl -s https://checkip.amazonaws.com</pre></div>
+              <div class="out good"><span class="out-label">Resposta esperada (exemplo)</span><pre>203.0.113.10</pre></div>
+            </details>
+          </div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">Route 53</span><i>›</i><span class="ui">Hosted zones</span><i>›</i><span class="ui">seudominio.com.br</span><i>›</i><kbd class="ui-btn">Create record</kbd></div>
+          <div class="console-tela">
+            <h4><span class="console-n">Parte 2</span>Create record</h4>
+            <table class="console-campos">
+              <thead><tr><th>Campo na tela</th><th>O que fazer</th><th>Para quê</th></tr></thead>
+              <tbody>
+                <tr><td>Record name</td><td><b class="acao">Digitar</b> <code>agente</code> (só essa palavra; o resto do domínio já aparece ao lado)</td><td>Vira <code>agente.seudominio.com.br</code></td></tr>
+                <tr><td>Record type</td><td><b class="acao">Selecionar</b> <span class="ui">A – Routes traffic to an IPv4 address and some AWS resources</span></td><td>Nome → IPv4</td></tr>
+                <tr><td>Alias</td><td><b class="acao">Deixar desligado</b></td><td>Alias é para ALB, CloudFront etc.; aqui o destino é um IP</td></tr>
+                <tr><td>Value</td><td><b class="acao">Colar</b> o Elastic IP da Parte 1. Exemplo: <code>203.0.113.10</code></td><td>Só o número, sem <code>http://</code> e sem porta</td></tr>
+                <tr><td>TTL (seconds)</td><td><b class="acao">Digitar</b> <code>300</code></td><td>Mudanças valem em até 5 minutos</td></tr>
+                <tr><td>Routing policy</td><td><b class="acao">Deixar</b> <span class="ui">Simple routing</span></td><td>Um nome → um IP</td></tr>
+              </tbody>
+            </table>
+            <p class="console-fim"><b class="acao">Clicar</b> <kbd class="ui-btn">Create records</kbd></p>
+          </div>
+        </div>
+        <div class="out good"><span class="out-label">Resposta esperada · Hosted zone seudominio.com.br › Records (com o IP de exemplo)</span><pre>Record name                         Type  Routing policy  Value/Route traffic to   TTL
+seudominio.com.br              NS    Simple          ns-11.awsdns-11.com ...  172800
+seudominio.com.br              SOA   Simple          ns-11.awsdns-11.com ...  900
+agente.seudominio.com.br    A     Simple          203.0.113.10             300</pre></div>
+        <div class="cmd"><span class="cmd-label">Conferir no PowerShell (pode levar alguns minutos)</span><button class="copy" type="button">copiar</button><pre>nslookup agente.seudominio.com.br 8.8.8.8</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada (com o IP de exemplo; no seu caso, o seu Elastic IP)</span><pre>Servidor:  dns.google
+Address:  8.8.8.8
+
+Não é resposta autoritativa:
+Nome:    agente.seudominio.com.br
+Address:  203.0.113.10</pre></div>
+        <div class="note n-warn"><b>Apareceu "Non-existent domain"?</b><p>Espere alguns minutos e rode de novo: o DNS do Google pode ter guardado a resposta antiga. Se continuar, confira se o <i>Record name</i> ficou <code>agente.seudominio.com.br</code>, e não <code>agente.seudominio.com.br.seudominio.com.br</code>, o que acontece quando o nome inteiro é digitado no campo.</p></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Elastic IP copiado de <span class="ui">EC2</span> › <span class="ui">Elastic IPs</span></span></label></li>
+          <li><label><input type="checkbox"><span>Registro A <code>agente</code> criado com esse IP e TTL 300</span></label></li>
+          <li><label><input type="checkbox"><span><code>nslookup</code> devolve o mesmo IP</span></label></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ FASE 8 -->
+    <section class="phase" id="p8" data-group="No ar" data-title="Subir e testar">
+      <div class="phase-head">
+        <span class="phase-n">FASE 8</span>
+        <div>
+          <h2>Subir os três containers e fazer a primeira pergunta</h2>
+          <p>O build leva de 10 a 20 minutos na t3.micro. Na primeira subida, a API ainda cria o banco vetorial, o que pode levar mais 10 minutos.</p>
+        </div>
+        <span class="phase-count" data-count-for="p8"></span>
+      </div>
+
+      <div class="step" id="passo-8-1">
+        <div class="step-top"><a class="step-id" href="#passo-8-1">8.1</a><h3>Build e subida com o compose da AWS</h3><span class="where w-ssm" title="Sessão SSM, dentro da EC2">SSM</span></div>
+        <div class="why"><b>Por quê</b> O <code>docker-compose.aws.yml</code> monta as mesmas imagens do <code>Deploy/</code> e acrescenta o Caddy. O <code>restart: unless-stopped</code> faz tudo voltar sozinho se a EC2 reiniciar.</div>
+        <div class="cmd"><span class="cmd-label">Subir</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>cd /opt/agente-vendas/AWS
+<span class="p">$ </span>sudo docker compose -f docker-compose.aws.yml up -d --build</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada (no fim)</span><pre> ✔ Container agente-vendas-aws-api-1        Started
+ ✔ Container agente-vendas-aws-interface-1  Started
+ ✔ Container agente-vendas-aws-caddy-1      Started</pre></div>
+        <div class="cmd"><span class="cmd-label">Acompanhar a API criando o banco (Ctrl+C para sair dos logs)</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>sudo docker compose -f docker-compose.aws.yml logs -f api</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)</pre></div>
+        <div class="cmd"><span class="cmd-label">Conferir a API por dentro e o certificado do Caddy</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>sudo docker compose -f docker-compose.aws.yml exec api curl -s localhost:8000/saude; echo
+<span class="p">$ </span>sudo docker compose -f docker-compose.aws.yml logs caddy | grep -i "certificate obtained"</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>{"status":"ok","documentos_no_banco":647}
+... "msg":"certificate obtained successfully","identifier":"agente.seudominio.com.br" ...</pre></div>
+        <div class="note n-warn"><b>O build parou com <code>Killed</code> ou ficou travado?</b><p>Falta memória: confira o swap (5.2) com <code>free -h</code> e rode o mesmo comando de novo. O cache do Docker aproveita o que já foi baixado.</p></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Três containers <i>Started</i></span></label></li>
+          <li><label><input type="checkbox"><span><code>/saude</code> com 647 documentos</span></label></li>
+          <li><label><input type="checkbox"><span>Caddy registrou <i>certificate obtained successfully</i></span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-8-2">
+        <div class="step-top"><a class="step-id" href="#passo-8-2">8.2</a><h3>Testar no navegador e conferir as portas fechadas</h3><span class="where w-web" title="Navegador e PowerShell no seu PC">PC</span></div>
+        <div class="why"><b>Por quê</b> Confirma as duas metades do deploy: o site responde em HTTPS e a API não está exposta.</div>
+        <div class="console c-web">
+          <div class="console-head"><b>Navegador</b></div>
+          <div class="console-tela">
+            <table class="console-campos">
+              <thead><tr><th>Onde</th><th>O que fazer</th><th>Resposta esperada</th></tr></thead>
+              <tbody>
+                <tr><td><code>https://agente.seudominio.com.br</code></td><td><b class="acao">Abrir</b> e conferir o cadeado</td><td>Tela "Agente de Vendas", com "API no ar: 647 documentos" na lateral</td></tr>
+                <tr><td>Campo da pergunta</td><td><b class="acao">Perguntar</b> "Qual vendedor teve o melhor atingimento da meta?"</td><td>Breno Siqueira, com 65,33%</td></tr>
+                <tr><td><code>http://agente.seudominio.com.br</code></td><td><b class="acao">Abrir</b> sem o "s"</td><td>Redireciona sozinho para <code>https://</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="cmd"><span class="cmd-label">PowerShell: as portas internas não podem responder de fora</span><button class="copy" type="button">copiar</button><pre>Test-NetConnection agente.seudominio.com.br -Port 443  | Select-Object RemotePort, TcpTestSucceeded
+Test-NetConnection agente.seudominio.com.br -Port 8000 | Select-Object RemotePort, TcpTestSucceeded
+Test-NetConnection agente.seudominio.com.br -Port 22   | Select-Object RemotePort, TcpTestSucceeded</pre></div>
+        <div class="out good"><span class="out-label">Resposta esperada</span><pre>RemotePort TcpTestSucceeded
+       443             True
+      8000            False
+        22            False</pre></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Site no ar com cadeado e resposta correta</span></label></li>
+          <li><label><input type="checkbox"><span>HTTP redireciona para HTTPS</span></label></li>
+          <li><label><input type="checkbox"><span>Portas 8000 e 22 fechadas de fora</span></label></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ FASE 9 -->
+    <section class="phase" id="p9" data-group="Depois" data-title="Atualizar, pausar e apagar">
+      <div class="phase-head">
+        <span class="phase-n">FASE 9</span>
+        <div>
+          <h2>Atualizar o código, pausar e apagar tudo</h2>
+          <p>Para mudanças no projeto, para os dias sem uso e para quando não precisar mais do site.</p>
+        </div>
+        <span class="phase-count" data-count-for="p9"></span>
+      </div>
+
+      <div class="step" id="passo-9-1">
+        <div class="step-top"><a class="step-id" href="#passo-9-1">9.1</a><h3>Atualizar o código</h3><span class="where w-ssm" title="WSL e depois a sessão SSM">WSL + SSM</span></div>
+        <div class="why"><b>Por quê</b> O caminho é o mesmo da primeira vez. O <code>.env</code> fica como está, porque o pacote não traz <code>.env</code>. O <code>Caddyfile</code> já foi ajustado com o seu domínio, então não há nada a editar.</div>
+        <div class="cmd"><span class="cmd-label">a) No WSL, na pasta do projeto: refazer e reenviar o pacote (como na 2.2)</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>export AWS_PROFILE=meu-perfil
+<span class="p">$ </span>cd "/mnt/c/Users/&lt;SEU_USUARIO&gt;/projetos/rag-medalhao-agente-vendas"
+<span class="p">$ </span>BUCKET=agente-vendas-deploy-seunome
+<span class="p">$ </span>tar -czf /tmp/agente-vendas.tar.gz --exclude='Deploy/.env' --exclude='Deploy/rag' --exclude='__pycache__' Deploy AWS/docker-compose.aws.yml AWS/Caddyfile
+<span class="p">$ </span>aws s3 cp /tmp/agente-vendas.tar.gz s3://$BUCKET/agente-vendas.tar.gz</pre></div>
+        <div class="cmd"><span class="cmd-label">b) Na SSM: baixar e abrir por cima</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>BUCKET=agente-vendas-deploy-seunome
+<span class="p">$ </span>sudo aws s3 cp s3://$BUCKET/agente-vendas.tar.gz /opt/agente-vendas/
+<span class="p">$ </span>sudo tar -xzf /opt/agente-vendas/agente-vendas.tar.gz -C /opt/agente-vendas</pre></div>
+        <div class="cmd"><span class="cmd-label">c) Na SSM: reconstruir</span><button class="copy" type="button">copiar</button><pre><span class="p">$ </span>cd /opt/agente-vendas/AWS &amp;&amp; sudo docker compose -f docker-compose.aws.yml up -d --build</pre></div>
+        <div class="note n-tip"><b>Mudou o <code>knowledge.jsonl</code>?</b><p>O banco vetorial fica no volume e não é recriado sozinho. Para recriar: <code>sudo docker compose -f docker-compose.aws.yml down</code>, <code>sudo docker volume rm agente-vendas-aws_banco_vetorial</code> e suba de novo.</p></div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Sei atualizar o código sem perder o <code>.env</code></span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-9-2">
+        <div class="step-top"><a class="step-id" href="#passo-9-2">9.2</a><h3>Pausar nos dias sem uso</h3><span class="where w-console" title="Console da AWS, no navegador">CONSOLE</span></div>
+        <div class="why"><b>Por quê</b> EC2 parada não cobra hora de máquina. O disco e o Elastic IP continuam cobrando, mas bem menos. Ao religar, o <code>restart: unless-stopped</code> sobe os containers sozinho, e o IP é o mesmo.</div>
+        <div class="console">
+          <div class="console-head"><b>Console da AWS</b><span>us-east-1</span></div>
+          <div class="console-path"><span class="console-lbl">Caminho</span><span class="ui">EC2</span><i>›</i><span class="ui">Instances</span><i>›</i><span class="ui">agente-vendas</span><i>›</i><span class="ui">Instance state</span><i>›</i><span class="ui">Stop instance</span> <i>(ou</i> <span class="ui">Start instance</span><i>)</i></div>
+        </div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Sei parar e religar a EC2</span></label></li>
+        </ul></div>
+      </div>
+
+      <div class="step" id="passo-9-3">
+        <div class="step-top"><a class="step-id" href="#passo-9-3">9.3</a><h3>Apagar tudo, na ordem</h3><span class="where w-console" title="Console da AWS e site da OpenAI">CONSOLE</span></div>
+        <div class="why"><b>Por quê</b> A ordem evita erros de dependência (o SG não pode ser apagado enquanto a EC2 existe) e esquecimentos que cobram (o Elastic IP solto continua cobrando).</div>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>#</th><th>O que apagar</th><th>Onde</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Chave <code>agente-vendas-ec2</code> (revogar)</td><td>platform.openai.com › API keys</td></tr>
+              <tr><td>2</td><td>EC2 <code>agente-vendas</code> (Terminate; apaga o disco junto)</td><td>EC2 › Instances › Instance state › Terminate</td></tr>
+              <tr><td>3</td><td>Elastic IP (Release)</td><td>EC2 › Elastic IPs › Actions › Release Elastic IP addresses</td></tr>
+              <tr><td>4</td><td>Registro A <code>agente</code></td><td>Route 53 › Hosted zones › seudominio.com.br (apague só o <code>agente</code>; a zona e os NS ficam)</td></tr>
+              <tr><td>5</td><td>SG <code>agente-vendas-web</code></td><td>EC2 › Security Groups</td></tr>
+              <tr><td>6</td><td>Role <code>agente-vendas-ec2-role</code></td><td>IAM › Roles</td></tr>
+              <tr><td>7</td><td>Bucket (Empty e depois Delete)</td><td>S3 › Buckets</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="check"><div class="check-label">Checklist</div><ul>
+          <li><label><input type="checkbox"><span>Chave revogada, EC2 encerrada e Elastic IP liberado</span></label></li>
+          <li><label><input type="checkbox"><span>Registro A, SG, role e bucket apagados</span></label></li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ ERROS -->
+    <section class="phase" id="p-erros" data-group="Depois" data-title="Quando der errado">
+      <div class="phase-head">
+        <span class="phase-n">AJUDA</span>
+        <div>
+          <h2>Quando der errado</h2>
+          <p>Os problemas mais prováveis, na ordem em que costumam aparecer.</p>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Sintoma</th><th>Causa provável</th><th>O que fazer</th></tr></thead>
+          <tbody>
+            <tr><td>Botão <i>Connect</i> da SSM indisponível</td><td>Role sem <code>AmazonSSMManagedInstanceCore</code>, EC2 sem IP público ou recém-ligada</td><td>Confira a role em <span class="ui">Instances</span> › <span class="ui">Security</span>. Para trocar: <span class="ui">Actions</span> › <span class="ui">Security</span> › <span class="ui">Modify IAM role</span>. Espere 3 minutos.</td></tr>
+            <tr><td><code>aws s3 cp</code> dá <code>403 Forbidden</code></td><td>Nome do bucket errado na inline <code>ler-bucket-deploy</code></td><td>Corrija o <code>Resource</code> da policy (3.1), com <code>/*</code> no fim.</td></tr>
+            <tr><td>Build termina com <code>Killed</code> ou <code>exit code 137</code></td><td>Memória acabou</td><td><code>free -h</code>; se o swap sumiu, refaça a 5.2 e rode o <code>up -d --build</code> de novo.</td></tr>
+            <tr><td>Navegador mostra erro de certificado ou "não seguro"</td><td>O Caddy ainda não conseguiu o certificado</td><td><code>sudo docker compose -f docker-compose.aws.yml logs caddy</code>. Em geral é o DNS (7.2) ainda não apontando para o Elastic IP ou a porta 80 fechada no SG. O Caddy tenta de novo sozinho.</td></tr>
+            <tr><td>Site não abre (tempo esgotado)</td><td>DNS não propagou ou SG sem 443</td><td><code>nslookup agente.seudominio.com.br 8.8.8.8</code> deve devolver o Elastic IP; confira o SG (3.2).</td></tr>
+            <tr><td>Tela abre, mas "API iniciando" não some</td><td>Primeira subida criando o banco, ou chave da OpenAI errada</td><td><code>... logs api</code>. Se aparecer <code>401</code> ou <code>invalid_api_key</code>, refaça a 6.2 e rode <code>... up -d</code>.</td></tr>
+            <tr><td>Respostas param de chegar depois de um tempo</td><td>Crédito da OpenAI acabou ou o limite do projeto foi atingido</td><td>Era o freio da 1.2 funcionando. Confira o uso em platform.openai.com › Usage.</td></tr>
+            <tr><td>Erro <code>429</code> do Let's Encrypt nos logs do Caddy</td><td>Muitas tentativas de certificado</td><td>Não apague o volume <code>caddy_dados</code> à toa: ele guarda o certificado. Espere uma hora e suba de novo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p>Deploy do Agente de Vendas (RAG + multi-agente) na AWS: uma EC2 com Docker Compose e Caddy (HTTPS automático) na frente da tela Streamlit.</p>
+  <p>Arquivos usados: <span class="mono">AWS/docker-compose.aws.yml</span>, <span class="mono">AWS/Caddyfile</span> e a pasta <span class="mono">Deploy/</span> (as mesmas imagens do deploy local).</p>
+  <p>Contas, IPs, nomes de bucket, domínios e chaves aparecem como placeholders (<span class="mono">&lt;...&gt;</span>). Preços são de referência; confira no Console e na calculadora da AWS.</p>
+</footer>
+
+<script>
+(function () {
+  var STORE = "agente-vendas-aws-v1";
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.phase"));
+
+  function load() {
+    try { return JSON.parse(localStorage.getItem(STORE) || "{}"); }
+    catch (e) { return {}; }
+  }
+  function save(state) {
+    try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
+  }
+
+  var state = load();
+  var boxes = [];
+
+  sections.forEach(function (sec) {
+    var list = Array.prototype.slice.call(sec.querySelectorAll('input[type="checkbox"]'));
+    list.forEach(function (box, i) {
+      box.dataset.k = sec.id + ":" + i;
+      if (state[box.dataset.k]) { box.checked = true; }
+      box.addEventListener("change", function () {
+        state[box.dataset.k] = box.checked;
+        save(state);
+        render();
+      });
+      boxes.push(box);
+    });
+  });
+
+  /* ---- sumario ---- */
+  var toc = document.getElementById("toc");
+  var links = {};
+  var lastGroup = null;
+  sections.forEach(function (sec) {
+    var badge = sec.querySelector(".phase-n");
+    var raw = badge ? badge.textContent.trim() : "";
+    var short;
+    if (/^FASE/i.test(raw)) { short = "F" + raw.replace(/^FASE\s*/i, ""); }
+    else if (/^ANEXO/i.test(raw)) { short = "A." + raw.slice(-1); }
+    else { short = raw; }
+    if (sec.dataset.group && sec.dataset.group !== lastGroup) {
+      var g = document.createElement("div");
+      g.className = "toc-group";
+      g.textContent = sec.dataset.group;
+      toc.appendChild(g);
+      lastGroup = sec.dataset.group;
+    }
+    var a = document.createElement("a");
+    a.href = "#" + sec.id;
+    a.innerHTML = "<b>" + short + "</b><span>" + (sec.dataset.title || "") + "</span>";
+    toc.appendChild(a);
+    links[sec.id] = a;
+  });
+
+  /* ---- progresso ---- */
+  var fill = document.getElementById("progFill");
+  var num = document.getElementById("progNum");
+
+  function render() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    var pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+    fill.style.width = pct + "%";
+    num.textContent = done + " / " + boxes.length;
+
+    sections.forEach(function (sec) {
+      var list = Array.prototype.slice.call(sec.querySelectorAll('input[type="checkbox"]'));
+      var ok = list.filter(function (b) { return b.checked; }).length;
+      var counter = sec.querySelector("[data-count-for]");
+      if (counter && list.length) {
+        counter.textContent = ok + "/" + list.length;
+        counter.classList.toggle("full", ok === list.length);
+      }
+      var link = links[sec.id];
+      if (link) { link.classList.toggle("done", list.length > 0 && ok === list.length); }
+    });
+  }
+
+  document.getElementById("reset").addEventListener("click", function () {
+    if (!window.confirm("Desmarcar todos os itens do checklist?")) { return; }
+    state = {};
+    save(state);
+    boxes.forEach(function (b) { b.checked = false; });
+    render();
+  });
+
+  /* ---- copiar comandos (o prompt em .p fica de fora) ---- */
+  Array.prototype.forEach.call(document.querySelectorAll(".copy"), function (btn) {
+    btn.addEventListener("click", function () {
+      var pre = btn.parentNode.querySelector("pre");
+      if (!pre) { return; }
+      var text = Array.prototype.map.call(pre.childNodes, function (n) {
+        if (n.nodeType === 1 && n.classList.contains("p")) { return ""; }
+        return n.textContent;
+      }).join("");
+
+      var done = function () {
+        btn.textContent = "copiado";
+        btn.classList.add("ok");
+        setTimeout(function () { btn.textContent = "copiar"; btn.classList.remove("ok"); }, 1600);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+      } else {
+        fallback(text, done);
+      }
+    });
+  });
+
+  function fallback(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  /* ---- secao ativa ---- */
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          Object.keys(links).forEach(function (id) { links[id].classList.remove("on"); });
+          if (links[en.target.id]) { links[en.target.id].classList.add("on"); }
+        }
+      });
+    }, { rootMargin: "-80px 0px -70% 0px" });
+    sections.forEach(function (s) { obs.observe(s); });
+  }
+
+  /* ---- tema: todo clique inverte; o sistema decide so o estado inicial ---- */
+  var TEMA_STORE = "agente-vendas-aws-tema";
+  var btnTema = document.getElementById("tema");
+
+  function sistemaEscuro() {
+    try { return window.matchMedia("(prefers-color-scheme: dark)").matches; }
+    catch (e) { return false; }
+  }
+  function lerTema() {
+    try {
+      var t = localStorage.getItem(TEMA_STORE);
+      if (t === "light" || t === "dark") { return t; }
+    } catch (e) {}
+    return sistemaEscuro() ? "dark" : "light";
+  }
+  function aplicarTema(t, gravar) {
+    document.documentElement.setAttribute("data-theme", t);
+    if (btnTema) {
+      btnTema.textContent = (t === "dark") ? "Tema: escuro" : "Tema: claro";
+      btnTema.setAttribute("aria-label", (t === "dark")
+        ? "Tema escuro. Clique para mudar para o tema claro."
+        : "Tema claro. Clique para mudar para o tema escuro.");
+    }
+    if (gravar) {
+      try { localStorage.setItem(TEMA_STORE, t); } catch (e) {}
+    }
+  }
+  if (btnTema) {
+    aplicarTema(lerTema(), false);
+    btnTema.addEventListener("click", function () {
+      var atual = document.documentElement.getAttribute("data-theme");
+      aplicarTema(atual === "dark" ? "light" : "dark", true);
+    });
+  }
+
+  /* ---- impressao: abre os blocos recolhiveis e devolve o estado depois ---- */
+  var recolhidos = [];
+  window.addEventListener("beforeprint", function () {
+    recolhidos = Array.prototype.filter.call(
+      document.querySelectorAll("details"),
+      function (d) { return !d.open; }
+    );
+    recolhidos.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener("afterprint", function () {
+    recolhidos.forEach(function (d) { d.open = false; });
+    recolhidos = [];
+  });
+})();
+</script>
+</body>
+</html>

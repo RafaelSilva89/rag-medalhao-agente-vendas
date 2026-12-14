@@ -120,7 +120,7 @@ Custo fixo: cerca de **US$ 4/mês** (Elastic IP e hosted zone), mais o uso da Op
 - a role da EC2 só lê o bucket do deploy;
 - a chave da OpenAI é exclusiva do deploy, tem limite de gasto e fica só na EC2.
 
-Passo a passo: [AWS/LEIAME.txt](AWS/LEIAME.txt).
+📘 **Quer publicar também?** O [guia passo a passo](AWS/guia-aws.html) mostra o deploy completo em 9 fases, do alerta de custo ao site em HTTPS, com a resposta esperada de cada comando e como apagar tudo no fim. Baixe o arquivo e abra no navegador. Resumo dos comandos: [AWS/LEIAME.txt](AWS/LEIAME.txt).
 
 ---
 
@@ -191,6 +191,7 @@ rag-medalhao-agente-vendas/
 │   └── dados/knowledge.jsonl     # cópia da Gold que vai dentro da imagem
 │
 ├── AWS/                          # o mesmo Deploy publicado em uma EC2
+│   ├── guia-aws.html             # guia passo a passo do deploy (abrir no navegador)
 │   ├── docker-compose.aws.yml    # api + interface + caddy (HTTPS)
 │   └── Caddyfile
 │
@@ -213,7 +214,7 @@ docker compose up -d --build
 
 Abra `http://localhost:8501`. Na primeira vez, o banco vetorial leva cerca de 10 minutos para ser criado.
 
-Outras formas: [sem Docker](Agente/LEIAME.txt) · [API e Docker](Deploy/LEIAME.txt) · [AWS](AWS/LEIAME.txt). Para reexecutar o notebook: `pip install -r notebooks/requirements.txt`.
+Outras formas: [sem Docker](Agente/LEIAME.txt) · [API e Docker](Deploy/LEIAME.txt) · [AWS](AWS/guia-aws.html). Para reexecutar o notebook: `pip install -r notebooks/requirements.txt`.
 
 ---
 
