@@ -11,8 +11,6 @@ click==8.1.8
 decorator==5.1.1
 deprecation==2.1.0
 distro==1.9.0
-# duckduckgo_search==7.3.1  (pacote descontinuado e renomeado para ddgs; ver duckduckgo_search.py)
-ddgs==9.16.0
 exceptiongroup==1.2.2
 frozendict==2.4.6
 gitdb==4.0.11
@@ -44,7 +42,6 @@ pgvector==0.3.5
 phidata==2.5.5
 pillow==11.1.0
 platformdirs==4.3.6
-# primp==0.12.0  (dependência do duckduckgo_search antigo; o ddgs instala a versão compatível)
 protobuf==5.29.3
 psycopg==3.2.3
 py==1.11.0
@@ -86,5 +83,3 @@ urllib3==2.3.0
 watchdog==6.0.0
 webencodings==0.5.1
 wheel==0.45.1
-# yfinance==0.2.44  (versão antiga não funciona mais com o Yahoo Finance)
-yfinance==1.7.0
