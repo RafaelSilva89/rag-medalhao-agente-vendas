@@ -346,22 +346,93 @@ agente_vendas = Agent(
 )
 ```
 
-### 5.7 O agente como API
+### 5.7 O agente como API (FastAPI)
 
-No Modo 2, o agente fica atrás de uma API FastAPI ([`Deploy/app.py`](Deploy/app.py)). A tela Streamlit e qualquer outro cliente só fazem chamadas HTTP.
+**O que é uma API?** É uma "porta de entrada" para um programa. Em vez de abrir o código do agente, quem quer uma resposta envia um **pedido** num formato combinado e recebe a **resposta** de volta. Uma analogia ajuda: o **FastAPI é o garçom** de um restaurante. Ele anota o pedido, confere se está certo, leva para a cozinha (o agente) e traz o prato pronto. O cliente não precisa entrar na cozinha nem saber a receita.
+
+No Modo 2, o agente roda atrás de uma API feita com **FastAPI** ([`Deploy/app.py`](Deploy/app.py)), que tem só 40 linhas:
+
+![Como a API FastAPI funciona](notebooks/imagens/fastapi_fluxo.svg)
+
+#### Por que colocar o agente atrás de uma API?
+
+- **Vários clientes, um agente só.** A tela Streamlit, um script Python, a página `/docs` ou qualquer outro sistema usam as mesmas regras, porque todos chamam o mesmo endereço.
+- **A tela fica leve.** A imagem da `api` tem ~2,3 GB (LanceDB, phidata, OpenAI); a tela só precisa do `streamlit` e do `requests`. Dá para trocar a tela sem mexer no agente.
+- **A chave da OpenAI fica num lugar só.** Ela entra pelo `.env` do container `api`. Nenhum cliente a recebe.
+- **É assim que se publica.** Na AWS ([seção 3](#3-arquitetura-do-projeto-na-aws)), os mesmos dois containers rodam na EC2 sem nenhuma mudança no código.
+
+#### Vocabulário em 1 minuto
+
+| Termo | O que significa aqui |
+|---|---|
+| **Rota** (ou *endpoint*) | Um endereço da API, como `/perguntar` ou `/saude` |
+| **Método** | O tipo de pedido. `GET` = "me mostre algo" (`/saude`); `POST` = "processe isto que estou enviando" (`/perguntar`) |
+| **JSON** | O formato do texto trocado: `{"pergunta": "..."}` |
+| **Status** | O código que diz como foi: `200` = deu certo; `422` = o pedido veio no formato errado |
+| **Uvicorn** | O servidor que fica "escutando" a porta 8000 e entrega cada pedido ao FastAPI |
+
+#### O código, passo a passo
+
+**1. Criar a aplicação.** O título e a descrição aparecem sozinhos na página `/docs` ([seção 8.2](#82-documentação-da-api-docs)).
 
 ```python
+from agente_vendas import executar_agente, banco_vetorial  # o agente vem pronto do outro arquivo
+
+app = FastAPI(title = "Agente de Vendas",
+              description = "Perguntas em linguagem natural sobre a base de vendas (RAG + Multi-Agente)")
+```
+
+**2. Combinar o formato do pedido.** A classe abaixo é um "contrato": o pedido **precisa** ter o campo `pergunta`, do tipo texto. Quem confere é o **Pydantic** (o `BaseModel`). Se o campo faltar, a API responde `422` sozinha e o agente nem é chamado, o que também evita gastar créditos da OpenAI com pedidos quebrados.
+
+```python
+class PerguntaRequest(BaseModel):
+    pergunta: str
+```
+
+**3. Criar as rotas.** O *decorator* (`@app.post`, `@app.get`) liga um endereço a uma função Python. O FastAPI faz o resto: lê o JSON do pedido, entrega à função já validado em `request.pergunta` e transforma o `dict` devolvido em JSON.
+
+```python
+# POST /perguntar: recebe a pergunta, chama o agente e devolve resposta + documentos usados
 @app.post("/perguntar")
 def perguntar(request: PerguntaRequest):
-    return executar_agente(request.pergunta)   # resposta + documentos usados
+    return executar_agente(request.pergunta)
 
-
+# GET /saude: a API está no ar? Quantos documentos há no banco vetorial?
 @app.get("/saude")
 def saude():
     return {"status": "ok", "documentos_no_banco": banco_vetorial.vector_db.table.count_rows()}
+
+# Quem abrir http://localhost:8000 no navegador vai direto para a documentação
+@app.get("/", include_in_schema=False)
+def inicio():
+    return RedirectResponse(url="/docs")
 ```
 
-O resultado de tudo isso, na tela, está na [seção 8.3](#83-tela-do-agente-streamlit).
+**4. Ligar o servidor.** No container, o `Dockerfile` inicia o Uvicorn na porta 8000. O `0.0.0.0` faz a API aceitar pedidos que vêm de fora do container (da tela ou do seu navegador), e não só de dentro dele.
+
+```dockerfile
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
+```
+
+#### Como os clientes usam a API
+
+Do lado de quem pergunta, basta um `requests.post`. É o que o [`Deploy/cliente_api.py`](Deploy/cliente_api.py) faz, sem tela nenhuma:
+
+```python
+response = requests.post("http://localhost:8000/perguntar",
+                         json={"pergunta": "Quais regiões tiveram queda de vendas em 2023?"})
+resultado = response.json()     # {"pergunta": ..., "resposta": ..., "documentos": [...]}
+```
+
+A tela Streamlit ([`Deploy/app_streamlit.py`](Deploy/app_streamlit.py)) faz a mesma chamada. A diferença é o endereço: dentro do `docker compose`, a tela encontra a API pelo **nome do serviço**, e não por `localhost`:
+
+```yaml
+interface:
+  environment:
+    API_URL: http://api:8000     # "api" é o nome do outro container na rede do compose
+```
+
+Ela também chama o `GET /saude` ao abrir, para mostrar na barra lateral se a API está pronta. A tela funcionando está na [seção 8.3](#83-tela-do-agente-streamlit).
 
 ---
 

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="880" viewBox="0 0 1400 880" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif">
+<title id="t">Como a API FastAPI do Agente de Vendas funciona</title>
+<desc id="d">Os clientes (tela Streamlit, cliente_api.py, página /docs ou outro sistema) enviam a pergunta em JSON pelo protocolo HTTP para a rota POST /perguntar da API FastAPI, na porta 8000. A API recebe a requisição, confere o formato com o Pydantic (PerguntaRequest, com o campo pergunta do tipo texto), chama a função executar_agente e devolve um JSON com a pergunta, a resposta e os documentos usados. Se o formato estiver errado, a API devolve o erro 422 sem chamar o agente. A rota GET /saude informa se a API está no ar e quantos documentos há no banco vetorial. O agente busca os documentos no LanceDB, responde com o gpt-4o e usa o Agente Matematico para as contas; a chave da OpenAI fica só no servidor.</desc>
+<defs>
+  <marker id="aDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#232F3E"/></marker>
+  <marker id="aTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#017E6B"/></marker>
+  <marker id="aPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B3FD1"/></marker>
+  <marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D63ED"/></marker>
+</defs>
+
+<rect x="0" y="0" width="1400" height="880" fill="#FFFFFF"/>
+
+<!-- ===================== título ===================== -->
+<text x="700" y="36" font-size="21" font-weight="bold" fill="#232F3E" text-anchor="middle">Como a API (FastAPI) funciona</text>
+<text x="700" y="60" font-size="14" fill="#545B64" text-anchor="middle">Quem pergunta não precisa saber como o agente funciona: só envia um pedido no formato combinado e recebe a resposta</text>
+
+<!-- ===================== 1 · clientes ===================== -->
+<text x="165" y="100" font-size="13" font-weight="bold" fill="#1D63ED" text-anchor="middle" letter-spacing="1">1 · QUEM PERGUNTA</text>
+
+<rect x="30" y="115" width="270" height="78" rx="10" fill="#F3F7FF" stroke="#1D63ED" stroke-width="1.5"/>
+<text x="46" y="141" font-size="15" font-weight="bold" fill="#232F3E">🖥️ Tela Streamlit</text>
+<text x="46" y="162" font-size="12.5" fill="#545B64">container interface · porta 8501</text>
+<text x="46" y="180" font-size="12.5" fill="#545B64">o usuário digita e clica em Perguntar</text>
+
+<rect x="30" y="205" width="270" height="78" rx="10" fill="#F3F7FF" stroke="#1D63ED" stroke-width="1.5"/>
+<text x="46" y="231" font-size="15" font-weight="bold" fill="#232F3E">🐍 cliente_api.py</text>
+<text x="46" y="252" font-size="12.5" fill="#545B64">script Python, sem tela</text>
+<text x="46" y="270" font-size="12.5" fill="#545B64">requests.post(...)</text>
+
+<rect x="30" y="295" width="270" height="78" rx="10" fill="#F3F7FF" stroke="#1D63ED" stroke-width="1.5"/>
+<text x="46" y="321" font-size="15" font-weight="bold" fill="#232F3E">📖 Página /docs</text>
+<text x="46" y="342" font-size="12.5" fill="#545B64">gerada sozinha pelo FastAPI</text>
+<text x="46" y="360" font-size="12.5" fill="#545B64">botão "Try it out" no navegador</text>
+
+<rect x="30" y="385" width="270" height="78" rx="10" fill="#F3F7FF" stroke="#1D63ED" stroke-width="1.5"/>
+<text x="46" y="411" font-size="15" font-weight="bold" fill="#232F3E">🔌 Qualquer outro sistema</text>
+<text x="46" y="432" font-size="12.5" fill="#545B64">curl, PowerShell, outro app...</text>
+<text x="46" y="450" font-size="12.5" fill="#545B64">basta saber falar HTTP + JSON</text>
+
+<!-- barramento dos clientes -->
+<g stroke="#1D63ED" stroke-width="1.6" fill="none">
+  <line x1="300" y1="154" x2="330" y2="154"/>
+  <line x1="300" y1="244" x2="330" y2="244"/>
+  <line x1="300" y1="334" x2="330" y2="334"/>
+  <line x1="300" y1="424" x2="330" y2="424"/>
+  <line x1="330" y1="154" x2="330" y2="424"/>
+</g>
+
+<!-- pedido e resposta (clientes <-> API) -->
+<line x1="330" y1="250" x2="388" y2="250" stroke="#1D63ED" stroke-width="2.4" marker-end="url(#aBlue)"/>
+<text x="359" y="240" font-size="11.5" font-weight="bold" fill="#1D63ED" text-anchor="middle">pedido</text>
+<line x1="388" y1="330" x2="332" y2="330" stroke="#017E6B" stroke-width="2.4" marker-end="url(#aTeal)"/>
+<text x="359" y="350" font-size="11.5" font-weight="bold" fill="#017E6B" text-anchor="middle">resposta</text>
+
+<!-- ===================== 2 · API ===================== -->
+<rect x="390" y="85" width="580" height="400" rx="12" fill="#EEF8F6" stroke="#017E6B" stroke-width="2"/>
+<rect x="390" y="85" width="580" height="44" rx="12" fill="#017E6B"/>
+<rect x="390" y="115" width="580" height="14" fill="#017E6B"/>
+<text x="680" y="113" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2 · A API: container api · FastAPI · porta 8000</text>
+
+<!-- rota POST -->
+<rect x="410" y="143" width="84" height="26" rx="5" fill="#49CC90"/>
+<text x="452" y="161" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">POST</text>
+<text x="504" y="161" font-size="15" font-weight="bold" fill="#232F3E" font-family="Consolas, monospace">/perguntar</text>
+<text x="608" y="161" font-size="12.5" fill="#545B64">o "balcão" onde as perguntas chegam</text>
+
+<!-- passos -->
+<circle cx="426" cy="199" r="13" fill="#017E6B"/><text x="426" y="204" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="450" y="196" font-size="14" font-weight="bold" fill="#232F3E">Recebe o pedido</text>
+<text x="450" y="214" font-size="12.5" fill="#545B64">chega pela rede (HTTP), com a pergunta em JSON</text>
+
+<circle cx="426" cy="249" r="13" fill="#017E6B"/><text x="426" y="254" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="450" y="246" font-size="14" font-weight="bold" fill="#232F3E">Confere o formato (Pydantic)</text>
+<text x="450" y="264" font-size="12.5" fill="#545B64"><tspan font-family="Consolas, monospace">PerguntaRequest</tspan>: campo <tspan font-family="Consolas, monospace">pergunta</tspan>, do tipo texto</text>
+
+<rect x="772" y="232" width="180" height="40" rx="7" fill="#FDECEE" stroke="#D13212" stroke-width="1.2"/>
+<text x="862" y="248" font-size="12" font-weight="bold" fill="#D13212" text-anchor="middle">formato errado → erro 422</text>
+<text x="862" y="264" font-size="11.5" fill="#D13212" text-anchor="middle">o agente nem é chamado</text>
+
+<circle cx="426" cy="299" r="13" fill="#017E6B"/><text x="426" y="304" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="450" y="296" font-size="14" font-weight="bold" fill="#232F3E">Chama o agente</text>
+<text x="450" y="314" font-size="12.5" fill="#545B64"><tspan font-family="Consolas, monospace">executar_agente(pergunta)</tspan>: a API só repassa, não sabe como ele funciona</text>
+
+<circle cx="426" cy="349" r="13" fill="#017E6B"/><text x="426" y="354" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="450" y="346" font-size="14" font-weight="bold" fill="#232F3E">Devolve a resposta em JSON</text>
+<text x="450" y="364" font-size="12.5" fill="#545B64">pergunta + resposta + documentos usados, com status 200 (OK)</text>
+
+<!-- rota GET /saude -->
+<line x1="410" y1="390" x2="950" y2="390" stroke="#B8D9D3" stroke-width="1.2" stroke-dasharray="5 4"/>
+<rect x="410" y="405" width="84" height="26" rx="5" fill="#61AFFE"/>
+<text x="452" y="423" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GET</text>
+<text x="504" y="423" font-size="15" font-weight="bold" fill="#232F3E" font-family="Consolas, monospace">/saude</text>
+<text x="574" y="423" font-size="12.5" fill="#545B64">"a API está no ar?"</text>
+<text x="410" y="464" font-size="12.5" fill="#545B64" font-family="Consolas, monospace">→ {"status": "ok", "documentos_no_banco": 647}</text>
+
+<!-- API <-> agente -->
+<line x1="970" y1="285" x2="1028" y2="285" stroke="#6B3FD1" stroke-width="2.4" marker-end="url(#aPurple)"/>
+<text x="999" y="275" font-size="11.5" font-weight="bold" fill="#6B3FD1" text-anchor="middle">pergunta</text>
+<line x1="1028" y1="335" x2="972" y2="335" stroke="#017E6B" stroke-width="2.4" marker-end="url(#aTeal)"/>
+<text x="999" y="355" font-size="11.5" font-weight="bold" fill="#017E6B" text-anchor="middle">resultado</text>
+
+<!-- ===================== 3 · agente ===================== -->
+<rect x="1030" y="85" width="340" height="400" rx="12" fill="#FBF9FF" stroke="#6B3FD1" stroke-width="2"/>
+<rect x="1030" y="85" width="340" height="44" rx="12" fill="#6B3FD1"/>
+<rect x="1030" y="115" width="340" height="14" fill="#6B3FD1"/>
+<text x="1200" y="113" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3 · O AGENTE (a "cozinha")</text>
+<text x="1200" y="152" font-size="12.5" fill="#545B64" text-anchor="middle" font-family="Consolas, monospace">agente_vendas.py</text>
+
+<rect x="1050" y="168" width="300" height="70" rx="9" fill="#FFFFFF" stroke="#6B3FD1" stroke-width="1.3"/>
+<text x="1066" y="192" font-size="14" font-weight="bold" fill="#232F3E">🔎 Busca (RAG) no LanceDB</text>
+<text x="1066" y="212" font-size="12.5" fill="#545B64">5 documentos mais parecidos</text>
+<text x="1066" y="229" font-size="12.5" fill="#545B64">descarta similaridade &lt; 0,45</text>
+
+<rect x="1050" y="250" width="300" height="70" rx="9" fill="#FFFFFF" stroke="#6B3FD1" stroke-width="1.3"/>
+<text x="1066" y="274" font-size="14" font-weight="bold" fill="#232F3E">🤖 Agente de Vendas</text>
+<text x="1066" y="294" font-size="12.5" fill="#545B64">gpt-4o, temperatura 0</text>
+<text x="1066" y="311" font-size="12.5" fill="#545B64">responde só com os documentos</text>
+
+<rect x="1050" y="332" width="300" height="70" rx="9" fill="#FFFFFF" stroke="#6B3FD1" stroke-width="1.3"/>
+<text x="1066" y="356" font-size="14" font-weight="bold" fill="#232F3E">🧮 Agente Matematico</text>
+<text x="1066" y="376" font-size="12.5" fill="#545B64">faz as contas com a calculadora</text>
+<text x="1066" y="393" font-size="12.5" fill="#545B64">(numexpr, em Python)</text>
+
+<rect x="1050" y="418" width="300" height="50" rx="9" fill="#FBF5E1" stroke="#C25E00" stroke-width="1.2"/>
+<text x="1200" y="439" font-size="12.5" font-weight="bold" fill="#C25E00" text-anchor="middle">🔑 a chave da OpenAI fica só aqui</text>
+<text x="1200" y="457" font-size="12" fill="#C25E00" text-anchor="middle">nenhum cliente precisa dela</text>
+
+<!-- ===================== exemplo: o que vai e o que volta ===================== -->
+<text x="700" y="527" font-size="15" font-weight="bold" fill="#232F3E" text-anchor="middle">Exemplo real: uma pergunta, do pedido à resposta</text>
+
+<!-- pedido -->
+<rect x="30" y="545" width="560" height="250" rx="10" fill="#F3F7FF" stroke="#1D63ED" stroke-width="1.5"/>
+<text x="48" y="572" font-size="14" font-weight="bold" fill="#1D63ED">➡️ O que o cliente envia (pedido)</text>
+<g font-family="Consolas, monospace" font-size="13" fill="#232F3E">
+  <text x="48" y="604"><tspan font-weight="bold" fill="#2F8A5B">POST</tspan> http://localhost:8000/perguntar</text>
+  <text x="48" y="624" fill="#545B64">Content-Type: application/json</text>
+  <text x="48" y="656">{</text>
+  <text x="62" y="676"><tspan fill="#6B3FD1">"pergunta"</tspan>: <tspan fill="#C25E00">"Quais regiões tiveram queda de</tspan></text>
+  <text x="155" y="696"><tspan fill="#C25E00">vendas em 2023?"</tspan></text>
+  <text x="48" y="716">}</text>
+</g>
+<line x1="48" y1="738" x2="572" y2="738" stroke="#C9D8F5" stroke-width="1"/>
+<text x="48" y="762" font-size="12.5" fill="#545B64">Em Python é uma linha:</text>
+<text x="48" y="782" font-size="12.5" fill="#232F3E" font-family="Consolas, monospace">requests.post(API_URL, json={"pergunta": "..."})</text>
+
+<!-- resposta -->
+<rect x="620" y="545" width="750" height="250" rx="10" fill="#EEF8F6" stroke="#017E6B" stroke-width="1.5"/>
+<text x="638" y="572" font-size="14" font-weight="bold" fill="#017E6B">⬅️ O que a API devolve (status 200 OK)</text>
+<g font-family="Consolas, monospace" font-size="13" fill="#232F3E">
+  <text x="638" y="604">{</text>
+  <text x="652" y="624"><tspan fill="#6B3FD1">"pergunta"</tspan>: <tspan fill="#C25E00">"Quais regiões tiveram queda de vendas em 2023?"</tspan>,</text>
+  <text x="652" y="644"><tspan fill="#6B3FD1">"resposta"</tspan>: <tspan fill="#C25E00">"Em 2023, ... São Paulo (SP) com uma queda de 34.0%</tspan></text>
+  <text x="745" y="664"><tspan fill="#C25E00">... [resumo:faturamento_uf_2023]."</tspan>,</text>
+  <text x="652" y="684"><tspan fill="#6B3FD1">"documentos"</tspan>: [</text>
+  <text x="667" y="704">{<tspan fill="#6B3FD1">"id"</tspan>: <tspan fill="#C25E00">"resumo:faturamento_uf_2023"</tspan>, <tspan fill="#6B3FD1">"similaridade"</tspan>: <tspan fill="#1D63ED">0.549</tspan>, ...},</text>
+  <text x="667" y="724">{<tspan fill="#6B3FD1">"id"</tspan>: <tspan fill="#C25E00">"resumo:faturamento_uf_2024"</tspan>, <tspan fill="#6B3FD1">"similaridade"</tspan>: <tspan fill="#1D63ED">0.536</tspan>, ...},</text>
+  <text x="667" y="744">...</text>
+  <text x="652" y="764">]</text>
+  <text x="638" y="784">}</text>
+</g>
+
+<!-- rodapé: analogia -->
+<rect x="30" y="815" width="1340" height="48" rx="10" fill="#F6F7F8" stroke="#D5D9DE" stroke-width="1"/>
+<text x="700" y="845" font-size="14" fill="#232F3E" text-anchor="middle"><tspan font-weight="bold">Analogia:</tspan> o FastAPI é o garçom. Ele anota o pedido, confere se está certo, leva para a cozinha (o agente) e traz o prato pronto (o JSON).</text>
+</svg>
