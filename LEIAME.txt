@@ -1,0 +1,137 @@
+# Agente de Vendas: da base suja ao agente de IA confiável
+# Arquitetura Medalhão (Bronze -> Silver -> Gold) + RAG + Multi-Agente + API em Docker + Deploy na AWS
+
+# Este é o guia geral do projeto. Cada pasta tem o seu próprio LEIAME.txt com os detalhes.
+# A explicação completa (problema, arquitetura, decisões e limitações) está no README.md.
+
+# ---------------------------------------------------------------------
+# O que tem em cada pasta (na ordem em que o projeto foi construído)
+# ---------------------------------------------------------------------
+# data/       -> os dados em cada camada da arquitetura medalhão:
+#                  raw/     os 5 CSVs sujos, sem nenhuma alteração
+#                  bronze/  os 5 CSVs + arquivo e linha de origem de cada registro
+#                  silver/  os CSVs limpos, mais log_edicoes.csv, quarentena.csv e depara_ids.csv
+#                  gold/    tabelas prontas para análise e o knowledge.jsonl (647 documentos),
+#                           a ÚNICA entrada do agente
+# notebooks/  -> 01_preparacao_dados_medalhao.ipynb: qualidade, limpeza, análise e camada Gold
+# Agente/     -> o RAG + time de agentes rodando no PC, sem Docker (terminal e tela Streamlit)
+# Deploy/     -> o mesmo agente como API (FastAPI) + tela (Streamlit), em Docker
+# AWS/        -> o mesmo Deploy publicado em uma EC2, com HTTPS (Caddy) e domínio no Route 53
+
+# ---------------------------------------------------------------------
+# Forma mais rápida de testar: Docker (pasta Deploy)
+# ---------------------------------------------------------------------
+# Pré-requisitos: Docker Desktop aberto e uma chave da OpenAI.
+
+cd Deploy
+
+# Crie o arquivo .env a partir do .env.example e coloque a sua chave (OPENAI_API_KEY=...):
+
+copy .env.example .env          # Windows (no Linux/Mac: cp .env.example .env)
+
+# Suba os dois containers (api e interface):
+
+docker compose up -d --build
+
+# Na 1ª vez a API cria o banco vetorial (alguns minutos). Para acompanhar:
+
+docker compose logs -f api
+
+# Abra no navegador:
+
+http://localhost:8501           # tela Streamlit
+http://localhost:8000/docs      # documentação interativa da API
+
+# Para parar (o banco vetorial fica guardado no volume):
+
+docker compose down
+
+# ---------------------------------------------------------------------
+# Passo a passo completo, sem Docker (do dado sujo ao agente)
+# ---------------------------------------------------------------------
+
+# São DOIS ambientes virtuais: um para o notebook e outro para o agente.
+# Não instale os dois requirements no mesmo ambiente: o agente usa versões fixas e mais antigas
+# (ex.: numpy 1.26.4 e tornado 6.4.2), que quebram o scipy e o Jupyter do notebook.
+
+# 1) Preparação dos dados (opcional: a pasta data/ já vem com todas as camadas prontas).
+
+# Abra o terminal ou prompt de comando, navegue até a pasta do projeto (rag-medalhao-agente-vendas)
+# e execute o comando abaixo para criar o ambiente virtual do notebook:
+
+conda create --name medalhao-dados python=3.12
+
+# Ative o ambiente:
+
+conda activate medalhao-dados (ou: source activate medalhao-dados)
+
+# Instale o pip e as dependências do notebook:
+
+conda install pip
+pip install -r notebooks/requirements.txt
+
+# Abra o Jupyter e execute o notebook 01_preparacao_dados_medalhao.ipynb:
+
+jupyter notebook notebooks/01_preparacao_dados_medalhao.ipynb
+
+#    O notebook lê data/raw, grava bronze, silver e gold e gera data/gold/knowledge.jsonl.
+
+# Ao terminar, desative o ambiente do notebook:
+
+conda deactivate
+
+# 2) Agente no PC.
+
+# Na pasta do projeto (rag-medalhao-agente-vendas), crie o ambiente virtual do agente:
+
+conda create --name agente-vendas python=3.12
+
+# Ative o ambiente:
+
+conda activate agente-vendas (ou: source activate agente-vendas)
+
+# Instale o pip e as dependências do agente:
+
+conda install pip
+pip install -r requirements.txt
+
+#    Crie o arquivo Agente/.env a partir do Agente/.env.example e coloque a sua
+#    chave da OpenAI (OPENAI_API_KEY=...). Depois execute os scripts NESTA ORDEM:
+
+cd Agente
+python 02_agente_rag.py          # indexa o knowledge.jsonl no LanceDB e testa 1 pergunta
+streamlit run 03_app_agente.py   # abre a tela do agente no navegador
+
+#    Na 1ª execução o 02 cria o banco vetorial (pasta Agente/rag/); depois só abre.
+#    Detalhes e erros comuns: ver Agente/LEIAME.txt
+
+# 3) Agente como API + tela em Docker      -> ver Deploy/LEIAME.txt
+#      (docker run só da API, docker compose com API + tela, ou API sem Docker)
+
+# 4) Deploy na AWS                         -> ver AWS/LEIAME.txt e AWS/guia-aws.html
+#      (EC2 t3.micro + Elastic IP + Route 53 + Caddy, administrada por SSM, sem porta 22)
+
+# Use os comandos abaixo para desativar o ambiente virtual e remover os ambientes (opcional):
+
+conda deactivate
+conda remove --name agente-vendas --all
+conda remove --name medalhao-dados --all
+
+# ---------------------------------------------------------------------
+# Se a base mudar
+# ---------------------------------------------------------------------
+# Se o notebook 01 gerar um knowledge.jsonl novo:
+#   - Agente/: mude RECRIAR_BANCO = True no 02_agente_rag.py, rode uma vez e volte para False;
+#   - Deploy/ e AWS/: copie data/gold/knowledge.jsonl para Deploy/dados/ e reconstrua a imagem
+#     (docker compose down -v e docker compose up -d --build, para recriar o banco vetorial).
+
+# ---------------------------------------------------------------------
+# Observações
+# ---------------------------------------------------------------------
+# - O arquivo .env (com a chave da OpenAI) não vai para o Git nem para a imagem Docker.
+# - O banco vetorial (pastas Agente/rag/ e Deploy/rag/) não vai para o Git: é criado na 1ª execução.
+# - Cada pergunta ao agente gasta créditos da OpenAI. Use uma chave com limite de gasto.
+
+# Tecnologias: Python, Pandas, phidata 2.5.5 (nome antigo do Agno), LanceDB,
+# embeddings OpenAI "text-embedding-3-small", LLM OpenAI "gpt-4o", FastAPI + Uvicorn,
+# Streamlit, Docker e docker compose, AWS (EC2, S3, IAM, SSM, Route 53) e Caddy (HTTPS).

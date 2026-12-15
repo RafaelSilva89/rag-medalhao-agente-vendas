@@ -406,13 +406,10 @@ rag-medalhao-agente-vendas/
 │   ├── Dockerfile, Dockerfile.streamlit, docker-compose.yml
 │   └── dados/knowledge.jsonl     # cópia da Gold que vai dentro da imagem
 │
-├── AWS/                          # o mesmo Deploy publicado em uma EC2
-│   ├── guia-aws.html             # guia passo a passo do deploy (abrir no navegador)
-│   ├── docker-compose.aws.yml    # api + interface + caddy (HTTPS)
-│   └── Caddyfile
-│
-└── docs/
-    └── evolucao_producao.md      # arquitetura de produção, atualização mensal e riscos
+└── AWS/                          # o mesmo Deploy publicado em uma EC2
+    ├── guia-aws.html             # guia passo a passo do deploy (abrir no navegador)
+    ├── docker-compose.aws.yml    # api + interface + caddy (HTTPS)
+    └── Caddyfile
 ```
 
 ---
@@ -541,8 +538,6 @@ A tela só envia a pergunta para a API e mostra o resultado. Na captura:
 - **Texto para SQL:** um agente que consulte a Gold com SQL somente de leitura, para responder totais que não têm resumo pronto.
 - **Atualização mensal:** processar só os registros novos e publicar a nova versão apenas se as respostas não piorarem.
 - **Deploy de produção:** ECS Fargate, CI/CD, Secrets Manager e observabilidade no CloudWatch.
-
-📘 Detalhes, riscos e como mitigá-los: [docs/evolucao_producao.md](docs/evolucao_producao.md)
 
 ---
 
